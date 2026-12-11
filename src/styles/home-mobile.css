@@ -3,7 +3,7 @@
 @media (max-width: 767px) {
   .home-m {
     padding-top: var(--header-h, 60px);
-    padding-bottom: 40px;
+    padding-bottom: 0;
     overflow-x: clip;
   }
 
@@ -102,14 +102,22 @@
     line-height: 1.3;
   }
 
-  /* Seções */
+  /* Seções: 48 px de cada lado e faixas alternadas (areia clara / areia) marcam cada dobra. */
   .home-m__sec {
-    padding: 38px 0 0;
+    padding: var(--space-7) 0;
     scroll-margin-top: calc(var(--header-h, 60px) + 8px);
   }
 
+  .home-m__sec--band {
+    background: var(--sand-100);
+  }
+
+  .home-m__band + .home-m__sec {
+    margin-top: var(--space-5);
+  }
+
   .home-m__sec > h2 {
-    margin: 0 0 14px;
+    margin: 0 0 var(--space-5);
     padding: 0 20px;
     font-size: 26px;
     line-height: 1.08;
@@ -356,5 +364,28 @@
     color: var(--ink-2);
     font-size: 15px;
     line-height: 1.35;
+  }
+
+  /* Dentro da faixa de areia, o que era areia vira branco para não sumir no fundo. */
+  .home-m__sec--band .home-m__seg {
+    background: rgba(22, 25, 28, 0.06);
+  }
+
+  .home-m__sec--band .home-m__chips button,
+  .home-m__sec--band .home-m__list {
+    background: var(--white);
+  }
+
+  .home-m__sec--band .home-m__chips button[aria-pressed="true"] {
+    background: var(--wash);
+  }
+
+  /* A última faixa encosta no rodapé (também quente): um fio marca a divisa. */
+  .home-m > .home-m__sec--band:last-child {
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  .home-m__sec--band .home-m__vid video {
+    background: var(--white);
   }
 }

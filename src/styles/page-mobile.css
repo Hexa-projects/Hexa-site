@@ -152,12 +152,13 @@
 
   /* ---------- Seções ---------- */
 
+  /* 48 px de cada lado da seção; entre duas seções claras seguidas, o fio fica no meio. */
   .page .page-section__inner {
-    padding: 32px 20px;
+    padding: var(--space-7) 20px;
   }
 
   .page .page-section--light + .page-section--light .page-section__inner::before {
-    margin-bottom: 32px;
+    margin-bottom: var(--space-7);
   }
 
   .page .page-section h2 {
@@ -174,7 +175,7 @@
   }
 
   .page .page-section__body {
-    margin-top: 20px;
+    margin-top: var(--space-5);
   }
 
   .page .page-section__body > * + * {

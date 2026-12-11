@@ -15,7 +15,7 @@ const MobileCatalog = () => {
   const items = showroom.filter((item) => filter === "todos" || item.filters.includes(filter as Exclude<ShowroomFilter, "todos">)).slice(0, LIMIT);
 
   return (
-    <section className="home-m__sec" aria-labelledby="home-m-catalog">
+    <section className="home-m__sec home-m__sec--band" aria-labelledby="home-m-catalog">
       <h2 id="home-m-catalog">Catálogo</h2>
       <div className="home-m__seg">
         <button type="button" aria-pressed={segment === "equipamentos"} onClick={() => setSegment("equipamentos")}>

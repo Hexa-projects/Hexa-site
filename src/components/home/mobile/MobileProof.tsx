@@ -3,7 +3,7 @@ import { homeMedia } from "@/data/homeMedia";
 
 /** Os dois vídeos de prova num trilho de arrastar (scroll-snap). */
 const MobileProof = () => (
-  <section className="home-m__sec" aria-labelledby="home-m-proof">
+  <section className="home-m__sec home-m__sec--band" aria-labelledby="home-m-proof">
     <h2 id="home-m-proof">Quem já trabalhou com a gente</h2>
     <div className="home-m__rail" tabIndex={0} role="group" aria-label="Vídeos">
       <ProofVideo
