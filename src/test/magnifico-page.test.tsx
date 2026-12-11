@@ -13,11 +13,12 @@ const ROUTE = "/solucoes/magnifico-open";
 const originalMatchMedia = window.matchMedia;
 
 /** Simula a tela: desktop ou celular, com ou sem movimento reduzido (o jsdom não casa nenhuma consulta). */
-function setScreen({ wide, reduced }: { wide: boolean; reduced: boolean }) {
+function setScreen({ wide, reduced, phone = false }: { wide: boolean; reduced: boolean; phone?: boolean }) {
   window.matchMedia = ((query: string) => {
     const checks: boolean[] = [];
     if (query.includes("min-width: 1024px")) checks.push(wide);
     if (query.includes("max-width: 1023px")) checks.push(!wide);
+    if (query.includes("max-width: 767px")) checks.push(phone);
     if (query.includes("prefers-reduced-motion: reduce")) checks.push(reduced);
     if (query.includes("prefers-reduced-motion: no-preference")) checks.push(!reduced);
     return {
@@ -162,8 +163,16 @@ describe("Magnifico Open: cena do vídeo", () => {
     expect(ScrollTrigger.getAll()).toHaveLength(0);
   });
 
-  it("no celular imersivo não prende a cena: os dados entram como no modo leve", () => {
+  it("no tablet imersivo também prende a cena", () => {
     setScreen({ wide: false, reduced: false });
+    window.history.pushState({}, "", `${ROUTE}?palco=imersivo`);
+    const { unmount } = renderPage();
+    expect(pins()).toHaveLength(1);
+    unmount();
+  });
+
+  it("no celular imersivo não prende a cena: os dados entram como no modo leve", () => {
+    setScreen({ wide: false, reduced: false, phone: true });
     window.history.pushState({}, "", `${ROUTE}?palco=imersivo`);
     const { unmount } = renderPage();
     expect(pins()).toHaveLength(0);
