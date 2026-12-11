@@ -18,7 +18,7 @@ import MateriaisPage from "@/pages/empresa/MateriaisPage";
 import LegalPage from "@/pages/empresa/LegalPage";
 import { companyFacts, triage, whatsappHref } from "@/data/home";
 import { OUVIDORIA_ENDPOINT } from "@/data/ouvidoria";
-import { companyPage } from "@/data/pages/company";
+import { companyPage, LEGAL_ENTITY_CNPJ, LEGAL_ENTITY_NAME } from "@/data/pages/company";
 
 const renderAt = (url: string) =>
   render(
@@ -462,23 +462,61 @@ describe("páginas legais", () => {
   it.each([
     ["/politica-de-privacidade", "Política de Privacidade"],
     ["/termos", "Termos de Uso"],
-  ])("%s tem uma só h1, o aviso de revisão jurídica e os contatos", (url, title) => {
+  ])("%s tem uma só h1, a data de atualização, o encarregado e os contatos", (url, title) => {
     const { container } = renderAt(url);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(title);
     const text = page(container).textContent ?? "";
-    expect(text).toMatch(/versão provisória, pendente de revisão jurídica/i);
+    expect(text).toContain("Atualizada em 11 de dezembro de 2026.");
+    expect(text).not.toMatch(/versão provisória|revisão jurídica/i);
+    expect(screen.queryByRole("heading", { name: "Sobre esta versão" })).toBeNull();
+    expect(text).toContain("Encarregado pelo tratamento de dados: contato pelo e-mail da Ouvidoria");
     expect(text).toContain("comercial@hexamedical.com.br");
     expect(text).toContain("ouvidoria@hexamedical.com.br");
   });
 
-  it("a política descreve o que o site faz hoje: formulário da ouvidoria e links de WhatsApp", () => {
+  it("a política descreve o que o site faz hoje: sem rastreadores, Vercel, Ouvidoria, Careverse e WhatsApp", () => {
     const { container } = renderAt("/politica-de-privacidade");
     const text = page(container).textContent ?? "";
+    expect(text).toMatch(/não usa cookies de análise nem de publicidade/);
+    expect(text).toContain("Vercel");
     expect(text).toMatch(/ouvidoria/i);
+    expect(text).toContain("HexaOS");
+    expect(text).toContain("https://www.hexamedical.com.br/lp/careverse/");
+    expect(text).toMatch(/hash/);
+    expect(text).toMatch(/UTM, gclid e fbclid/);
     expect(text).toMatch(/WhatsApp/);
     expect(text).toMatch(/aplicativo|serviço externo/i);
-    expect(text).not.toMatch(/\bbase legal\b.*:\s|\bprazo de guarda\b.*\d/i);
+  });
+
+  it("a política traz bases legais, prazos de guarda e os direitos do art. 18", () => {
+    const { container } = renderAt("/politica-de-privacidade");
+    const text = page(container).textContent ?? "";
+    expect(text).toMatch(/Base legal: o consentimento/);
+    expect(text).toMatch(/legítimo interesse/);
+    expect(text).toMatch(/Registros de acesso: 6 meses/);
+    expect(text).toMatch(/até 24 meses sem interação ou até você revogar o consentimento/);
+    expect(text).toMatch(/art\. 18 da LGPD/);
+    expect(text).toMatch(/Revogação do consentimento/);
+    expect(text).toMatch(/Portabilidade/);
+  });
+
+  it("os termos cobrem Anvisa, marcas de terceiros, uso adequado e foro", () => {
+    const { container } = renderAt("/termos");
+    const text = page(container).textContent ?? "";
+    expect(text).toMatch(/registro na Anvisa/);
+    expect(text).toMatch(/não substitui avaliação médica/);
+    expect(text).toMatch(/Esaote, Careverse/);
+    expect(text).toMatch(/dados de pacientes/);
+    expect(text).toMatch(/foro da comarca da sede da Hexamedical/);
+  });
+
+  it("o controlador mostra o CNPJ só quando a constante está preenchida", () => {
+    const { container } = renderAt("/politica-de-privacidade");
+    const text = page(container).textContent ?? "";
+    expect(text).toContain(`O controlador dos dados é ${LEGAL_ENTITY_NAME}`);
+    if (LEGAL_ENTITY_CNPJ) expect(text).toContain(`CNPJ ${LEGAL_ENTITY_CNPJ}`);
+    else expect(text).not.toMatch(/CNPJ/);
   });
 });
 

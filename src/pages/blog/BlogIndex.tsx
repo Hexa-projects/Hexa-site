@@ -11,7 +11,7 @@ import { postCard } from "./postCard";
 
 /**
  * /blog: os artigos publicados, do mais novo ao mais antigo, cada um com a sua página.
- * Sem artigo publicado (hoje os textos estão em revisão), mostra o aviso e os caminhos para soluções e serviços.
+ * Sem artigo publicado, mostra o aviso e os caminhos para soluções e serviços.
  * `posts` existe para os testes; o site usa os publicados de src/data/blog.ts.
  */
 const BlogIndex = ({ posts = publishedPosts }: { posts?: BlogPost[] }) => {

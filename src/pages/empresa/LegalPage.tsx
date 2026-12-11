@@ -4,7 +4,7 @@ import PageSection from "@/components/page/PageSection";
 import { LEGAL_NOTICE, legalPages, type LegalKind } from "@/data/pages/company";
 
 /**
- * Política de Privacidade e Termos de Uso: uma só h1, o aviso de versão provisória no topo
+ * Política de Privacidade e Termos de Uso: uma só h1, a data de atualização no topo
  * e o texto corrido na coluna de leitura (.page-prose).
  */
 const LegalPage = ({ kind }: { kind: LegalKind }) => {

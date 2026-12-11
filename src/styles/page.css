@@ -1350,6 +1350,15 @@ a.page-card__link:hover .page-card__title svg {
   max-width: 65ch;
   font-size: 1.125rem;
   line-height: 1.65;
+  overflow-wrap: break-word; /* endereços longos na lista de fontes */
+}
+
+/* Intertítulo do artigo: abaixo do h2 de seção, com respiro antes do bloco seguinte. */
+.page .blog-article h2 {
+  max-width: 65ch;
+  margin-top: var(--space-6);
+  font-size: var(--step-1);
+  line-height: 1.2;
 }
 
 .page .blog-article__meta {

@@ -48,40 +48,78 @@ const renderWith = (url: string, posts: BlogPostData[]) =>
     </HelmetProvider>,
   );
 
-describe("blog: rascunhos", () => {
-  it("os três textos antigos são rascunhos (nunca saíram no site atual e têm afirmações sem fonte)", () => {
-    expect(blogPosts).toHaveLength(3);
-    for (const post of blogPosts) expect(post.draft, post.slug).toBe(true);
-    expect(publishedPosts).toEqual([]);
+const SLUGS = ["avancos-ressonancia-coluna", "mitos-e-verdades-ressonancia-magnetica", "ressonancia-magnetica-baixo-campo"];
+const words = (blocks: string[]) => blocks.join(" ").replace(/(^| )## /g, " ").split(/\s+/).filter(Boolean).length;
+
+describe("blog: os três artigos do site", () => {
+  it("estão publicados (sem rascunho), com os slugs de sempre", () => {
+    expect(blogPosts.map((post) => post.slug)).toEqual(SLUGS);
+    for (const post of blogPosts) expect(post.draft, post.slug).toBeUndefined();
+    expect(publishedPosts.map((post) => post.slug).sort()).toEqual([...SLUGS].sort());
   });
 
-  it("o índice mostra o estado vazio honesto, com caminho para soluções, serviços e a equipe", () => {
+  it("cada um tem de 600 a 900 palavras, intertítulos, fecha com a Hexamedical e lista as fontes com endereço", () => {
+    for (const post of blogPosts) {
+      const sources = post.content[post.content.length - 1];
+      const body = post.content.slice(0, -1);
+      expect(sources.startsWith("Fontes: "), post.slug).toBe(true);
+      expect(sources.match(/\(https:\/\/[^\s)]+\)/g)?.length ?? 0, post.slug).toBeGreaterThanOrEqual(3);
+      expect(words(body), post.slug).toBeGreaterThanOrEqual(600);
+      expect(words(body), post.slug).toBeLessThanOrEqual(900);
+      expect(body.filter((block) => block.startsWith("## ")).length, post.slug).toBeGreaterThanOrEqual(3);
+      expect(body[body.length - 1], post.slug).toMatch(/^A Hexamedical trabalha com a linha de ressonância aberta da Esaote/);
+      expect(JSON.stringify(post), post.slug).not.toMatch(/[—–]/);
+    }
+  });
+
+  it("o índice lista os três, com link para cada página", () => {
     const { container } = renderAt("/blog");
+    const list = container.querySelector("#artigos") as HTMLElement;
+    for (const post of blogPosts) {
+      const link = within(list).getByRole("heading", { level: 3, name: post.title }).closest("a");
+      expect(link).toHaveAttribute("href", `/blog/${post.slug}`);
+    }
+    expect(list).not.toHaveTextContent("em revisão");
+  });
+
+  it("a página de cada artigo mostra o título como h1, os intertítulos como h2 e a lista de fontes", () => {
+    for (const post of blogPosts) {
+      const { container, unmount } = renderAt(`/blog/${post.slug}`);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(post.title);
+      const article = container.querySelector("article") as HTMLElement;
+      const headings = within(article).getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
+      expect(headings).toEqual(post.content.filter((block) => block.startsWith("## ")).map((block) => block.slice(3)));
+      expect(article).not.toHaveTextContent("## ");
+      expect(within(article).getByText(/^Fontes: /)).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it("os três entram nas rotas públicas e no sitemap, depois de /blog", () => {
+    const xml = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf8");
+    expect(publicRoutes).toContain("/blog");
+    expect(xml).toContain("https://www.hexamedical.com.br/blog</loc>");
+    for (const post of blogPosts) {
+      expect(publicRoutes).toContain(`/blog/${post.slug}`);
+      expect(xml).toContain(`<loc>https://www.hexamedical.com.br/blog/${post.slug}</loc>`);
+    }
+  });
+});
+
+describe("blog: sem artigo publicado ou com rascunho", () => {
+  it("o índice vazio mostra o aviso honesto, com caminho para soluções, serviços e a equipe", () => {
+    const { container } = renderWith("/blog", []);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const list = container.querySelector("#artigos") as HTMLElement;
     expect(list).toHaveTextContent("Os artigos estão em revisão. Enquanto isso, fale com a equipe.");
     const hrefs = within(list).getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(["/solucoes", "/servicos"]);
-    for (const post of blogPosts) expect(container).not.toHaveTextContent(post.title);
     expect(container.querySelector("#contato")).not.toBeNull();
   });
 
   it("o endereço de um rascunho mostra a 404 do sistema", () => {
-    for (const post of blogPosts) {
-      const { unmount } = renderAt(`/blog/${post.slug}`);
-      expect(screen.getByRole("heading", { level: 1, name: "Página não encontrada" })).toBeInTheDocument();
-      unmount();
-    }
-  });
-
-  it("rascunhos ficam fora das rotas públicas e do sitemap; /blog continua", () => {
-    const xml = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf8");
-    expect(publicRoutes).toContain("/blog");
-    expect(xml).toContain("https://www.hexamedical.com.br/blog</loc>");
-    for (const post of blogPosts) {
-      expect(publicRoutes).not.toContain(`/blog/${post.slug}`);
-      expect(xml).not.toContain(`/blog/${post.slug}`);
-    }
+    renderWith("/blog/rascunho", [...published, { ...fixture("rascunho", "2026-01-01"), draft: true }]);
+    expect(screen.getByRole("heading", { level: 1, name: "Página não encontrada" })).toBeInTheDocument();
   });
 });
 

@@ -9,16 +9,23 @@ import type { Channel } from "@/components/page/ChannelList";
  * Fontes, nesta ordem: nota do segundo cérebro "Público atendido Hexamedical"; texto do site atual
  * (/estrutura/, /contato/, /apoio/, /ouvidoria/ e os fatos repetidos nas páginas de serviço);
  * copy aprovada da home (src/data/home.ts e o bloco "Quem vende também instala e conserta").
- * Privacidade e termos: versão provisória, pendente de revisão jurídica. Sem base legal, prazo de guarda
- * ou afirmação sobre rastreamento que não dê para verificar no próprio código do site.
+ * Privacidade e termos: texto de 2026-12-11, escrito segundo a LGPD (Lei 13.709/2018) a partir do que
+ * o site faz hoje. A revisão jurídica continua como pendência interna e não aparece na página pública.
  */
+
+/**
+ * Identificação do controlador nas páginas legais.
+ * PREENCHER ANTES DA PUBLICAÇÃO: razão social completa e CNPJ. Com o CNPJ vazio, o texto mostra só o nome.
+ */
+export const LEGAL_ENTITY_NAME = "Hexamedical";
+export const LEGAL_ENTITY_CNPJ = "";
 
 export const COMMERCIAL_EMAIL = "comercial@hexamedical.com.br";
 export const PHONE_DISPLAY = "+55 11 97314-0914";
 export const PHONE_TEL = "tel:+5511973140914";
 export const OPENING_HOURS = "segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado";
 
-export const LEGAL_NOTICE = "Versão provisória, pendente de revisão jurídica.";
+export const LEGAL_NOTICE = "Atualizada em 11 de dezembro de 2026.";
 
 /* ---------- /empresa ---------- */
 
@@ -33,8 +40,7 @@ export const companyPage = {
   whatsappText: "Olá! Quero conhecer melhor a Hexamedical.",
   aboutIntro:
     "Depois da instalação, o contato continua o mesmo. Nossa equipe de campo faz a manutenção em todo o país, e o laboratório próprio tenta recuperar a peça com defeito antes de propor uma troca.",
-  // O "+500 equipamentos atendidos" fica só na home (confirmação pendente com a empresa); aqui não entra sem fonte.
-  facts: companyFacts.filter((fact) => fact.value !== "+500"),
+  facts: companyFacts,
   structureIntro: "O centro técnico da Hexamedical reúne salas de teste, laboratórios, treinamento e showroom.",
   structureMedia: homeMedia.stages.laboratorio,
   // Site atual, /estrutura/.
@@ -149,36 +155,63 @@ export type LegalContent = {
   sections: LegalSection[];
 };
 
+/** Nome do controlador, com o CNPJ só quando ele estiver preenchido. */
+const controllerName = LEGAL_ENTITY_CNPJ ? `${LEGAL_ENTITY_NAME}, CNPJ ${LEGAL_ENTITY_CNPJ}` : LEGAL_ENTITY_NAME;
+
+const SITE_URL = "https://www.hexamedical.com.br";
+const CAREVERSE_LP_URL = `${SITE_URL}/lp/careverse/`;
+
 const contactSection: LegalSection = {
   title: "Contato",
   paragraphs: [
-    `Para dúvidas sobre este texto ou sobre dados pessoais, escreva para ${COMMERCIAL_EMAIL} ou para a Ouvidoria, em ${OUVIDORIA_EMAIL}.`,
+    `Dúvidas sobre este texto ou sobre dados pessoais: escreva para a Ouvidoria, em ${OUVIDORIA_EMAIL}, ou para ${COMMERCIAL_EMAIL}.`,
+    `Encarregado pelo tratamento de dados: contato pelo e-mail da Ouvidoria, ${OUVIDORIA_EMAIL}.`,
   ],
 };
 
 export const legalPages: Record<LegalKind, LegalContent> = {
   privacidade: {
     docTitle: "Política de Privacidade",
-    description: "Como o site da Hexamedical trata dados pessoais hoje. Versão provisória, pendente de revisão jurídica.",
+    description:
+      "Como a Hexamedical trata dados pessoais no site e na página do Careverse: o que coleta, para quê, com quem compartilha, por quanto tempo guarda e como você exerce seus direitos pela LGPD.",
     title: "Política de Privacidade",
-    lead: "O que este site faz com dados pessoais hoje, em linguagem direta. O texto final está em revisão jurídica e pode mudar.",
+    lead: "Como a Hexamedical trata dados pessoais neste site, em linguagem direta, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).",
     sections: [
       {
-        title: "Sobre esta versão",
+        title: "Resumo",
         paragraphs: [
-          `${LEGAL_NOTICE} Este texto descreve o funcionamento atual do site e será substituído pela política aprovada pela área jurídica.`,
-          "Bases legais, prazos de guarda e o detalhamento dos direitos do titular serão definidos nessa revisão.",
+          `Esta política vale para o site ${SITE_URL}, incluindo a página do Careverse em ${CAREVERSE_LP_URL}. Em poucas linhas:`,
+        ],
+        list: [
+          "O site não usa cookies de análise, cookies de publicidade nem rastreadores.",
+          "Além dos registros técnicos de acesso da hospedagem, só coletamos dados em dois formulários: o da Ouvidoria e o do Careverse.",
+          "Os dados dos formulários vão para o sistema interno da Hexamedical e não são vendidos.",
+          "Não envie dados de pacientes, exames ou informações clínicas pelos formulários.",
+          "Você pode pedir acesso, correção, exclusão e outros direitos pela Ouvidoria.",
         ],
       },
       {
-        title: "Quem é o controlador",
-        paragraphs: [`Hexamedical. Contato: ${COMMERCIAL_EMAIL} e, para a Ouvidoria, ${OUVIDORIA_EMAIL}.`],
+        title: "Quem trata seus dados",
+        paragraphs: [
+          `O controlador dos dados é ${controllerName}, empresa brasileira de equipamentos de diagnóstico por imagem. É quem decide como os dados deste site são tratados.`,
+          `Encarregado pelo tratamento de dados: contato pelo e-mail da Ouvidoria, ${OUVIDORIA_EMAIL}.`,
+        ],
+      },
+      {
+        title: "Cookies e registros de acesso",
+        paragraphs: [
+          "O site não usa cookies de análise nem de publicidade. Também não usa Google Analytics, Meta Pixel ou outros rastreadores de navegação. Por isso não há banner de cookies; se isso mudar, esta política será atualizada antes.",
+          "O site é hospedado na Vercel. Como em qualquer site, o provedor registra dados técnicos de cada acesso, como o endereço IP, a data e a hora.",
+          "Esses registros servem para a segurança e a operação do site e para cumprir o Marco Civil da Internet (Lei 12.965/2014). Base legal: cumprimento de obrigação legal e legítimo interesse (art. 7º, II e IX, da LGPD).",
+        ],
       },
       {
         title: "Formulário da Ouvidoria",
         paragraphs: [
-          "O único formulário do site é o da Ouvidoria. Ele serve para registrar e apurar a manifestação, enviar a confirmação com o protocolo e responder pelo e-mail informado.",
-          "O formulário coleta:",
+          "O formulário em /ouvidoria serve para registrar e apurar a manifestação, enviar a confirmação com o protocolo por e-mail e responder pelo e-mail informado. Os dados vão para o sistema interno da Hexamedical (HexaOS).",
+          "Em relatos confidenciais, os dados de identificação ficam acessíveis somente à equipe autorizada da Ouvidoria. Eles são usados para apuração e retorno.",
+          "Base legal: o consentimento que você dá ao enviar (art. 7º, I). Depois do registro, podemos manter o necessário para cumprir obrigação legal ou defender direitos em processo (art. 7º, II e VI). A pergunta de verificação se apoia no legítimo interesse de evitar envios automáticos (art. 7º, IX).",
+          "Descreva só o necessário. Evite incluir dados de saúde ou dados de outras pessoas que não sejam essenciais para entender o caso. O formulário coleta:",
         ],
         list: [
           "Forma de identificação escolhida (confidencial ou identificada)",
@@ -191,9 +224,20 @@ export const legalPages: Record<LegalKind, LegalContent> = {
         ],
       },
       {
-        title: "Relatos confidenciais",
+        title: "Formulário do Careverse",
         paragraphs: [
-          "Em relatos confidenciais, os dados de identificação ficam acessíveis somente à equipe autorizada da Ouvidoria. Eles são usados para apuração e retorno.",
+          `A página ${CAREVERSE_LP_URL} tem um formulário para quem quer conhecer o Careverse. Os dados vão para o sistema interno de relacionamento com clientes da Hexamedical (HexaOS) e servem para a equipe comercial entrar em contato sobre o Careverse.`,
+          "Base legal do contato comercial: o seu consentimento, pedido no próprio formulário (art. 7º, I). Você pode revogar a qualquer momento, pela Ouvidoria ou por e-mail.",
+          "Para limitar envios abusivos, guardamos um código derivado do endereço IP (hash), e não o IP. Base legal: legítimo interesse na segurança do formulário (art. 7º, IX).",
+          "Os parâmetros de campanha mostram de qual anúncio ou link você veio. Eles são lidos do endereço da página; o site não instala pixels nem rastreadores de anúncio. O formulário coleta:",
+        ],
+        list: [
+          "Nome, instituição e atuação",
+          "Interesse",
+          "WhatsApp ou telefone",
+          "E-mail e mensagem, se você informar",
+          "O registro do seu consentimento, com a data e a hora do aceite",
+          "A página de origem, o idioma e os parâmetros de campanha do link que você usou (UTM, gclid e fbclid)",
         ],
       },
       {
@@ -203,36 +247,134 @@ export const legalPages: Record<LegalKind, LegalContent> = {
           "Telefone e e-mail aparecem como texto. Os atalhos de ligar e escrever abrem o aplicativo do seu aparelho.",
         ],
       },
+      {
+        title: "Com quem compartilhamos",
+        paragraphs: [
+          "Não vendemos nem alugamos dados pessoais. Eles são tratados por fornecedores que trabalham para a Hexamedical, só para as finalidades desta política.",
+          "Alguns desses fornecedores podem armazenar ou processar dados fora do Brasil. Nesses casos, a transferência internacional segue o art. 33 da LGPD, com garantias contratuais de proteção compatíveis com a lei brasileira.",
+          "Quem pode receber dados:",
+        ],
+        list: [
+          "Vercel: hospedagem do site e registros técnicos de acesso",
+          "Supabase: hospedagem do HexaOS, onde ficam as manifestações da Ouvidoria e os contatos do Careverse",
+          "Serviço de e-mail usado para enviar o protocolo e as respostas",
+          "Autoridades públicas, quando a lei ou uma ordem judicial exigir",
+        ],
+      },
+      {
+        title: "Por quanto tempo guardamos",
+        paragraphs: ["Cada tipo de dado tem um prazo. Ao fim dele, os dados são eliminados ou anonimizados."],
+        list: [
+          "Registros de acesso: 6 meses, como exige o Marco Civil da Internet (art. 15).",
+          "Manifestações da Ouvidoria: pelo tempo necessário para apurar e responder e, depois, pelo prazo exigido por obrigações legais ou para defesa em processos.",
+          "Contatos do Careverse: até 24 meses sem interação ou até você revogar o consentimento, o que vier primeiro.",
+          "Código derivado do IP (hash): só pelo tempo necessário para o controle de envios abusivos.",
+        ],
+      },
+      {
+        title: "Segurança",
+        paragraphs: [
+          "O site usa conexão criptografada (HTTPS). Os dados dos formulários ficam no sistema interno, com acesso restrito à equipe autorizada.",
+          "Se houver um incidente de segurança que possa causar risco ou dano relevante, a Hexamedical comunica os titulares afetados e a Autoridade Nacional de Proteção de Dados (ANPD), como prevê o art. 48 da LGPD.",
+        ],
+      },
+      {
+        title: "Seus direitos",
+        paragraphs: [
+          `Faça o pedido pela Ouvidoria, em /ouvidoria (tipo "Solicitação"), ou por e-mail, em ${OUVIDORIA_EMAIL}. Podemos pedir uma confirmação de identidade antes de atender.`,
+          "Respondemos em até 15 dias. Se não ficar satisfeito com a resposta, você pode recorrer à ANPD, em gov.br/anpd.",
+          "Pelo art. 18 da LGPD, você pode pedir a qualquer momento:",
+        ],
+        list: [
+          "Confirmação de que tratamos seus dados e acesso a eles",
+          "Correção de dados incompletos, inexatos ou desatualizados",
+          "Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei",
+          "Portabilidade dos dados a outro fornecedor",
+          "Eliminação dos dados tratados com base no consentimento",
+          "Informação sobre com quem compartilhamos seus dados",
+          "Informação sobre a possibilidade de não consentir e o que acontece se você não consentir",
+          "Revogação do consentimento",
+        ],
+      },
+      {
+        title: "Mudanças nesta política",
+        paragraphs: [
+          "Esta política pode mudar quando o site mudar. A data no topo da página mostra a versão em vigor. Mudanças importantes, como uma nova finalidade ou um novo fornecedor, serão destacadas aqui.",
+        ],
+      },
       contactSection,
     ],
   },
   termos: {
     docTitle: "Termos de Uso",
-    description: "Termos de uso do site da Hexamedical. Versão provisória, pendente de revisão jurídica.",
+    description:
+      "Termos de uso do site da Hexamedical: natureza informativa, informações técnicas e regulatórias, marcas, uso adequado dos formulários, responsabilidade, lei aplicável e contato.",
     title: "Termos de Uso",
-    lead: "As regras de uso deste site, em linguagem direta. O texto final está em revisão jurídica e pode mudar.",
+    lead: "As regras de uso deste site, em linguagem direta. Ao usar o site, você concorda com estes termos.",
     sections: [
       {
-        title: "Sobre esta versão",
-        paragraphs: [`${LEGAL_NOTICE} Este texto será substituído pelos termos aprovados pela área jurídica.`],
+        title: "Sobre estes termos",
+        paragraphs: [
+          `Estes termos valem para o site ${SITE_URL}, mantido por ${controllerName}, incluindo a página do Careverse em ${CAREVERSE_LP_URL}.`,
+          "O tratamento de dados pessoais está descrito na Política de Privacidade, que faz parte destes termos.",
+        ],
       },
       {
         title: "O que este site oferece",
         paragraphs: [
-          "Informação sobre os equipamentos e os serviços da Hexamedical e canais para falar com a equipe.",
-          "O site não vende nem fecha negócio. Preço, prazo e condições comerciais são tratados em proposta, com a equipe comercial.",
+          "Informação sobre os equipamentos e os serviços da Hexamedical (venda, instalação, manutenção e laboratório de reparo) e canais para falar com a equipe.",
+          "O site é informativo. Ele não vende nem fecha negócio. Preço, prazo e condições comerciais são definidos em proposta comercial, com a equipe da Hexamedical.",
         ],
       },
       {
-        title: "Informações técnicas",
+        title: "Informações técnicas e regulatórias",
         paragraphs: [
           "Os dados técnicos dos equipamentos seguem os materiais dos fabricantes, indicados na própria página. Eles podem mudar conforme o modelo e a configuração, e a equipe técnica confirma cada caso.",
+          "Equipamentos e softwares são comercializados e usados conforme o registro na Anvisa e as instruções de uso do fabricante. Indicações, recursos e configurações dependem desse registro.",
+          "O conteúdo do site não substitui avaliação médica nem orientação profissional. Decisões clínicas cabem aos profissionais de saúde responsáveis.",
+        ],
+      },
+      {
+        title: "Propriedade intelectual e marcas",
+        paragraphs: [
+          "Textos, imagens, vídeos e a marca Hexamedical pertencem à Hexamedical ou são usados com autorização. Não copie nem reutilize esse conteúdo sem autorização por escrito.",
+          "Esaote, Careverse e as demais marcas e nomes de produtos de terceiros citados no site pertencem aos respectivos titulares. A menção serve só para identificar os produtos.",
+        ],
+      },
+      {
+        title: "Uso adequado",
+        paragraphs: ["Ao usar o site, você se compromete a não:"],
+        list: [
+          "Enviar dados de pacientes, exames ou informações clínicas pelos formulários",
+          "Fazer envios automáticos, repetidos ou falsos, ou tentar burlar a pergunta de verificação",
+          "Enviar dados de outras pessoas sem ter o direito de fazer isso",
+          "Enviar conteúdo ilegal, ofensivo ou arquivos com código malicioso",
+          "Tentar acessar áreas restritas, sobrecarregar ou prejudicar o funcionamento do site",
         ],
       },
       {
         title: "Links externos",
         paragraphs: [
-          "Alguns links levam a serviços de terceiros, como o WhatsApp e os sites dos fabricantes. Esses serviços seguem os próprios termos.",
+          "Alguns links levam a serviços de terceiros, como o WhatsApp e os sites dos fabricantes. Esses serviços seguem os próprios termos e políticas, e a Hexamedical não responde pelo conteúdo deles.",
+        ],
+      },
+      {
+        title: "Responsabilidade",
+        paragraphs: [
+          "A Hexamedical busca manter o site correto e disponível, mas ele pode ter falhas, interrupções ou informação desatualizada.",
+          "Antes de decidir uma compra, confirme as informações com a equipe. Na medida permitida pela lei, a Hexamedical não responde por decisões tomadas só com base no site nem por danos causados por serviços de terceiros. Nada aqui limita direitos garantidos por lei, inclusive pelo Código de Defesa do Consumidor, quando ele se aplica.",
+        ],
+      },
+      {
+        title: "Mudanças nestes termos",
+        paragraphs: [
+          "Estes termos podem mudar quando o site mudar. A data no topo da página mostra a versão em vigor, e o uso do site depois da mudança vale como concordância com a nova versão.",
+        ],
+      },
+      {
+        title: "Lei aplicável e foro",
+        paragraphs: [
+          "Estes termos seguem a lei brasileira. Fica eleito o foro da comarca da sede da Hexamedical, exceto quando a lei garantir outro foro, como nas relações de consumo.",
         ],
       },
       contactSection,

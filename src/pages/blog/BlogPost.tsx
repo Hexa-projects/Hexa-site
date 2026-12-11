@@ -11,6 +11,7 @@ import { postCard } from "./postCard";
 
 /**
  * /blog/:slug: um artigo. Título é o único h1 (no hero); data, categoria e texto ficam no <article>, na coluna de leitura.
+ * Bloco do texto que começa com "## " vira intertítulo (h2); os demais são parágrafos.
  * Fecha com os outros artigos e a triagem, com a mensagem do artigo na trilha de compra.
  * Slug desconhecido ou de rascunho mostra a 404 do sistema no próprio endereço.
  * `posts` existe para os testes; o site usa os publicados de src/data/blog.ts.
@@ -42,9 +43,9 @@ const BlogPost = ({ posts = publishedPosts }: { posts?: BlogPostData[] }) => {
               <span aria-hidden="true"> · </span>
               <span>{post.category}</span>
             </p>
-            {post.content.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            {post.content.map((block) =>
+              block.startsWith("## ") ? <h2 key={block}>{block.slice(3)}</h2> : <p key={block}>{block}</p>,
+            )}
           </article>
         </div>
       </section>
