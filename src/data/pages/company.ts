@@ -238,6 +238,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
           "E-mail e mensagem, se você informar",
           "O registro do seu consentimento, com a data e a hora do aceite",
           "A página de origem, o idioma e os parâmetros de campanha do link que você usou (UTM, gclid e fbclid)",
+          "Dados técnicos do navegador (user agent) e o código derivado do IP (hash), para segurança",
         ],
       },
       {
@@ -263,12 +264,12 @@ export const legalPages: Record<LegalKind, LegalContent> = {
       },
       {
         title: "Por quanto tempo guardamos",
-        paragraphs: ["Cada tipo de dado tem um prazo. Ao fim dele, os dados são eliminados ou anonimizados."],
+        paragraphs: ["Guardamos cada tipo de dado só pelo tempo necessário para a finalidade. Quando ela termina, ou quando você pede, os dados são eliminados ou anonimizados, salvo obrigação legal de guarda."],
         list: [
-          "Registros de acesso: 6 meses, como exige o Marco Civil da Internet (art. 15).",
+          "Registros técnicos de acesso: pelo prazo do provedor de hospedagem e pelo prazo exigido pelo Marco Civil da Internet (art. 15), quando aplicável.",
           "Manifestações da Ouvidoria: pelo tempo necessário para apurar e responder e, depois, pelo prazo exigido por obrigações legais ou para defesa em processos.",
-          "Contatos do Careverse: até 24 meses sem interação ou até você revogar o consentimento, o que vier primeiro.",
-          "Código derivado do IP (hash): só pelo tempo necessário para o controle de envios abusivos.",
+          "Contatos do Careverse: enquanto houver relação comercial ou interesse no contato, até você revogar o consentimento ou pedir a exclusão.",
+          "Código derivado do IP (hash) e dados do navegador: guardados junto com o registro do contato, pelo mesmo prazo, para a segurança do formulário.",
         ],
       },
       {

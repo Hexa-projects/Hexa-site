@@ -193,3 +193,24 @@ describe("blog: estilo", () => {
     expect(block).toMatch(/\.blog-article__meta\s*\{[^}]*color:\s*var\(--ink-2\)/);
   });
 });
+
+describe("fontes dos artigos clicáveis", () => {
+  it("cada endereço da lista de fontes vira link que abre em nova aba", () => {
+    for (const post of publishedPosts) {
+      const { container, unmount } = renderAt(`/blog/${post.slug}`);
+      const sources = post.content.find((block) => block.startsWith("Fontes:"))!;
+      const urls = sources.match(/https?:\/\/[^\s)]+/g) ?? [];
+      expect(urls.length, post.slug).toBeGreaterThan(0);
+      const paragraph = Array.from(container.querySelectorAll("article p")).find((p) => p.textContent?.startsWith("Fontes:"))!;
+      const links = Array.from(paragraph.querySelectorAll("a"));
+      expect(links.map((a) => a.getAttribute("href")), post.slug).toEqual(urls);
+      for (const a of links) {
+        expect(a).toHaveAttribute("target", "_blank");
+        expect(a).toHaveAttribute("rel", "noopener noreferrer");
+      }
+      // O texto do parágrafo não muda: os links envolvem os mesmos endereços.
+      expect(paragraph.textContent).toBe(sources);
+      unmount();
+    }
+  });
+});

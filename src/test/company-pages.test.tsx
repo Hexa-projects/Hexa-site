@@ -494,8 +494,11 @@ describe("páginas legais", () => {
     const text = page(container).textContent ?? "";
     expect(text).toMatch(/Base legal: o consentimento/);
     expect(text).toMatch(/legítimo interesse/);
-    expect(text).toMatch(/Registros de acesso: 6 meses/);
-    expect(text).toMatch(/até 24 meses sem interação ou até você revogar o consentimento/);
+    // Só prazos que o site cumpre hoje: sem rotina de expurgo nem guarda própria de logs (revisão de 2026-12-11).
+    expect(text).toMatch(/Registros técnicos de acesso: pelo prazo do provedor de hospedagem/);
+    expect(text).toMatch(/até você revogar o consentimento ou pedir a exclusão/);
+    expect(text).not.toMatch(/6 meses|24 meses/);
+    expect(text).toMatch(/user agent/);
     expect(text).toMatch(/art\. 18 da LGPD/);
     expect(text).toMatch(/Revogação do consentimento/);
     expect(text).toMatch(/Portabilidade/);

@@ -16,6 +16,19 @@ import { postCard } from "./postCard";
  * Slug desconhecido ou de rascunho mostra a 404 do sistema no próprio endereço.
  * `posts` existe para os testes; o site usa os publicados de src/data/blog.ts.
  */
+/** Endereços http(s) no texto (como os da lista de fontes) viram links que abrem em nova aba. */
+const URL_PATTERN = /(https?:\/\/[^\s)]+)/g;
+const withLinks = (text: string) =>
+  text.split(URL_PATTERN).map((part, index) =>
+    index % 2 === 1 ? (
+      <a key={part + index} href={part} target="_blank" rel="noopener noreferrer">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+
 const BlogPost = ({ posts = publishedPosts }: { posts?: BlogPostData[] }) => {
   const { slug = "" } = useParams();
   const visible = publishedNewestFirst(posts);
@@ -44,7 +57,7 @@ const BlogPost = ({ posts = publishedPosts }: { posts?: BlogPostData[] }) => {
               <span>{post.category}</span>
             </p>
             {post.content.map((block) =>
-              block.startsWith("## ") ? <h2 key={block}>{block.slice(3)}</h2> : <p key={block}>{block}</p>,
+              block.startsWith("## ") ? <h2 key={block}>{block.slice(3)}</h2> : <p key={block}>{withLinks(block)}</p>,
             )}
           </article>
         </div>
