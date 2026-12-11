@@ -192,7 +192,7 @@ A home entra pelo anel da ressonância e depois acende a luz. A abertura acontec
 
 ## Layout
 
-Coluna de conteúdo com `--content-max` 88rem e `--gutter` `clamp(1rem, 4vw, 3.5rem)`. Seções com `--space-9` (7rem) em cima e embaixo no desktop e `--space-8` abaixo de 1024 px. Cabeça de seção até 46rem; parágrafos até 52ch. Cabeçalho com 80 px (68 px abaixo de 1024 px).
+Coluna de conteúdo com `--content-max` 88rem e `--gutter` `clamp(1rem, 4vw, 3.5rem)`. Seções com `--space-9` (7rem) em cima e embaixo no desktop e `--space-8` abaixo de 1024 px. No celular (< 768 px) cada seção tem `--space-7` (48 px) em cima e embaixo e o título fica a `--space-5` (24 px) do conteúdo; na home as dobras alternam a areia clara com faixas `sand-100` (Catálogo e Vídeos), e nas internas um fio `rule-light` fica no meio entre seções claras seguidas. Cabeça de seção até 46rem; parágrafos até 52ch. Cabeçalho com 80 px (68 px abaixo de 1024 px).
 
 Pontos de quebra: 1024 px separa desktop de celular/tablet (mesmo corte do matchMedia e da decisão de modo); 640 px ajusta o celular pequeno. Abaixo de 1024 px o conteúdo vem antes da imagem (no imersivo, só a abertura e a faixa do anel ficam presas): o hero empilha texto, o vídeo em banner 16:9 na largura do conteúdo (raio `md`), crédito e pausa; a coluna do anel vira a faixa fixa no topo (imersivo) ou some, com um emblema em cada etapa (leve).
 
