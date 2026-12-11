@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { navigation } from "@/data/navigation";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
 
 const footerLinks = navigation.map((item) => ({
   title: item.label,
@@ -8,6 +9,7 @@ const footerLinks = navigation.map((item) => ({
 }));
 
 const Footer = () => {
+  const mobile = useMobileLayout();
   return (
     <footer className="site-footer">
       <div className="site-footer__top">
@@ -19,18 +21,31 @@ const Footer = () => {
           </Link>
         </div>
         <div className="site-footer__nav">
-          {footerLinks.map((group) => (
-            <div key={group.title} className="site-footer__group">
-              <h2>{group.title}</h2>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <Link to={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {footerLinks.map((group) =>
+            mobile ? (
+              <details key={group.title} className="site-footer__group">
+                <summary>{group.title}</summary>
+                <ul>
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link to={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <div key={group.title} className="site-footer__group">
+                <h2>{group.title}</h2>
+                <ul>
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link to={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          )}
         </div>
       </div>
       <div className="site-footer__meta">

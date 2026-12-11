@@ -1,8 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { navigation } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import { whatsappHref } from "@/data/home";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
+import { OPEN_MENU_EVENT, openMobileMenu, type OpenMenuDetail } from "@/lib/mobileMenu";
+import MobileMenu from "./MobileMenu";
+import { WHATSAPP_MESSAGE } from "./MobileDock";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -10,6 +16,9 @@ const Header = () => {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
+  const mobile = useMobileLayout();
+  const [menu, setMenu] = useState<{ search: boolean } | null>(null);
+  const closeMenu = useCallback(() => setMenu(null), []);
   const location = useLocation();
   // Na home o cabeçalho flutua transparente sobre a abertura clara e ganha fundo ao rolar.
   const overlay = location.pathname === "/";
@@ -21,6 +30,17 @@ const Header = () => {
     setOpenDropdown(null);
   }, [location.pathname]);
 
+  // A home (e o botão "Buscar") pedem a abertura do menu pelo evento.
+  useEffect(() => {
+    if (!mobile) {
+      setMenu(null);
+      return;
+    }
+    const onOpen = (event: Event) => setMenu({ search: Boolean((event as CustomEvent<OpenMenuDetail>).detail?.search) });
+    window.addEventListener(OPEN_MENU_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_MENU_EVENT, onOpen);
+  }, [mobile]);
+
   // Some ao rolar para baixo e volta ao subir; nunca some com o menu aberto ou com foco dentro.
   useEffect(() => {
     let last = window.scrollY;
@@ -31,7 +51,7 @@ const Header = () => {
       const focusInside = header.current?.contains(document.activeElement) ?? false;
       setScrolled(y > 24);
       if (Math.abs(y - last) < 6) return;
-      setHidden(y > last && y > 160 && !mobileOpen && !focusInside);
+      setHidden(!mobile && y > last && y > 160 && !mobileOpen && !focusInside);
       last = y;
     };
     const onScroll = () => {
@@ -44,7 +64,37 @@ const Header = () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, mobile]);
+
+  if (mobile) {
+    return (
+      <>
+        <header ref={header} className={cn("site-header", "site-header--mobile", overlay && "site-header--overlay", scrolled && "is-scrolled")}>
+          <div className="site-header__inner">
+            <Link to="/" className="site-header__brand" aria-label="Hexamedical, página inicial">
+              <img src="/assets/brand/hexamedical-logo.webp" alt="Hexamedical" width={108} height={28} className="site-header__logo" />
+            </Link>
+            <button type="button" className="mobile-ico" aria-label="Buscar" onClick={() => openMobileMenu({ search: true })}>
+              <Search aria-hidden="true" />
+            </button>
+            <a
+              className="mobile-ico mobile-ico--wa"
+              aria-label="WhatsApp"
+              href={whatsappHref(WHATSAPP_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon />
+            </a>
+            <button type="button" className="mobile-ico" aria-label="Abrir menu" onClick={() => openMobileMenu()}>
+              <Menu aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+        {menu && <MobileMenu focusSearch={menu.search} onClose={closeMenu} />}
+      </>
+    );
+  }
 
   return (
     <header
