@@ -9,6 +9,8 @@ import SpecTable from "@/components/page/SpecTable";
 import CardGrid from "@/components/page/CardGrid";
 import Faq from "@/components/page/Faq";
 import PageContact from "@/components/page/PageContact";
+import { CompareCards } from "@/components/page/CompareTable";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
 import { bannerClip } from "@/components/home/heroClip";
 import { whatsappHref } from "@/data/home";
 import { homeMedia } from "@/data/homeMedia";
@@ -33,7 +35,7 @@ const savesData = () =>
 /**
  * A cena da página: o vídeo oficial do Magnifico Open (o mesmo do túnel da home) abre de um círculo até o
  * quadro inteiro enquanto a seção fica presa, e os três dados entram em sequência.
- * Só no modo imersivo (desktop e celular). Modo leve ou movimento reduzido: sem pin, tudo visível,
+ * Só no modo imersivo e só no computador (o celular e o tablet seguem como o modo leve). Modo leve ou movimento reduzido: sem pin, tudo visível,
  * e com movimento reduzido ou economia de dados o vídeo fica no pôster. Sem palco WebGL e sem Lenis: o anel é um elemento da página.
  */
 const MagnificoScene = () => {
@@ -122,7 +124,8 @@ const MagnificoScene = () => {
       // o círculo abriria fora da vista e o botão de pausa ficaria cortado: a cena segue como no modo leve.
       const fits = frame.current.offsetHeight <= window.innerHeight;
 
-      if (mode === "immersive" && fits) {
+      // A trava é só do computador: no celular (e no tablet) os dados entram como no modo leve.
+      if (mode === "immersive" && fits && desktop) {
         const state = { open: 0 };
         // offsetWidth/Height: a caixa do layout, sem o recorte. O recorte e o anel são simétricos à caixa,
         // então o círculo fica no centro do vídeo antes, durante e depois da trava.
@@ -154,9 +157,9 @@ const MagnificoScene = () => {
             defaults: { ease: "none" },
             scrollTrigger: {
               trigger: frame.current,
-              // Desktop: o quadro ocupa a tela. Celular: o quadro (banner e dados) trava inteiro, encostado embaixo.
-              start: desktop ? "top top" : "clamp(bottom bottom)",
-              end: desktop ? "+=200%" : "+=110%",
+              // O quadro ocupa a tela.
+              start: "top top",
+              end: "+=200%",
               pin: true,
               scrub: 0.6,
               onRefresh: apply,
@@ -252,7 +255,7 @@ const MagnificoScene = () => {
  * No celular cada linha vira um bloco (região, cobertura e observação empilhadas), sem rolar de lado.
  * Os papéis ARIA explícitos mantêm a semântica de tabela quando o CSS troca o `display` das células.
  */
-const CoverageTable = ({ caption, source, columns, rows }: CompareTableData) => (
+const CoverageGrid = ({ caption, source, columns, rows }: CompareTableData) => (
   <div className="page-spec mag-coverage" data-reveal="media">
     <table role="table">
       <caption>{caption}</caption>
@@ -286,6 +289,12 @@ const CoverageTable = ({ caption, source, columns, rows }: CompareTableData) => 
     <p className="page-spec__source">Fonte: {source}</p>
   </div>
 );
+
+/** No celular a cobertura vira um cartão por região, com barra nas porcentagens. */
+const CoverageTable = (props: CompareTableData) => {
+  const mobile = useMobileLayout();
+  return mobile ? <CompareCards {...props} /> : <CoverageGrid {...props} />;
+};
 
 /** /solucoes/magnifico-open: a página-vitrine do Magnifico Open, a única interna com uma cena presa ao scroll. */
 const MagnificoPage = () => {

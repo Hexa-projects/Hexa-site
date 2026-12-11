@@ -162,11 +162,12 @@ describe("Magnifico Open: cena do vídeo", () => {
     expect(ScrollTrigger.getAll()).toHaveLength(0);
   });
 
-  it("no celular imersivo também prende a cena", () => {
+  it("no celular imersivo não prende a cena: os dados entram como no modo leve", () => {
     setScreen({ wide: false, reduced: false });
     window.history.pushState({}, "", `${ROUTE}?palco=imersivo`);
     const { unmount } = renderPage();
-    expect(pins()).toHaveLength(1);
+    expect(pins()).toHaveLength(0);
+    expect((scene().querySelector(".mag-scene__aperture") as HTMLElement).style.clipPath).toBe("");
     unmount();
   });
 

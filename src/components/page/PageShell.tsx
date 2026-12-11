@@ -4,7 +4,10 @@ import { useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { usePageReveal } from "@/motion/usePageReveal";
 import { canonicalUrl } from "@/data/routes";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
+import SectionTabs from "./SectionTabs";
 import "@/styles/page.css";
+import "@/styles/page-mobile.css";
 
 /**
  * Casca de toda página interna: cabeçalho claro, rodapé, título "<página> | Hexamedical", descrição e link canônico.
@@ -26,6 +29,7 @@ const PageShell = ({
   const root = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   usePageReveal(root);
+  const mobile = useMobileLayout();
 
   return (
     <Layout>
@@ -34,6 +38,7 @@ const PageShell = ({
         <meta name="description" content={description} />
         {canonical && <link rel="canonical" href={canonicalUrl(pathname)} />}
       </Helmet>
+      {mobile && <SectionTabs root={root} />}
       <div ref={root} className="page">
         {children}
       </div>

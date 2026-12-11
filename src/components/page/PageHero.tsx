@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import type { MediaImage, MediaVideo } from "@/data/homeMedia";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
 import PageLink from "./PageLink";
 
 export type PageCrumb = { label: string; href?: string };
@@ -102,6 +103,9 @@ const HeroVideo = ({ video }: { video: MediaVideo }) => {
 const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: PageHeroProps) => {
   const titleId = useId();
   const last = crumbs.length - 1;
+  const mobile = useMobileLayout();
+  // No celular a trilha some e fica só o passo para trás: a penúltima migalha, se ela levar a algum lugar.
+  const parent = last > 0 ? crumbs[last - 1] : undefined;
 
   return (
     <section className={`page-hero page-hero--${tone}${media ? "" : " page-hero--text"}`} aria-labelledby={titleId}>
@@ -113,6 +117,11 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
         </svg>
       )}
       <div className="page-hero__inner">
+        {mobile && parent?.href && (
+          <Link to={parent.href} className="page-back">
+            ‹ {parent.label}
+          </Link>
+        )}
         <nav className="page-crumbs" aria-label="Você está em">
           <ol>
             {crumbs.map((crumb, index) => (
