@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { homeMedia } from "@/data/homeMedia";
+import { heroCopy } from "@/data/home";
 import { duration, ease, gsap, ScrollTrigger } from "@/lib/motion";
 import { useMotionScope } from "@/motion/useMotionScope";
 import { stageState } from "@/motion/stage/stageState";
@@ -221,11 +222,10 @@ const HomeHero = ({ mode }: { mode: StageMode }) => {
 
         <div ref={copy} className="hero__copy">
           <h1 id="hero-title" ref={title} className="hero__title">
-            Ressonância magnética que cabe na sua clínica.
+            {heroCopy.title}
           </h1>
           <p className="hero__lead">
-            Sistemas abertos Esaote com instalação a partir de 9 m² e consumo de até 3 kW. A Hexamedical projeta a sala, instala e faz a
-            manutenção, com laboratório próprio para reparo de peças.
+            {heroCopy.lead}
           </p>
           <div className="hero__actions">
             <Link to="/solucoes/ressonancia-magnetica" className="button button--primary">

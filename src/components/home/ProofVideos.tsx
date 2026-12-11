@@ -6,7 +6,7 @@ import type { MediaVideo } from "@/data/homeMedia";
  * Vídeo de prova: pôster com o botão do sistema; os controles do navegador
  * só aparecem depois que a pessoa escolhe assistir.
  */
-const ProofVideo = ({ video, caption, className }: { video: MediaVideo; caption: string; className: string }) => {
+export const ProofVideo = ({ video, caption, className }: { video: MediaVideo; caption: string; className: string }) => {
   const element = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 

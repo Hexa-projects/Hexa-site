@@ -16,9 +16,23 @@ import { companyFacts, lifecycle, showroom, triage } from "@/data/home";
 import { detectStageMode, type StageMode } from "@/motion/capability";
 import StageCanvas from "@/motion/stage/StageCanvas";
 import SmoothScroll from "@/motion/SmoothScroll";
+import MobileHome from "@/components/home/mobile/MobileHome";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
 import "@/styles/home.css";
 
-const Index = () => {
+const HomeHead = () => (
+  <Helmet>
+    <title>Ressonância magnética, instalação e manutenção | Hexamedical</title>
+    <meta
+      name="description"
+      content="Ressonância magnética Esaote, projeto da sala, instalação, manutenção em todo o Brasil e laboratório próprio de eletrônica. Um parceiro técnico durante toda a vida do equipamento."
+    />
+    <link rel="canonical" href={canonicalUrl("/")} />
+  </Helmet>
+);
+
+/** Computador e tablet: o palco de anéis, a rolagem suave e a cena presa da abertura. */
+const DesktopHome = () => {
   const [mode, setMode] = useState<StageMode>(detectStageMode);
   const [wide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches);
   const downgrade = useCallback(() => setMode("light"), []);
@@ -40,14 +54,7 @@ const Index = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>Ressonância magnética, instalação e manutenção | Hexamedical</title>
-        <meta
-          name="description"
-          content="Ressonância magnética Esaote, projeto da sala, instalação, manutenção em todo o Brasil e laboratório próprio de eletrônica. Um parceiro técnico durante toda a vida do equipamento."
-        />
-        <link rel="canonical" href={canonicalUrl("/")} />
-      </Helmet>
+      <HomeHead />
 
       <div ref={home} className="home" data-stage={mode}>
         <StageCanvas mode={mode} onDowngrade={downgrade} />
@@ -62,6 +69,18 @@ const Index = () => {
           <ContactTriage items={triage} />
         </div>
       </div>
+    </Layout>
+  );
+};
+
+/** No celular a home é outra (sem palco, sem rolagem suave, sem cena presa), por isso nada do palco roda lá. */
+const Index = () => {
+  const mobile = useMobileLayout();
+  if (!mobile) return <DesktopHome />;
+  return (
+    <Layout>
+      <HomeHead />
+      <MobileHome />
     </Layout>
   );
 };
