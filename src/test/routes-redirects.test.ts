@@ -111,6 +111,13 @@ describe("landing do Careverse servida pelo próprio projeto", () => {
     for (const { path: base, origin } of externalLandings) {
       const root = vercel.rewrites.findIndex((r) => r.source === base && r.destination === `${origin}/`);
       const deep = vercel.rewrites.findIndex((r) => r.source === `${base}/:path*` && r.destination === `${origin}/:path*`);
+      // A Vercel não aplica "/lp/careverse" nem ":path*" a endereços com barra final: cada forma tem regra própria.
+      const rootSlash = vercel.rewrites.findIndex((r) => r.source === `${base}/` && r.destination === `${origin}/`);
+      const deepSlash = vercel.rewrites.findIndex((r) => r.source === `${base}/:path*/` && r.destination === `${origin}/:path*/`);
+      expect(rootSlash, `${base}/`).toBeGreaterThanOrEqual(0);
+      expect(deepSlash, `${base}/:path*/`).toBeGreaterThanOrEqual(0);
+      expect(rootSlash).toBeLessThan(fallback);
+      expect(deepSlash).toBeLessThan(fallback);
       expect(root, base).toBeGreaterThanOrEqual(0);
       expect(deep, `${base}/:path*`).toBeGreaterThanOrEqual(0);
       expect(root).toBeLessThan(fallback);

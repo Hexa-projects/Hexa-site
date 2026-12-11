@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/lp/careverse/",
+      "destination": "https://careverse-landing-origin.vercel.app/"
+    },
+    {
+      "source": "/lp/careverse/:path*/",
+      "destination": "https://careverse-landing-origin.vercel.app/:path*/"
+    },
+    {
       "source": "/lp/careverse",
       "destination": "https://careverse-landing-origin.vercel.app/"
     },
