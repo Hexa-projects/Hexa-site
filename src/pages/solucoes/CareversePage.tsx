@@ -5,7 +5,6 @@ import PageSection from "@/components/page/PageSection";
 import PointList from "@/components/page/PointList";
 import CardGrid from "@/components/page/CardGrid";
 import Faq from "@/components/page/Faq";
-import { whatsappHref } from "@/data/home";
 import { careverse, careverseMedia } from "@/data/pages/careverse";
 
 const Paragraphs = ({ items }: { items: readonly string[] }) => (
@@ -18,11 +17,11 @@ const Paragraphs = ({ items }: { items: readonly string[] }) => (
 
 /**
  * /solucoes/careverse: a landing do Careverse (antes em /lp/careverse) dentro do sistema, montada só com o kit.
- * Uma conversão só, "Solicitar demonstração" no WhatsApp, no hero e no fechamento (o mesmo link).
+ * Uma conversão só, "Solicitar demonstração", no hero e no fechamento: o formulário da landing (/lp/careverse/), que cria o card no HexaOS.
  * Sem triagem, formulário ou download: a página não abre um segundo caminho de contato.
  */
 const CareversePage = () => {
-  const demo = whatsappHref(careverse.whatsappText);
+  const demo = careverse.demoHref;
   const { modules, heart, workflow, evidence, closing } = careverse;
   const [usageNote, materialNote] = careverse.regulatoryNotes;
 
@@ -66,7 +65,7 @@ const CareversePage = () => {
 
       <PageSection id="demonstracao" title={closing.title} intro={<Paragraphs items={closing.intro} />}>
         <p>
-          <a className="button button--primary" href={demo} target="_blank" rel="noopener noreferrer">
+          <a className="button button--primary" href={demo}>
             {careverse.cta} <ArrowUpRight aria-hidden="true" />
           </a>
         </p>

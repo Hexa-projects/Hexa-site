@@ -54,7 +54,7 @@ describe("empresa: fatos com fonte", () => {
     expect(companyPage.description).not.toMatch(/representa/i);
   });
 
-  it("a faixa de números de /empresa não mostra o +500 (sem fonte); a home mantém", () => {
+  it("nem /empresa nem a home mostram o +500 (sem fonte)", () => {
     const { container } = renderAt("/empresa");
     const text = page(container).textContent ?? "";
     expect(text).not.toContain("+500");
@@ -71,8 +71,8 @@ describe("empresa", () => {
   it("companyFacts da home usa o rótulo das salas de teste do site atual", () => {
     const salas = companyFacts.find((fact) => fact.value === "3 salas");
     expect(salas?.label).toBe(SALAS);
-    // O "+500" continua como está (confirmação pendente com a empresa).
-    expect(companyFacts.map((fact) => fact.value)).toContain("+500");
+    // O "+500" saiu da home em 2026-12-11 (sem fonte nem confirmação).
+    expect(companyFacts.map((fact) => fact.value)).not.toContain("+500");
   });
 
   it("/empresa mostra os números, a estrutura de /estrutura/, a cobertura e o público atendido", () => {

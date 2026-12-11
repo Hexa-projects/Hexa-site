@@ -97,7 +97,8 @@ export const careverse = {
   context: "Careverse Digital Heart™ · Inteligência artificial em cardiologia",
   /** A única conversão da página: o mesmo botão no hero e no fechamento. */
   cta: "Solicitar demonstração",
-  whatsappText: "Olá! Quero solicitar uma demonstração do Careverse.",
+  /** Formulário da landing (/lp/careverse/): cria o card no Funil Hexa IA BR do HexaOS, com consentimento LGPD. */
+  demoHref: "/lp/careverse/#demonstracao",
   regulatoryNotes,
 
   modules: {

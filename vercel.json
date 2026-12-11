@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/lp/careverse",
+      "destination": "https://careverse-landing-origin.vercel.app/"
+    },
+    {
+      "source": "/lp/careverse/:path*",
+      "destination": "https://careverse-landing-origin.vercel.app/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -104,16 +112,6 @@
     {
       "source": "/area-veterinaria-hexamedical/",
       "destination": "/solucoes/veterinaria",
-      "permanent": true
-    },
-    {
-      "source": "/lp/careverse",
-      "destination": "/solucoes/careverse",
-      "permanent": true
-    },
-    {
-      "source": "/lp/careverse/",
-      "destination": "/solucoes/careverse",
       "permanent": true
     },
     {

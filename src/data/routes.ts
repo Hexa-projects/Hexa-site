@@ -20,6 +20,16 @@ export interface LegacyRedirect {
  * Os pares que só mudariam a barra final (/servicos/, /contato/, /ouvidoria/, /blog/) ficam de fora:
  * a Vercel ignora a barra final ao casar, então um redirect para o mesmo caminho viraria laço.
  */
+/**
+ * Landings que continuam no projeto próprio da Vercel e são servidas aqui por encaminhamento (rewrite),
+ * como no site atual. /lp/careverse/ tem o formulário que cria o card no Funil Hexa IA BR do HexaOS;
+ * /lp/careverse/en/ redireciona para hexaimaging.com/careverse/ dentro da própria landing.
+ * O vercel.json repete cada uma em "rewrites", antes do fallback do app (teste em routes-redirects.test.ts).
+ */
+export const externalLandings: { path: string; origin: string }[] = [
+  { path: "/lp/careverse", origin: "https://careverse-landing-origin.vercel.app" },
+];
+
 export const legacyRedirects: LegacyRedirect[] = [
   { source: "/produtos", destination: "/solucoes" },
   { source: "/rm-esaote-magnifico-open", destination: "/solucoes/magnifico-open" },
@@ -31,7 +41,6 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/hexai", destination: "/solucoes/hexai" },
   { source: "/area-veterinaria", destination: "/solucoes/veterinaria" },
   { source: "/area-veterinaria-hexamedical", destination: "/solucoes/veterinaria" },
-  { source: "/lp/careverse", destination: "/solucoes/careverse" },
   { source: "/manutencao-de-equipamentos", destination: "/servicos/manutencao" },
   { source: "/contratos-de-manutencao", destination: "/servicos/contratos" },
   { source: "/desinstalacao-e-instalacao-de-equipamentos", destination: "/servicos/instalacao" },

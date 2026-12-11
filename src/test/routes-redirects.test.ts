@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { legacyRedirects, publicRoutes } from "@/data/routes";
+import { externalLandings, legacyRedirects, publicRoutes } from "@/data/routes";
 import { navigation } from "@/data/navigation";
 
 const vercel = JSON.parse(fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8")) as {
@@ -23,7 +23,6 @@ describe("redirecionamentos 301", () => {
     ["/hexai", "/solucoes/hexai"],
     ["/area-veterinaria", "/solucoes/veterinaria"],
     ["/area-veterinaria-hexamedical", "/solucoes/veterinaria"],
-    ["/lp/careverse", "/solucoes/careverse"],
     ["/manutencao-de-equipamentos", "/servicos/manutencao"],
     ["/contratos-de-manutencao", "/servicos/contratos"],
     ["/desinstalacao-e-instalacao-de-equipamentos", "/servicos/instalacao"],
@@ -100,5 +99,24 @@ describe("navegação", () => {
     expect(labels("Soluções")).toEqual(["Ressonância magnética", "Magnifico Open", "Bombas injetoras", "Radiografia digital", "Densitometria", "HexAI", "Careverse", "Veterinária"]);
     expect(labels("Serviços")).toEqual(["Manutenção", "Contratos de manutenção", "Instalação e desinstalação", "Reparo e laboratório"]);
     expect(labels("Empresa")).toEqual(["A Hexamedical", "Materiais de apoio", "Blog", "Ouvidoria", "Contato"]);
+  });
+});
+
+describe("landing do Careverse servida pelo próprio projeto", () => {
+  // A landing /lp/careverse/ (formulário que cria o card no HexaOS) vive no projeto careverse-landing-origin,
+  // como no site atual. /lp/careverse/en/ redireciona para hexaimaging.com dentro da própria landing.
+  it("encaminha /lp/careverse e tudo abaixo dela para a landing, antes do fallback do app", () => {
+    expect(externalLandings).toEqual([{ path: "/lp/careverse", origin: "https://careverse-landing-origin.vercel.app" }]);
+    const fallback = vercel.rewrites.findIndex((r) => r.source === "/(.*)");
+    for (const { path: base, origin } of externalLandings) {
+      const root = vercel.rewrites.findIndex((r) => r.source === base && r.destination === `${origin}/`);
+      const deep = vercel.rewrites.findIndex((r) => r.source === `${base}/:path*` && r.destination === `${origin}/:path*`);
+      expect(root, base).toBeGreaterThanOrEqual(0);
+      expect(deep, `${base}/:path*`).toBeGreaterThanOrEqual(0);
+      expect(root).toBeLessThan(fallback);
+      expect(deep).toBeLessThan(fallback);
+      expect(vercel.redirects.some((r) => r.source.startsWith(base)), base).toBe(false);
+      expect(legacyRedirects.some((r) => r.source.startsWith(base)), base).toBe(false);
+    }
   });
 });

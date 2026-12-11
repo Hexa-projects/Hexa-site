@@ -46,7 +46,7 @@ describe("copy da home", () => {
   it("apresenta a empresa com os números do site antigo", () => {
     renderHome();
     const region = screen.getByRole("region", { name: "Quem vende também instala e conserta" });
-    expect(companyFacts.map((fact) => fact.value)).toEqual(["+16 anos", "+500", "5 unidades", "3 salas"]);
+    expect(companyFacts.map((fact) => fact.value)).toEqual(["+16 anos", "5 unidades", "3 salas"]);
     // Sem afirmar representação: a Hexamedical trabalha com a linha aberta da Esaote.
     expect(region).toHaveTextContent("A Hexamedical trabalha com a linha de ressonância aberta Esaote e vende também tomografia veterinária");
     expect(region.textContent).not.toMatch(/representa/i);

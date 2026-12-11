@@ -7,10 +7,12 @@ import { homeMedia, type MediaImage, type StageId } from "./homeMedia";
 
 export type CompanyFact = { value: string; label: string };
 
-/** Números da home anterior deste repositório (não aparecem no site oficial): confirmar antes de publicar. */
+/**
+ * Números da empresa. O "+500 equipamentos atendidos" saiu em 2026-12-11: nunca teve fonte nem
+ * confirmação da empresa (decisão "fatos só de fonte"). Volta aqui quando for confirmado.
+ */
 export const companyFacts: CompanyFact[] = [
   { value: "+16 anos", label: "em manutenção de equipamentos médicos" },
-  { value: "+500", label: "equipamentos atendidos pela equipe técnica" },
   { value: "5 unidades", label: "São Paulo, Rio de Janeiro, Belo Horizonte, Goiânia e Florianópolis" },
   { value: "3 salas", label: "de teste para tomografia, raio-X e mamografia" },
 ];

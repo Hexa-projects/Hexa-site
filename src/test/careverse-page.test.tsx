@@ -7,7 +7,6 @@ import { describe, expect, it } from "vitest";
 import App from "@/App";
 import CareversePage from "@/pages/solucoes/CareversePage";
 import { careverse } from "@/data/pages/careverse";
-import { whatsappHref } from "@/data/home";
 
 const ROUTE = "/solucoes/careverse";
 /**
@@ -50,7 +49,7 @@ const numbers = (text: string) => text.match(NUMBER) ?? [];
 /** Texto, alts e metadados da página: tudo que a pessoa lê ou que o buscador mostra. */
 const everything = (root: HTMLElement) => {
   const alts = Array.from(root.querySelectorAll("img")).map((img) => img.getAttribute("alt") ?? "");
-  return [root.textContent ?? "", ...alts, careverse.title, careverse.description, careverse.whatsappText].join(" ");
+  return [root.textContent ?? "", ...alts, careverse.title, careverse.description].join(" ");
 };
 
 describe("Careverse: conteúdo portado da landing", () => {
@@ -148,19 +147,17 @@ describe("Careverse: conteúdo portado da landing", () => {
 });
 
 describe("Careverse: conversão única", () => {
-  it("um só destino de conversão: Solicitar demonstração no WhatsApp, com mensagem de demonstração", () => {
+  // 2026-12-11: a demonstração passa pelo formulário da landing (/lp/careverse/), que cria o card no
+  // Funil Hexa IA BR do HexaOS com consentimento LGPD; o WhatsApp fica como opção dentro da landing.
+  it("um só destino de conversão: Solicitar demonstração no formulário da landing", () => {
     const { container } = renderPage();
     const root = page(container);
-    expect(careverse.whatsappText).toMatch(/demonstração do Careverse/);
-    const expected = whatsappHref(careverse.whatsappText);
-    const wa = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me"]'));
-    expect(wa.length).toBeGreaterThan(0);
-    for (const link of wa) {
-      expect(link.getAttribute("href")).toBe(expected);
-      expect(link.textContent).toContain("Solicitar demonstração");
-      expect(link.getAttribute("target")).toBe("_blank");
-    }
-    // Nenhum outro caminho de conversão: sem formulário, sem triagem, sem link para contato, telefone ou e-mail.
+    expect(careverse.demoHref).toBe("/lp/careverse/#demonstracao");
+    const ctas = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href="/lp/careverse/#demonstracao"]'));
+    expect(ctas.length).toBeGreaterThan(0);
+    for (const link of ctas) expect(link.textContent).toContain("Solicitar demonstração");
+    // Nenhum outro caminho de conversão: sem WhatsApp direto, sem formulário na página, sem contato, telefone ou e-mail.
+    expect(root.querySelector('a[href*="wa.me"]')).toBeNull();
     expect(root.querySelector("form")).toBeNull();
     expect(root.querySelector("#contato")).toBeNull();
     expect(root.querySelector('a[href^="/contato"], a[href^="tel:"], a[href^="mailto:"], a[download]')).toBeNull();
