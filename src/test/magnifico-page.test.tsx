@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -177,6 +177,39 @@ describe("Magnifico Open: cena do vídeo", () => {
     const { unmount } = renderPage();
     expect(pins()).toHaveLength(0);
     expect((scene().querySelector(".mag-scene__aperture") as HTMLElement).style.clipPath).toBe("");
+    unmount();
+  });
+
+  it("ao cruzar 768 px sem recarregar, a cena é refeita (tablet prende, celular solta)", () => {
+    let phone = false;
+    const listeners: ((event: MediaQueryListEvent) => void)[] = [];
+    window.matchMedia = ((query: string) => {
+      const checks: boolean[] = [];
+      if (query.includes("min-width: 1024px")) checks.push(false);
+      if (query.includes("max-width: 1023px")) checks.push(true);
+      if (query.includes("prefers-reduced-motion: reduce")) checks.push(false);
+      if (query.includes("prefers-reduced-motion: no-preference")) checks.push(true);
+      const isPhoneQuery = query.includes("max-width: 767px");
+      if (isPhoneQuery) checks.push(phone);
+      return {
+        matches: checks.length > 0 && checks.every(Boolean),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: (_: string, fn: (event: MediaQueryListEvent) => void) => {
+          if (isPhoneQuery) listeners.push(fn);
+        },
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      };
+    }) as typeof window.matchMedia;
+    window.history.pushState({}, "", `${ROUTE}?palco=imersivo`);
+    const { unmount } = renderPage();
+    expect(pins()).toHaveLength(1);
+    phone = true;
+    act(() => listeners.forEach((fn) => fn({ matches: true } as MediaQueryListEvent)));
+    expect(pins()).toHaveLength(0);
     unmount();
   });
 

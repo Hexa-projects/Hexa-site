@@ -67,9 +67,10 @@
     height: 22px;
   }
 
+  /* Tinta escura no laranja (6,3:1), como o .button--primary do site; branco daria 2,8:1. */
   .mobile-ico--wa {
     background: var(--orange);
-    color: #fff;
+    color: var(--ink);
   }
 
   /* Menu em tela cheia */
@@ -243,7 +244,7 @@
 
   .mobile-dock__btn--wa {
     background: var(--orange);
-    color: #fff;
+    color: var(--ink);
   }
 
   .mobile-dock {

@@ -60,6 +60,26 @@ describe("cabeçalho, menu, barra fixa e rodapé no celular", () => {
     expect(document.body.style.overflow).not.toBe("hidden");
   });
 
+  it("prende o Tab dentro do menu e devolve o foco a quem abriu", () => {
+    setMobile(true);
+    renderLayout();
+    const opener = screen.getByRole("button", { name: "Abrir menu" });
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = screen.getByRole("dialog", { name: "Menu" });
+    const focusables = dialog.querySelectorAll<HTMLElement>("a[href], button, input");
+    const last = focusables[focusables.length - 1];
+    last.focus();
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(focusables[0]).toHaveFocus();
+    focusables[0].focus();
+    fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
+    expect(last).toHaveFocus();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(opener).toHaveFocus();
+  });
+
   it("o botão Buscar abre o menu com foco na busca", () => {
     setMobile(true);
     renderLayout();

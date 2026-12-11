@@ -15,12 +15,23 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const firstPath = useRef(pathname);
 
   useEffect(() => {
     (focusSearch ? input.current : closeButton.current)?.focus();
   }, [focusSearch]);
+
+  // Ao fechar, o foco volta para quem abriu o menu (botão Menu, Buscar ou o campo da home).
+  // Lido no primeiro render, antes de o efeito acima mover o foco para dentro do menu.
+  const [opener] = useState(() => (document.activeElement instanceof HTMLElement ? document.activeElement : null));
+  useEffect(
+    () => () => {
+      if (opener?.isConnected) opener.focus();
+    },
+    [opener],
+  );
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -32,7 +43,26 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      // Diálogo modal: o Tab circula só dentro do menu.
+      if (event.key !== "Tab" || !dialog.current) return;
+      const focusables = Array.from(
+        dialog.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.current.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialog.current.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -43,7 +73,7 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
   }, [pathname, onClose]);
 
   return (
-    <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div ref={dialog} className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="mobile-menu__top">
         <Link to="/" className="site-header__brand" aria-label="Hexamedical, página inicial" onClick={onClose}>
           <img src="/assets/brand/hexamedical-logo.webp" alt="Hexamedical" width={108} height={28} className="site-header__logo" />

@@ -10,7 +10,7 @@ import CardGrid from "@/components/page/CardGrid";
 import Faq from "@/components/page/Faq";
 import PageContact from "@/components/page/PageContact";
 import { CompareCards } from "@/components/page/CompareTable";
-import { MOBILE_QUERY, useMobileLayout } from "@/hooks/useMobileLayout";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
 import { bannerClip } from "@/components/home/heroClip";
 import { whatsappHref } from "@/data/home";
 import { homeMedia } from "@/data/homeMedia";
@@ -51,6 +51,8 @@ const MagnificoScene = () => {
   const userPaused = useRef(false);
   const inView = useRef(false);
   const [mode] = useState<StageMode>(detectStageMode);
+  // Os contextos do GSAP só mudam em 1024 px: o corte do celular (768 px) refaz a cena por dependência.
+  const phone = useMobileLayout();
   const [narrow] = useState(isNarrow);
   const [reduced] = useState(prefersReduced);
   const [dataSaver] = useState(savesData);
@@ -125,7 +127,6 @@ const MagnificoScene = () => {
       const fits = frame.current.offsetHeight <= window.innerHeight;
 
       // No celular (abaixo de 768 px) não há trava: os dados entram como no modo leve.
-      const phone = window.matchMedia(MOBILE_QUERY).matches;
       if (mode === "immersive" && fits && !phone) {
         const state = { open: 0 };
         // offsetWidth/Height: a caixa do layout, sem o recorte. O recorte e o anel são simétricos à caixa,
@@ -190,7 +191,7 @@ const MagnificoScene = () => {
       ScrollTrigger.create({ trigger: section, start: "top bottom", end: "bottom top", onToggle: (self) => setInView(self.isActive) });
       return () => setInView(false);
     },
-    [mode],
+    [mode, phone],
   );
 
   return (

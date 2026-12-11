@@ -710,3 +710,11 @@
     transition: none;
   }
 }
+
+/* O fieldset tem min-width: min-content por padrão; em 320 px os passos da Ouvidoria passavam da tela. */
+@media (max-width: 767px) {
+  .page-form__step {
+    min-width: 0;
+    padding: var(--space-5) var(--space-4);
+  }
+}

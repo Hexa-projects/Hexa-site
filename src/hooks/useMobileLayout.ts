@@ -17,8 +17,13 @@ export function useMobileLayout(): boolean {
     const media = window.matchMedia(MOBILE_QUERY);
     const onChange = (event: MediaQueryListEvent) => setMobile(event.matches);
     setMobile(media.matches);
-    media.addEventListener?.("change", onChange);
-    return () => media.removeEventListener?.("change", onChange);
+    // Safari anterior ao 14 só tem addListener/removeListener.
+    if (media.addEventListener) media.addEventListener("change", onChange);
+    else media.addListener?.(onChange);
+    return () => {
+      if (media.removeEventListener) media.removeEventListener("change", onChange);
+      else media.removeListener?.(onChange);
+    };
   }, []);
 
   return mobile;
