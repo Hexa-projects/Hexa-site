@@ -1,3 +1,4 @@
+import { homeBanners } from "@/data/banners";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
@@ -42,6 +43,7 @@ describe("home larga: seções por especialidade", () => {
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     expect(titles).toEqual([
+      homeBanners[0].title,
       "Quem vende também instala e conserta",
       "Especialidades",
       "Serviços",

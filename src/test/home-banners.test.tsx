@@ -32,9 +32,9 @@ const setup = () =>
 
 const visibleTitle = () => {
   const slides = document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]');
-  const shown = [...slides].filter((s) => !s.hidden);
+  const shown = [...slides].filter((s) => s.getAttribute("aria-hidden") !== "true");
   expect(shown).toHaveLength(1);
-  return shown[0].querySelector("h1, h2")?.textContent;
+  return shown[0].querySelector("h2")?.textContent;
 };
 
 describe("HomeBanners", () => {
@@ -48,11 +48,11 @@ describe("HomeBanners", () => {
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
   });
 
-  it("renderiza 6 slides, só o primeiro visível, com h1 no primeiro", () => {
+  it("renderiza 6 slides, só o primeiro ativo, com um h1 oculto e h2 em todos os slides", () => {
     setup();
     expect(document.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(6);
     expect(screen.getByRole("region", { name: "Destaques" })).toHaveAttribute("aria-roledescription", "carrossel");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ressonância magnética aberta Esaote");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ressonância magnética, instalação e manutenção");
     expect(document.querySelectorAll("h1")).toHaveLength(1);
     expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
     const link = screen.getByRole("link", { name: /Conheça a linha$/ });
@@ -144,7 +144,35 @@ describe("HomeBanners", () => {
       expect(slides[i]).toHaveAttribute("aria-label", `${i + 1} de 6`);
     });
     expect(slides[0].querySelector("img")).toHaveAttribute("fetchpriority", "high");
-    expect(slides[1].querySelector("img")).toHaveAttribute("loading", "lazy");
+    expect(slides[1].querySelector("img")).toHaveAttribute("loading", "eager");
+    expect(slides[2].querySelector("img")).toHaveAttribute("loading", "lazy");
+    expect(slides[5].querySelector("img")).toHaveAttribute("loading", "lazy");
+  });
+
+  it("slides inativos ficam inertes e fora da árvore de acessibilidade; o ativo leva a classe de ativo", () => {
+    setup();
+    const slides = document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]');
+    expect(slides[0]).toHaveClass("is-active");
+    expect(slides[0]).not.toHaveAttribute("inert");
+    expect(slides[0]).toHaveAttribute("aria-hidden", "false");
+    expect(slides[0]).not.toHaveAttribute("hidden");
+    [...slides].slice(1).forEach((slide) => {
+      expect(slide).toHaveAttribute("aria-hidden", "true");
+      expect(slide).toHaveAttribute("inert");
+      expect(slide).not.toHaveAttribute("hidden");
+      expect(slide).not.toHaveClass("is-active");
+    });
+  });
+
+  it("todos os títulos dos slides são h2 com banners__title e o h1 continua único depois das trocas", () => {
+    setup();
+    const titles = document.querySelectorAll(".banners__title");
+    expect(titles).toHaveLength(6);
+    titles.forEach((title) => expect(title.tagName).toBe("H2"));
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
   it("setas do teclado trocam o destaque", () => {

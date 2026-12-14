@@ -118,7 +118,7 @@ describe("a home não remonta ao mudar só o hash", () => {
   it("o link para /#contato mantém a mesma árvore da home", async () => {
     Element.prototype.scrollIntoView = vi.fn();
     const { container } = renderAt("/");
-    await screen.findByRole("heading", { level: 1, name: "Ressonância magnética aberta Esaote" }, { timeout: 5000 });
+    await screen.findByRole("heading", { level: 1, name: "Ressonância magnética, instalação e manutenção" }, { timeout: 5000 });
     const before = container.querySelector("main")!;
     await userEvent.setup().click(container.querySelector<HTMLAnchorElement>('.site-header__cta[href="/#contato"]')!);
     expect(container.querySelector("main")).toBe(before);

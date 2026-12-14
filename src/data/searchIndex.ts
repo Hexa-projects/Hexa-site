@@ -42,19 +42,28 @@ const serviceEntries: Entry[] = serviceOrder.map((slug) => {
 const known = new Set([...equipment, ...serviceEntries].map((entry) => entry.href));
 
 /** Especialidades e A Hexamedical do menu que não são já um equipamento ou serviço do índice. */
-const pages: Entry[] = navigation
+const navPages: Entry[] = navigation
   .filter((group) => group.label !== "Serviços")
   .flatMap((group) =>
-    (group.children ?? [])
-      .filter((child) => !known.has(child.href))
-      .map((child) => ({
-        group: "Páginas" as const,
-        title: child.label,
-        meta: group.label,
-        href: child.href,
-        text: `${child.label} ${child.description ?? ""} ${group.label}`,
-      })),
+    group.children?.length
+      ? group.children
+          .filter((child) => !known.has(child.href))
+          .map((child) => ({
+            group: "Páginas" as const,
+            title: child.label,
+            meta: group.label,
+            href: child.href,
+            text: `${child.label} ${child.description ?? ""} ${group.label}`,
+          }))
+      : // Especialidades de primeiro nível sem filhos (Raio-X digital, Bombas injetoras, Densitometria).
+        known.has(group.href)
+        ? []
+        : [{ group: "Páginas" as const, title: group.label, meta: "Especialidades", href: group.href, text: group.label }],
   );
+
+/** Sem repetir o mesmo destino dentro do grupo. */
+const seen = new Set<string>();
+const pages = navPages.filter((entry) => !seen.has(entry.href) && !!seen.add(entry.href));
 
 const index = [...equipment, ...serviceEntries, ...pages].map((entry) => ({ ...entry, text: normalize(`${entry.title} ${entry.meta} ${entry.text}`) }));
 

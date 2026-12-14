@@ -6,7 +6,7 @@ describe("rotas", () => {
   it("carrega a home sob demanda e mostra o título principal", async () => {
     window.history.pushState({}, "", "/");
     render(<App />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Ressonância magnética aberta Esaote" }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Ressonância magnética, instalação e manutenção" }, { timeout: 5000 })).toBeInTheDocument();
   });
 
   it("carrega uma página interna sob demanda", async () => {

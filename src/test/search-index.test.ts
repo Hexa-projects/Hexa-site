@@ -17,6 +17,14 @@ describe("busca do site", () => {
     expect(searchSite("ouvidoria")).toContainEqual(expect.objectContaining({ group: "Páginas", href: "/ouvidoria" }));
   });
 
+  it("acha as especialidades de primeiro nível sem filhos, sem repetir resultado", () => {
+    expect(searchSite("densitometria")).toContainEqual(
+      expect.objectContaining({ title: "Densitometria", href: "/solucoes/densitometria" }),
+    );
+    const hits = searchSite("densitometria");
+    expect(new Set(hits.map((hit) => `${hit.group}${hit.href}`)).size).toBe(hits.length);
+  });
+
   it("todas as palavras precisam aparecer", () => {
     expect(titles("open coluna")).toContain("S-scan Open");
     expect(titles("open xyzqw")).toEqual([]);

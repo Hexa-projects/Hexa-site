@@ -3,7 +3,6 @@ import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it } from "vitest";
 import Index from "@/pages/Index";
-import { homeBanners } from "@/data/banners";
 import { lifecycle, showroom, showroomFilters } from "@/data/home";
 
 const original = window.matchMedia;
@@ -33,10 +32,10 @@ const renderHome = () =>
   );
 
 describe("home do celular", () => {
-  it("tem h1 do primeiro destaque, carrossel, botão de contato e campo de busca", () => {
+  it("tem h1 oculto, carrossel, botão de contato e campo de busca", () => {
     setMobile(true);
     const { container } = renderHome();
-    expect(screen.getByRole("heading", { level: 1, name: homeBanners[0].title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Ressonância magnética, instalação e manutenção" })).toBeInTheDocument();
     expect(container.querySelector("canvas")).toBeNull();
     expect(screen.getByRole("region", { name: "Destaques" })).toBeInTheDocument();
     expect(container.querySelector(".home-m__hero")).toBeNull();

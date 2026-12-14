@@ -16,11 +16,12 @@ const renderHome = () =>
   );
 
 describe("home", () => {
-  it("abre com um único título principal, o do primeiro destaque do carrossel", () => {
+  it("abre com um único título principal, oculto, e o primeiro destaque como h2", () => {
     renderHome();
     const titles = screen.getAllByRole("heading", { level: 1 });
     expect(titles).toHaveLength(1);
-    expect(titles[0]).toHaveTextContent(homeBanners[0].title);
+    expect(titles[0]).toHaveTextContent("Ressonância magnética, instalação e manutenção");
+    expect(screen.getByRole("heading", { level: 2, name: homeBanners[0].title })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: homeBanners[0].cta })).toHaveAttribute("href", homeBanners[0].href);
   });
 
@@ -30,6 +31,7 @@ describe("home", () => {
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     expect(sectionTitles).toEqual([
+      homeBanners[0].title,
       "Quem vende também instala e conserta",
       "Especialidades",
       "Serviços",

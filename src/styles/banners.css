@@ -7,22 +7,23 @@
   touch-action: pan-y;
 }
 
+/* Todos os slides ocupam a mesma célula: a altura é sempre a do mais alto, então nada pula na troca. */
+.banners__slides {
+  display: grid;
+}
+
 .banners__slide {
-  display: block;
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
 
-.banners__slide[hidden] {
-  display: none;
-}
-
-.banners__slide[data-active] {
-  animation: banners-in var(--dur-base) var(--ease-out);
-}
-
-@keyframes banners-in {
-  from {
-    opacity: 0;
-  }
+.banners__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .banners__figure {
@@ -51,7 +52,7 @@
   padding: var(--space-5) var(--banners-pad) var(--space-3);
 }
 
-.banners__title {
+.banners .banners__title {
   margin: 0;
   max-width: 14ch;
   font: 650 var(--step-3) / 1.04 var(--font-display);
@@ -208,7 +209,7 @@
     padding-bottom: var(--space-9);
   }
 
-  .banners__title {
+  .banners .banners__title {
     max-width: 13ch;
     font-size: var(--step-3);
   }
@@ -252,7 +253,7 @@
 }
 
 @media (min-width: 1200px) {
-  .banners__title {
+  .banners .banners__title {
     font-size: var(--step-4);
   }
 
@@ -263,8 +264,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .banners__slide[data-active] {
-    animation: none;
+  .banners__slide {
+    transition: none;
   }
 
   .banners__dot span,

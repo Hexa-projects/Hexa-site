@@ -10,6 +10,8 @@ const INTERVAL = 7000;
 /** Arraste horizontal mínimo para trocar no toque, em px. */
 const SWIPE = 40;
 const COUNT = homeBanners.length;
+/** Título da página (h1 oculto): os slides são todos h2, então sempre existe um único h1. */
+const PAGE_TITLE = "Ressonância magnética, instalação e manutenção";
 
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,20 +86,21 @@ const HomeBanners = () => {
         touchStart.current = null;
       }}
     >
+      <h1 className="sr-only">{PAGE_TITLE}</h1>
       <div className="banners__slides" aria-live={announce ? "polite" : "off"}>
         {homeBanners.map((banner, i) => {
-          const Heading = i === 0 ? "h1" : "h2";
           const active = i === index;
+          // Só o slide atual e o próximo carregam já; React 18 não tem `inert` nos tipos, então vai como atributo.
+          const eager = active || i === (index + 1) % COUNT;
           return (
             <div
               key={banner.id}
-              className="banners__slide"
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} de ${COUNT}`}
-              hidden={!active}
               aria-hidden={!active}
-              data-active={active || undefined}
+              className={active ? "banners__slide is-active" : "banners__slide"}
+              {...(active ? {} : ({ inert: "" } as Record<string, string>))}
             >
               <figure className="banners__figure">
                 <picture>
@@ -112,7 +115,7 @@ const HomeBanners = () => {
                     alt={banner.alt}
                     // React 18 não conhece `fetchPriority`; o atributo vai em minúsculas.
                     {...(i === 0 ? ({ fetchpriority: "high" } as Record<string, string>) : {})}
-                    loading={i === 0 ? undefined : "lazy"}
+                    loading={eager ? "eager" : "lazy"}
                     decoding="async"
                     draggable={false}
                   />
@@ -120,7 +123,7 @@ const HomeBanners = () => {
                 <figcaption className="banners__caption">Cena ilustrativa criada com IA</figcaption>
               </figure>
               <div className="banners__copy">
-                <Heading className="banners__title">{banner.title}</Heading>
+                <h2 className="banners__title">{banner.title}</h2>
                 <p className="banners__lead">{banner.lead}</p>
                 <Link className="button button--primary" to={banner.href} tabIndex={active ? undefined : -1}>
                   {banner.cta}
