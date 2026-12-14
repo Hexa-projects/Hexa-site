@@ -96,9 +96,9 @@ describe("navegação", () => {
 
   it("usa os rótulos aprovados", () => {
     const labels = (name: string) => navigation.find((item) => item.label === name)!.children!.map((child) => child.label);
-    expect(labels("Soluções")).toEqual(["Ressonância magnética", "Magnifico Open", "Bombas injetoras", "Radiografia digital", "Densitometria", "HexAI", "Careverse", "Veterinária"]);
+    expect(navigation.map((item) => item.label)).toEqual(["Ressonância magnética", "Raio-X digital", "Bombas injetoras", "Densitometria", "Inteligência artificial", "Veterinária", "Serviços", "A Hexamedical"]);
     expect(labels("Serviços")).toEqual(["Manutenção", "Contratos de manutenção", "Instalação e desinstalação", "Reparo e laboratório"]);
-    expect(labels("Empresa")).toEqual(["A Hexamedical", "Materiais de apoio", "Blog", "Ouvidoria", "Contato"]);
+    expect(labels("A Hexamedical")).toEqual(["Empresa", "Materiais de apoio", "Blog", "Ouvidoria", "Contato"]);
   });
 });
 

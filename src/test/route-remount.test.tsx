@@ -57,11 +57,11 @@ const renderAt = (url: string) =>
   );
 
 /** Abre o menu móvel, expande o grupo e clica no link da página. */
-const goViaMenu = async (group: string, label: string) => {
+const goViaMenu = async (group: string | null, label: string) => {
   const user = userEvent.setup();
   await user.click(screen.getByRole("button", { name: "Abrir menu" }));
   const menu = screen.getByRole("navigation", { name: "Navegação móvel" });
-  await user.click(within(menu).getByRole("button", { name: `Expandir ${group}` }));
+  if (group) await user.click(within(menu).getByRole("button", { name: `Expandir ${group}` }));
   await user.click(within(menu).getByRole("link", { name: label }));
 };
 
@@ -108,7 +108,7 @@ describe("páginas do mesmo componente montam de novo a cada endereço", () => {
     await screen.findByRole("heading", { level: 1, name: /injetora/i }, { timeout: 5000 });
     await openFirstFaq(container);
     const before = container.querySelector<HTMLElement>(".page")!;
-    await goViaMenu("Soluções", "Radiografia digital");
+    await goViaMenu(null, "Raio-X digital");
     await screen.findByRole("heading", { level: 1, name: /radiografia/i }, { timeout: 5000 });
     await expectFreshPage(container, before);
   }, 15000);

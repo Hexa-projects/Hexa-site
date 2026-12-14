@@ -41,7 +41,7 @@ const serviceEntries: Entry[] = serviceOrder.map((slug) => {
 
 const known = new Set([...equipment, ...serviceEntries].map((entry) => entry.href));
 
-/** Soluções e Empresa do menu que não são já um equipamento ou serviço do índice. */
+/** Especialidades e A Hexamedical do menu que não são já um equipamento ou serviço do índice. */
 const pages: Entry[] = navigation
   .filter((group) => group.label !== "Serviços")
   .flatMap((group) =>
@@ -50,9 +50,9 @@ const pages: Entry[] = navigation
       .map((child) => ({
         group: "Páginas" as const,
         title: child.label,
-        meta: group.label === "Empresa" ? "A Hexamedical" : group.label,
+        meta: group.label,
         href: child.href,
-        text: `${child.label} ${group.label}`,
+        text: `${child.label} ${child.description ?? ""} ${group.label}`,
       })),
   );
 
