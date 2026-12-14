@@ -34,9 +34,9 @@ describe("cabeçalho da home", () => {
       </MemoryRouter>,
     );
 
-  it("flutua transparente sobre a abertura clara, com o logo original", () => {
+  it("é sólido e claro sobre a abertura, com o logo original", () => {
     renderHeader();
-    expect(screen.getByRole("banner")).toHaveClass("site-header--overlay");
+    expect(screen.getByRole("banner")).not.toHaveClass("site-header--overlay");
     expect(screen.getByRole("banner")).not.toHaveClass("is-scrolled");
     expect(screen.getByRole("img", { name: "Hexamedical" })).toHaveAttribute("src", "/assets/brand/hexamedical-logo.webp");
   });

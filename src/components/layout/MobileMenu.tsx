@@ -10,7 +10,7 @@ import WhatsAppIcon from "./WhatsAppIcon";
 
 type Props = { focusSearch: boolean; onClose: () => void };
 
-/** Menu em tela cheia do celular: busca no topo, os três grupos de navegação embaixo. */
+/** Menu em tela cheia do celular: busca no topo, um grupo por especialidade embaixo. */
 const MobileMenu = ({ focusSearch, onClose }: Props) => {
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -85,17 +85,33 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
 
       <SiteSearch ref={input} query={query} onQueryChange={setQuery} onNavigate={onClose}>
         {navigation.map((item) => (
-          <section key={item.label} className="mm-group">
-            <h2>{item.label === "Empresa" ? "A Hexamedical" : item.label}</h2>
-            <ul className="mm-rows">
-              {(item.children ?? []).map((child) => (
-                <li key={child.href}>
-                  <Link to={child.href} onClick={onClose}>
-                    {child.label}
+          <section key={item.label} className={item.children ? "mm-group" : "mm-group mm-group--single"}>
+            {item.children ? (
+              <>
+                <h2>
+                  <Link to={item.href} onClick={onClose}>
+                    {item.label}
+                  </Link>
+                </h2>
+                <ul className="mm-rows">
+                  {item.children.map((child) => (
+                    <li key={child.href}>
+                      <Link to={child.href} onClick={onClose}>
+                        {child.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <ul className="mm-rows">
+                <li>
+                  <Link to={item.href} onClick={onClose}>
+                    {item.label}
                   </Link>
                 </li>
-              ))}
-            </ul>
+              </ul>
+            )}
           </section>
         ))}
       </SiteSearch>

@@ -23,7 +23,8 @@ afterEach(() => {
 /** Desktop com movimento e IntersectionObserver: as entradas do kit rodam de verdade. */
 const withMotion = () => {
   window.matchMedia = ((query: string) => ({
-    matches: query.includes("min-width: 1024px") || (query.includes("no-preference") && !query.includes("max-width")),
+    // Computador com movimento, mas com o header compacto (< 1100 px): a navegação passa pelo diálogo "Menu".
+    matches: query.includes("min-width: 1024px") || query.includes("max-width: 1099px") || (query.includes("no-preference") && !query.includes("max-width")),
     media: query,
     onchange: null,
     addListener: () => {},
@@ -56,12 +57,11 @@ const renderAt = (url: string) =>
     </HelmetProvider>,
   );
 
-/** Abre o menu móvel, expande o grupo e clica no link da página. */
-const goViaMenu = async (group: string | null, label: string) => {
+/** Abre o menu de tela cheia e clica no link da página (os filhos já vêm visíveis, sem sanfona). */
+const goViaMenu = async (label: string) => {
   const user = userEvent.setup();
   await user.click(screen.getByRole("button", { name: "Abrir menu" }));
-  const menu = screen.getByRole("navigation", { name: "Navegação móvel" });
-  if (group) await user.click(within(menu).getByRole("button", { name: `Expandir ${group}` }));
+  const menu = screen.getByRole("dialog", { name: "Menu" });
   await user.click(within(menu).getByRole("link", { name: label }));
 };
 
@@ -91,24 +91,24 @@ const expectFreshPage = async (container: HTMLElement, before: HTMLElement) => {
 };
 
 describe("páginas do mesmo componente montam de novo a cada endereço", () => {
-  it("de /servicos/manutencao para /servicos/contratos pelo menu", async () => {
+  it("de /servicos/manutencao para /servicos/contratos pelo menu de tela cheia", async () => {
     withMotion();
     const { container } = renderAt("/servicos/manutencao");
     await screen.findByRole("heading", { level: 1, name: /manuten/i }, { timeout: 5000 });
     await openFirstFaq(container);
     const before = container.querySelector<HTMLElement>(".page")!;
-    await goViaMenu("Serviços", "Contratos de manutenção");
+    await goViaMenu("Contratos de manutenção");
     await screen.findByRole("heading", { level: 1, name: /contrato/i }, { timeout: 5000 });
     await expectFreshPage(container, before);
   }, 15000);
 
-  it("de /solucoes/bombas-injetoras para /solucoes/radiografia-digital pelo menu", async () => {
+  it("de /solucoes/bombas-injetoras para /solucoes/radiografia-digital pelo menu de tela cheia", async () => {
     withMotion();
     const { container } = renderAt("/solucoes/bombas-injetoras");
     await screen.findByRole("heading", { level: 1, name: /injetora/i }, { timeout: 5000 });
     await openFirstFaq(container);
     const before = container.querySelector<HTMLElement>(".page")!;
-    await goViaMenu(null, "Raio-X digital");
+    await goViaMenu("Raio-X digital");
     await screen.findByRole("heading", { level: 1, name: /radiografia/i }, { timeout: 5000 });
     await expectFreshPage(container, before);
   }, 15000);

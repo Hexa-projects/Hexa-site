@@ -1,13 +1,8 @@
-/* Cabeçalho, menu em tela cheia, barra fixa e rodapé em sanfona do celular (desenho A + C). Só abaixo de 768 px. */
+/* Cabeçalho compacto e menu em tela cheia (até 1099 px); barra fixa e rodapé em sanfona só abaixo de 768 px (desenho A + C). */
 
-@media (max-width: 767px) {
+@media (max-width: 1099px) {
   :root {
     --header-h: 60px;
-    --dock-h: 70px;
-  }
-
-  body.has-dock {
-    padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
 
   /* Cabeçalho: sempre visível, branco translúcido, inclusive sobre a abertura da home.
@@ -245,6 +240,56 @@
   .mobile-dock__btn--wa {
     background: var(--orange);
     color: var(--ink);
+  }
+
+  /* O título do grupo é um link (ou a própria linha, nas entradas sem lista). */
+  .mm-group h2 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mm-group h2 {
+    margin-block: 14px 2px;
+  }
+
+  /* Entrada sem lista: uma linha só, sem título, separada das vizinhas. */
+  .mm-group--single {
+    margin-top: 12px;
+  }
+
+
+  /* Tablet: as linhas do menu não se esticam por toda a largura. */
+  @media (min-width: 768px) {
+    .mobile-menu__top {
+      padding-inline: max(16px, calc((100% - 600px) / 2));
+    }
+
+    .site-search {
+      width: 100%;
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    .mobile-menu__actions {
+      width: calc(100% - 40px);
+      max-width: 600px;
+      margin-inline: auto;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --dock-h: 70px;
+  }
+
+  body.has-dock {
+    padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
   }
 
   .mobile-dock {

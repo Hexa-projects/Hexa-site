@@ -31,10 +31,10 @@ describe("layout", () => {
 });
 
 describe("cabeçalho e rodapé", () => {
-  // O cabeçalho é sempre claro (src/test/light-theme.test.tsx); aqui, só a posição.
-  it("na home, o cabeçalho flutua sobre a página", () => {
+  // O cabeçalho é sempre claro (src/test/light-theme.test.tsx) e sólido, também na home.
+  it("na home, o cabeçalho é sólido como nas outras páginas", () => {
     const { container } = renderAt(<Layout><p>home</p></Layout>, "/");
-    expect(container.querySelector(".site-header")).toHaveClass("site-header--overlay");
+    expect(container.querySelector(".site-header")).not.toHaveClass("site-header--overlay");
   });
 
   it("nas páginas internas, o cabeçalho é o claro, com o logo original", () => {

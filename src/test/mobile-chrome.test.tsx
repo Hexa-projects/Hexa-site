@@ -123,11 +123,11 @@ describe("cabeçalho, menu, barra fixa e rodapé no celular", () => {
 });
 
 describe("no computador", () => {
-  it("não tem barra fixa nem botão Buscar nem sanfona", () => {
+  it("não tem barra fixa, botão Abrir menu nem sanfona", () => {
     setMobile(false);
     renderLayout();
     expect(screen.queryByRole("navigation", { name: "Atalhos de contato" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Buscar" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Abrir menu" })).toBeNull();
     expect(document.body).not.toHaveClass("has-dock");
     expect(screen.getByRole("contentinfo").querySelector("details")).toBeNull();
   });
