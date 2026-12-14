@@ -132,28 +132,18 @@ Documentado a partir do código em 2026-11-02. Tokens em `src/styles/tokens.css`
 
 **Creative North Star: "Dentro do túnel"**
 
-A home entra pelo anel da ressonância e depois acende a luz. A abertura acontece num palco branco (`paper`) com o anel do túnel desenhado em WebGL, em traços finos de grafite quente: ele mostra o vídeo real do Magnifico Open e se abre com o scroll até o equipamento ocupar a tela. Todo o resto da página fica na superfície clara (`sand-50`), que sobe sobre o palco; ali o anel continua como desenho em SVG (linha do tempo, emblemas, triagem). Todo o conteúdo é HTML e existe sem JavaScript. O equipamento real aparece inteiro, sobre base branca; a única cor de sinal é o laranja Hexamedical.
+A home abre com um carrossel de seis banners (`HomeBanners`, dados em `src/data/banners.ts`) logo abaixo do cabeçalho em duas faixas, que é sólido em todas as páginas. As cenas dos banners são geradas com IA a partir da foto real do equipamento e levam a legenda "Cena ilustrativa criada com IA"; título, frase e botão são HTML. Depois vêm os números, as Especialidades (cartelas com foto, nome, meta e "Conheça"), os Serviços, as marcas em texto, os vídeos de clientes e a triagem de contato, tudo na superfície clara (`sand-50`), com rolagem nativa e sem palco WebGL. O anel continua como desenho em SVG (triagem, emblemas do celular). Todo o conteúdo é HTML e existe sem JavaScript. O equipamento real aparece inteiro, sobre base branca; a única cor de sinal é o laranja Hexamedical.
 
 **Key Characteristics:**
-- Nenhum fundo escuro (paleta branco e laranja); a abertura é o único momento de palco, branco com anéis; o resto da home é claro e plano, com profundidade por fios e pela base branca dos equipamentos.
+- Nenhum fundo escuro (paleta branco e laranja); a home é clara e plana, com profundidade por fios e pela base branca dos equipamentos.
 - Um laranja só (`orange`), usado em ação, progresso e na borda do anel.
 - Archivo expandida (largura 112%) nos títulos, Source Sans 3 no texto.
 - Três dispositivos de assinatura: o anel/abertura, o hexágono que vira anel e a varredura de 1 px.
 - Mídia exclusivamente real, do site oficial, com proveniência em `public/media/home/SOURCES.md`.
 
-### Palco e movimento
+### Movimento
 
-- **Palco imersivo** (`src/motion/stage/`): canvas fixo atrás do conteúdo (`z-index: -1`, `pointer-events: none`), shader procedural próprio, sem three.js. Desenha anéis em perspectiva (densidade 1/r), 72 linhas de campo finas, a borda laranja da abertura com halo curto, luz que acende os anéis em laranja perto do cursor e vinheta em areia. Densidade de pixels limitada a 1,5×; não desenha com a aba oculta, com a home fora de vista ou com o vídeo cobrindo a tela (abertura > 2,05). Só desenha enquanto a abertura está na tela; depois dela a superfície clara o cobre.
-- **Modo imersivo ou leve** (`src/motion/capability.ts`): vai para o leve com movimento reduzido, Save-Data, sem WebGL ou menos de 4 núcleos. A largura da tela não rebaixa: o celular tem a versão adaptada (docs/superpowers/specs/2026-11-03-animacoes-mobile-design.md). Depois do `load` + 800 ms, mede janelas de 1 s; duas seguidas abaixo de 45 fps, ou perda do contexto WebGL, rebaixam a página para o leve. `?palco=leve` e `?palco=imersivo` fixam o modo para revisão.
-- **Reserva leve**: SVG estático com nove anéis e a borda laranja (r = 13), opacidade 0,5. No desktop leve com movimento, fica fixo e deslocado 20% para a direita, acompanhando a abertura; no celular (< 640 px) a borda laranja some para não passar atrás dos botões.
-- **Rolagem suave**: Lenis (`lerp: 0.1`, `syncTouch: false`, âncoras ativas) só no desktop imersivo; no toque a rolagem é a nativa. Links com âncora deslizam até a seção (`src/components/RouteScroll.tsx`) e página nova abre no topo. Não muda direção nem velocidade final.
-- **Tokens de movimento**: `--dur-instant` 120 ms (feedback), `--dur-quick` 240 ms (hover, troca de estado), `--dur-base` 450 ms (painéis, Flip, troca de cor de etapa), `duration.focal` 0,8 s (a cena autoral: título, varredura, transições do anel; existe só no JS). Curvas: `--ease-out` = `cubic-bezier(0.16, 1, 0.3, 1)` / `expo.out`; `--ease-in-out` = `cubic-bezier(0.45, 0, 0.55, 1)` / `power2.inOut`; scrub sempre linear.
-- **Três contextos fixos de `gsap.matchMedia`** (`MEDIA` em `src/lib/motion.ts`, aplicados por `useMotionScope`): `desktop` = min-width 1024 px sem redução; `mobile` = max-width 1023 px sem redução; `reduced` = `prefers-reduced-motion: reduce`. Cada cena declara as três versões; trocar de modo reverte a cena anterior (`revertOnUpdate`).
-- **Por cena**: hero fixado por 200% da altura com `scrub: 0.6` (desktop); no celular e no tablet imersivos, a abertura fica presa por 80% da altura da tela enquanto o vídeo sai de um círculo e vira o banner 16:9 (`clip-path: inset(... round ...)`), com o anel do palco abrindo junto, centrado no vídeo; a linha do tempo ganha uma faixa fixa no topo com o anel de 11 rem, a foto, o progresso e a varredura. No celular leve, o banner se abre uma vez de uma moldura 7% menor e cada etapa traz seu emblema. Título sobe por trás de máscara (`clip-path`), uma vez, em 0,8 s. Linha do tempo: texto rola livre, coluna do anel em `sticky`, anel de progresso desenhado com DrawSVG em scrub. Portfólio: Flip carregado sob demanda ao primeiro hover ou foco nos filtros. Com movimento reduzido, nada é fixado, o vídeo do hero não toca sozinho e a foto da etapa troca por opacidade em 0,2 s.
-
-## Colors
-
-**Paleta da marca: branco e laranja (decisão do Lucas, 2026-11-09).** Nenhum fundo escuro: preto só em texto, ícones e detalhes. Branco e areia quente para a leitura, faixa laranja clara (`wash`) para equipamento e destaque, e um único laranja de sinal. O teste `src/test/light-theme.test.tsx` falha se alguma folha de estilo pintar fundo com luminância abaixo de 0,1. Contrastes conferidos em `tokens.css`: `ink-2` sobre `wash` 7,3:1; `orange-ink` sobre `wash` 5,6:1 e sobre branco 6,1:1; tinta sobre laranja 6,3:1.
+- Sem palco WebGL nem rolagem suave (Lenis): a rolagem é a nativa. O carrossel da home troca a cada 7 s, pausa com mouse ou foco dentro e não troca sozinho com movimento reduzido. A página-vitrine do Magnifico Open mantém o vídeo do túnel (`src/motion/capability.ts` decide imersivo ou leve só para ela).
 
 ### Primary
 - **Laranja de sinal** (`orange`): botão primário, pílula "Assistir", CTA do cabeçalho, chip selecionado, progresso do anel, hexágonos alcançados, borda do anel, ícones e seleção de texto. Nunca em texto pequeno sobre o claro.
@@ -192,7 +182,7 @@ A home entra pelo anel da ressonância e depois acende a luz. A abertura acontec
 
 ## Layout
 
-Coluna de conteúdo com `--content-max` 88rem e `--gutter` `clamp(1rem, 4vw, 3.5rem)`. Seções com `--space-9` (7rem) em cima e embaixo no desktop e `--space-8` abaixo de 1024 px. No celular (< 768 px) cada seção tem `--space-7` (48 px) em cima e embaixo e o título fica a `--space-5` (24 px) do conteúdo; na home as dobras alternam a areia clara com faixas `sand-100` (Catálogo e Vídeos), e nas internas um fio `rule-light` fica no meio entre seções claras seguidas. Cabeça de seção até 46rem; parágrafos até 52ch. Cabeçalho com 80 px (68 px abaixo de 1024 px).
+Coluna de conteúdo com `--content-max` 88rem e `--gutter` `clamp(1rem, 4vw, 3.5rem)`. Seções com `--space-9` (7rem) em cima e embaixo no desktop e `--space-8` abaixo de 1024 px. No celular (< 768 px) cada seção tem `--space-7` (48 px) em cima e embaixo e o título fica a `--space-5` (24 px) do conteúdo; na home as dobras alternam a areia clara com faixas `sand-100` (Catálogo e Vídeos), e nas internas um fio `rule-light` fica no meio entre seções claras seguidas. Cabeça de seção até 46rem; parágrafos até 52ch. Cabeçalho com 124 px em duas faixas (compacto abaixo de 1100 px).
 
 Pontos de quebra: 1024 px separa desktop de celular/tablet (mesmo corte do matchMedia e da decisão de modo); 640 px ajusta o celular pequeno. Abaixo de 1024 px o conteúdo vem antes da imagem (no imersivo, só a abertura e a faixa do anel ficam presas): o hero empilha texto, o vídeo em banner 16:9 na largura do conteúdo (raio `md`), crédito e pausa; a coluna do anel vira a faixa fixa no topo (imersivo) ou some, com um emblema em cada etapa (leve).
 
@@ -238,7 +228,7 @@ Filtros do portfólio em pílula, 44 px, contorno `rule-light`, texto `ink-2`. P
 
 ### Navigation
 - **Cabeçalho normal** (páginas internas): `position: sticky` no topo, fundo `sand-50`, fio `rule-light`, logo original, CTA "Falar com especialista" laranja (hover `orange-hover`).
-- **Cabeçalho da home**: `position: fixed` o tempo todo (`site-header--overlay`): transparente sobre a abertura e, depois de 24 px de rolagem, fundo `veil` (branco a 92%) com fio `rule-light`. Logo sempre o original (não existe mais modo escuro do cabeçalho).
+- **Cabeçalho da home**: o mesmo das internas (sólido, em duas faixas a partir de 1100 px); a home começa logo abaixo dele. Logo sempre o original.
 - Os dois somem ao rolar para baixo (após 160 px) e voltam ao subir, nunca com menu aberto ou foco dentro. Painéis abrem por hover e foco; Esc fecha e devolve o foco. Abaixo de 1024 px, botão de menu de 44 px.
 - **Rodapé**: `wash` (laranja claro), logo original, contato em `orange-ink`, três grupos com títulos em Archivo 620 e links de 44 px (a Ouvidoria fica no grupo Empresa); telefone e e-mail acima da linha legal.
 

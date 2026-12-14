@@ -1,5 +1,4 @@
-/* Home: a abertura acontece no palco branco com anéis (canvas fixo por trás); todo o resto fica na superfície clara,
-   que cobre o palco ao subir sobre ele. */
+/* Home larga: carrossel de banners no topo; todo o resto fica na superfície clara. */
 
 .home {
   position: relative;
@@ -35,176 +34,6 @@
   text-wrap: pretty;
 }
 
-.stage-canvas {
-  opacity: var(--stage-fade, 1);
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  display: block;
-  pointer-events: none;
-}
-
-.stage-fallback {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100svh;
-  z-index: -1;
-  color: var(--ink-2);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.stage-fallback svg {
-  width: 100%;
-  height: 100%;
-  opacity: 0.5;
-}
-
-.stage-fallback__rim {
-  stroke: var(--orange);
-}
-
-/* ---------- H1: abertura do túnel ---------- */
-
-.hero__frame {
-  --r: 20vmin;
-  --cx: 70%;
-  --cy: 50%;
-  position: relative;
-  display: grid;
-  align-items: center;
-  height: 100svh;
-  min-height: 640px;
-  padding: calc(var(--header-h, 5rem) + var(--space-5)) var(--gutter) var(--space-7);
-  overflow: hidden;
-}
-
-.hero__aperture {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  clip-path: circle(var(--r) at var(--cx) var(--cy));
-  background: var(--wash-2);
-}
-
-/* O centro do vídeo acompanha o centro da abertura, então o equipamento fica no anel. */
-.hero__video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: translateX(calc(var(--cx) - 50%));
-}
-
-.hero__credit {
-  position: absolute;
-  left: var(--cx);
-  top: calc(var(--cy) + var(--r) + var(--space-4));
-  z-index: 1;
-  transform: translateX(-50%);
-  color: var(--ink-2);
-  font-size: var(--step--1);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.hero__copy {
-  position: relative;
-  z-index: 2;
-  max-width: min(36rem, 44vw);
-}
-
-/* Se o foco do teclado voltar aos CTAs depois que o texto sumiu no scroll, ele reaparece. */
-.hero__copy:focus-within,
-.hero__pause:focus-visible {
-  opacity: 1 !important;
-  pointer-events: auto !important;
-}
-
-.hero__title {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  font-size: clamp(2.75rem, 1.1rem + 4.4vw, 5.25rem);
-  font-weight: 650;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.hero__lead {
-  max-width: 40ch;
-  margin-top: var(--space-5);
-  color: var(--ink-2);
-  font-size: var(--step-1);
-  line-height: 1.45;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.hero__pause {
-  position: absolute;
-  right: var(--gutter);
-  bottom: var(--space-5);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--rule-light);
-  border-radius: 999px;
-  color: var(--ink-2);
-  font-size: var(--step--1);
-  font-weight: 600;
-  background: var(--veil);
-  transition: color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
-}
-
-.hero__pause:hover {
-  color: var(--ink);
-  border-color: var(--ink-2);
-}
-
-.hero__pause svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-/* No modo leve do desktop o anel estático acompanha a abertura deslocada. */
-@media (min-width: 1024px) {
-  .home[data-stage="light"] .stage-fallback svg {
-    transform: translateX(20%);
-  }
-}
-
-/* Movimento reduzido no desktop: a abertura não cresce, então o quadro inteiro (equipamento
-   e paciente) é encaixado no círculo, em vez de mostrar só o centro do vídeo. */
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-  .hero__video {
-    position: absolute;
-    left: calc(var(--cx) - var(--r) * 1.8);
-    top: calc(var(--cy) - var(--r) * 1.0125);
-    width: calc(var(--r) * 3.6);
-    height: calc(var(--r) * 2.025);
-    transform: none;
-  }
-}
-
-/* Desktop leve com movimento: os anéis estáticos ficam com o hero fixado, como o palco. */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .home[data-stage="light"] .stage-fallback {
-    position: fixed;
-    height: 100vh;
-  }
-}
-
 /* ---------- Quem é a Hexamedical ---------- */
 
 .about {
@@ -212,11 +41,6 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--space-8);
   align-items: end;
-}
-
-/* A linha do tempo já abre com o próprio respiro: sem somar dois espaços de seção. */
-.home__light > .about {
-  padding-bottom: var(--space-6);
 }
 
 .about__head p {
@@ -276,11 +100,10 @@
   line-height: 1.4;
 }
 
-/* ---------- H2: a vida inteira do equipamento ---------- */
+/* ---------- Seções ---------- */
 
 .about,
-.lifecycle,
-.showroom,
+.specialties,
 .proof {
   position: relative;
   max-width: var(--content-max);
@@ -288,14 +111,12 @@
   padding: var(--space-9) var(--gutter);
 }
 
-.lifecycle__intro,
-.showroom__head,
+.specialties__head,
 .proof__head {
   max-width: 46rem;
 }
 
-.lifecycle__intro p,
-.showroom__head p,
+.specialties__head p,
 .proof__head p {
   max-width: 52ch;
   margin-top: var(--space-5);
@@ -304,305 +125,161 @@
   line-height: 1.45;
 }
 
-.lifecycle__body {
+/* ---------- Especialidades e Serviços ---------- */
+
+.home-cards {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: var(--space-8);
-  margin-top: var(--space-7);
-}
-
-.lifecycle__sticky {
-  position: sticky;
-  top: calc(50vh - min(19vw, 18rem));
-  width: min(38vw, 36rem);
-  aspect-ratio: 1;
-  margin-inline: auto;
-}
-
-.lifecycle__ring {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-
-.lifecycle__ring-track {
-  fill: none;
-  stroke: var(--rule-light);
-  stroke-width: 0.25;
-}
-
-.lifecycle__ring-progress {
-  fill: none;
-  stroke: var(--orange);
-  stroke-width: 0.45;
-}
-
-.lifecycle__marker {
-  fill: var(--sand-50);
-  stroke: var(--ink-3);
-  stroke-width: 0.3;
-  transition: fill var(--dur-base) var(--ease-out), stroke var(--dur-base) var(--ease-out);
-}
-
-.lifecycle__marker.is-reached {
-  fill: var(--orange);
-  stroke: var(--orange);
-}
-
-.lifecycle__portal {
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--sand-100);
-}
-
-.lifecycle__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.lifecycle__scan {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 999;
-  width: 1px;
-  background: var(--scan);
-  box-shadow: 0 0 14px 2px rgba(233, 246, 255, 0.55);
-  opacity: 0;
-}
-
-.lifecycle__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.lifecycle__stage {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 70vh;
-  padding-block: var(--space-7);
-}
-
-.lifecycle__stage h3 {
-  color: var(--ink-3);
-  font-size: var(--step-3);
-  font-weight: 620;
-  line-height: 1.05;
-  transition: color var(--dur-base) var(--ease-out);
-}
-
-.lifecycle__stage p {
-  max-width: 36ch;
-  margin-top: var(--space-4);
-  color: var(--ink-2);
-  font-size: var(--step-1);
-  line-height: 1.45;
-}
-
-.lifecycle__points {
-  display: grid;
-  gap: var(--space-2);
-  max-width: 40ch;
-  margin: var(--space-5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Marcador em hexágono, a forma do logo. */
-.lifecycle__points li {
-  position: relative;
-  padding-left: var(--space-5);
-  line-height: 1.4;
-}
-
-.lifecycle__points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.38em;
-  width: 0.62em;
-  height: 0.7em;
-  background: var(--orange);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-
-.lifecycle__stage .text-link {
-  margin-top: var(--space-4);
-}
-
-.lifecycle__stage.is-active h3 {
-  color: var(--ink);
-}
-
-/* Emblema da etapa (celular): a foto no anel, com os seis hexágonos e a etapa marcada. */
-.lifecycle__badge {
-  display: none;
-}
-
-.lifecycle__badge-ring {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-
-.lifecycle__badge-progress {
-  fill: none;
-  stroke: var(--orange);
-  stroke-width: 0.6;
-}
-
-.lifecycle__badge-node {
-  fill: var(--sand-50);
-  stroke: var(--ink-3);
-  stroke-width: 0.45;
-}
-
-.lifecycle__badge-node.is-reached {
-  fill: var(--orange);
-  stroke: var(--orange);
-}
-
-.lifecycle__badge-photo {
-  position: absolute;
-  inset: 10%;
-  width: 80%;
-  height: 80%;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--sand-100);
-}
-
-/* ---------- H3: portfólio ---------- */
-
-.showroom__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-6);
-}
-
-.chip {
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--rule-light);
-  border-radius: 999px;
-  color: var(--ink-2);
-  font: 600 0.9375rem / 1 var(--font-body);
-  background: transparent;
-  transition: color var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
-}
-
-.chip:hover {
-  color: var(--ink);
-  border-color: var(--ink-3);
-}
-
-.chip[aria-pressed="true"] {
-  color: var(--ink);
-  background: var(--orange);
-  border-color: var(--orange);
-}
-
-.showroom__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
   gap: var(--space-6) var(--space-5);
-  margin: var(--space-6) 0 0;
+  margin: var(--space-7) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.showroom__item[hidden] {
-  display: none;
+.home-cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.showroom__link {
+.home-cards--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-card__link {
   display: grid;
-  gap: var(--space-2);
+  grid-template-rows: auto 1fr;
+  height: 100%;
   color: inherit;
   text-decoration: none;
   border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--rule-light);
+  overflow: hidden;
+  transition: box-shadow var(--dur-base) var(--ease-out);
 }
 
-.showroom__plinth {
+.home-card__link:hover {
+  box-shadow: inset 0 0 0 1px var(--rule-light), 0 22px 36px -22px rgba(22, 25, 28, 0.3);
+}
+
+.home-card__plinth {
   position: relative;
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--radius-md);
   background: var(--white);
-  outline: 1px solid var(--rule-light);
-  outline-offset: -1px;
-  transition: box-shadow var(--dur-base) var(--ease-out);
 }
 
-/* O equipamento inteiro, nunca cortado (regra do DESIGN.md). */
-.showroom__plinth img {
+.home-card__plinth img {
   position: absolute;
   inset: var(--space-5);
   width: calc(100% - 2 * var(--space-5));
   height: calc(100% - 2 * var(--space-5));
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-/* Fotos de cena (não recortes) ocupam o ladrilho inteiro. */
-.showroom__item--fill .showroom__plinth img {
+/* Foto de cena (serviços): cobre a cartela inteira. */
+.home-card__plinth--fill img {
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  mix-blend-mode: normal;
 }
 
-.showroom__link:hover .showroom__plinth {
-  box-shadow: 0 22px 36px -22px rgba(22, 25, 28, 0.3);
-}
-
-.showroom__link:hover .showroom__plinth img {
+.home-card__link:hover .home-card__plinth img {
   transform: scale(1.035);
 }
 
-.showroom__name {
-  margin-top: var(--space-3);
+/* Sem foto: painel --wash com o título grande. */
+.home-card--text .home-card__plinth {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: var(--wash);
+}
+
+.home-card__mark {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--step-3);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.home-card__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.home-card__title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-size: var(--step-1);
   font-weight: 620;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.showroom__line {
+.home-card__meta {
   color: var(--ink-2);
-}
-
-.showroom__spec {
-  color: var(--ink);
   font-size: var(--step--1);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
-.showroom__go {
+.home-card__go {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 44px;
   color: var(--orange-ink);
   font-size: var(--step--1);
   font-weight: 600;
 }
 
-.showroom__go svg {
+.home-card__go svg {
   width: 1em;
   height: 1em;
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+.home-card__link:hover .home-card__go svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Marcas ---------- */
+
+.brands {
+  background: var(--sand-100);
+}
+
+.brands__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter);
+}
+
+.brands__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brands__list li {
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* ---------- Prova ---------- */
@@ -665,53 +342,11 @@
   color: var(--ink-2);
 }
 
-/* ---------- Celular e tablet: sem fixar nada, conteúdo antes da imagem ---------- */
+/* ---------- Tablet e celular ---------- */
 
 @media (max-width: 1023px) {
-  .hero__frame {
-    height: auto;
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    padding-bottom: var(--space-8);
-  }
-
-  .hero__copy {
-    max-width: 40rem;
-  }
-
-  /* Abaixo de 1024 px o vídeo é um banner 16:9 na largura do conteúdo; o anel que se abre fica no desktop. */
-  .hero__aperture {
-    position: relative;
-    inset: auto;
-    order: 2;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    clip-path: none;
-  }
-
-  .hero__video {
-    transform: none;
-  }
-
-  .hero__credit {
-    position: static;
-    order: 3;
-    margin-top: calc(-1 * var(--space-3));
-    transform: none;
-  }
-
-  .hero__pause {
-    position: static;
-    order: 4;
-    justify-self: start;
-  }
-
   .about,
-  .lifecycle,
-  .showroom,
+  .specialties,
   .proof {
     padding-block: var(--space-8);
   }
@@ -721,54 +356,9 @@
     gap: var(--space-7);
   }
 
-  .lifecycle__body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    margin-top: var(--space-5);
-  }
-
-  .lifecycle__visual {
-    display: none;
-  }
-
-  /* Celular imersivo: o anel com a foto da etapa fica numa faixa fixa no topo, com o fundo da página,
-     e as etapas rolam por baixo dela. No modo leve continuam os emblemas por etapa. */
-  .home[data-stage="immersive"] .lifecycle__visual {
-    display: block;
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: var(--space-4) var(--gutter);
-    background: var(--sand-50);
-    box-shadow: 0 1px 0 var(--rule-light);
-  }
-
-  .home[data-stage="immersive"] .lifecycle__sticky {
-    position: relative;
-    top: auto;
-    width: 11rem;
-  }
-
-  .home[data-stage="immersive"] .lifecycle__badge {
-    display: none;
-  }
-
-  .lifecycle__stage {
-    min-height: 0;
-    padding-block: var(--space-6);
-  }
-
-  .lifecycle__stage h3 {
-    color: var(--ink);
-  }
-
-  .lifecycle__badge {
-    position: relative;
-    display: block;
-    width: min(72vw, 18rem);
-    aspect-ratio: 1;
-    margin-bottom: var(--space-5);
+  .home-cards--3,
+  .home-cards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .proof__grid {
@@ -781,48 +371,27 @@
 }
 
 @media (max-width: 639px) {
-  .showroom__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-3);
-  }
-
-  .showroom__plinth img {
-    inset: var(--space-3);
-    width: calc(100% - 2 * var(--space-3));
-    height: calc(100% - 2 * var(--space-3));
-  }
-
-  .showroom__name {
-    font-size: var(--step-0);
-  }
-
-  .showroom__line {
-    font-size: var(--step--1);
-  }
-
   /* Depoimento vertical: sem limite ele passava de 600 px de altura na tela do celular. */
   .proof__side {
     max-width: 16rem;
   }
 
-  /* No celular o anel laranja da reserva passaria atrás dos botões. */
-  .stage-fallback__rim {
-    display: none;
+  .home-cards--3,
+  .home-cards--4 {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__pause,
-  .lifecycle__marker,
-  .lifecycle__stage h3,
-  .chip,
-  .showroom__plinth,
-  .showroom__plinth img,
+  .home-card__link,
+  .home-card__plinth img,
+  .home-card__go svg,
   .proof__play {
     transition: none;
   }
 
-  .showroom__link:hover .showroom__plinth img {
+  .home-card__link:hover .home-card__plinth img,
+  .home-card__link:hover .home-card__go svg {
     transform: none;
   }
 }

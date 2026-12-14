@@ -2,7 +2,6 @@
 
 @media (max-width: 767px) {
   .home-m {
-    padding-top: var(--header-h, 60px);
     padding-bottom: 0;
     overflow-x: clip;
   }
@@ -15,30 +14,9 @@
     font-stretch: var(--display-stretch);
   }
 
-  /* Abertura */
-  .home-m__hero img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 0 0 28px 28px;
-  }
-
-  .home-m__hero-copy {
-    padding: 0 20px;
-  }
-
-  .home-m__hero h1 {
-    margin: 22px 0 10px;
-    font-size: 34px;
-    line-height: 1.02;
-  }
-
-  .home-m__hero p {
-    margin: 0 0 18px;
-    color: var(--ink-2);
-    font-size: 17px;
+  /* Ações logo abaixo do carrossel: contato e busca, com a margem lateral do resto da home. */
+  .home-m__actions {
+    padding: 20px 20px 0;
   }
 
   .home-m__cta {

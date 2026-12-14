@@ -110,7 +110,8 @@ const HomeBanners = () => {
                     width={2400}
                     height={1018}
                     alt={banner.alt}
-                    fetchPriority={i === 0 ? "high" : undefined}
+                    // React 18 não conhece `fetchPriority`; o atributo vai em minúsculas.
+                    {...(i === 0 ? ({ fetchpriority: "high" } as Record<string, string>) : {})}
                     loading={i === 0 ? undefined : "lazy"}
                     decoding="async"
                     draggable={false}

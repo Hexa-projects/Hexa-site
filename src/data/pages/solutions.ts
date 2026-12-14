@@ -32,7 +32,7 @@ const shot = (id: string, width: number, height: number, alt: string): MediaImag
   alt,
 });
 
-const cutouts = {
+export const cutouts = {
   magnifico: shot("magnifico-open", 600, 493, "Ressonância magnética Esaote Magnifico Open"),
   sScan: shot("s-scan-open", 960, 675, "Ressonância magnética Esaote S-scan Open"),
   oScan: shot("o-scan-smart", 880, 932, "Ressonância magnética Esaote O-scan SMART"),

@@ -112,9 +112,6 @@ describe("revisão final: fatos com fonte", () => {
   it("radiografia: DRGEM é a linha principal, com placas Rayence; Mindray só como 'também'", () => {
     const radiografia = materialsPage.byLine.find((item) => item.title === "Radiografia digital");
     expect(radiografia?.body).toBe("Sistemas DRGEM e placas DR Rayence. Também a linha Mindray.");
-    const showroomSource = fs.readFileSync(path.join(process.cwd(), "src/components/home/Showroom.tsx"), "utf8");
-    expect(showroomSource).toContain("radiografia digital DRGEM");
-    expect(showroomSource).not.toContain("radiografia digital Mindray");
     expect(showroom.find((item) => item.id === "digieye-350")?.line).toBe("Radiografia digital Mindray, além da linha DRGEM");
   });
 

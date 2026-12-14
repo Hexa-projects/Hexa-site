@@ -1,21 +1,15 @@
-import { useCallback, useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "@/lib/motion";
-import { stageState } from "@/motion/stage/stageState";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
-import HomeHero from "@/components/home/HomeHero";
-import LifecycleTimeline from "@/components/home/LifecycleTimeline";
-import Showroom from "@/components/home/Showroom";
+import HomeBanners from "@/components/home/HomeBanners";
+import Specialties from "@/components/home/Specialties";
+import HomeServices from "@/components/home/HomeServices";
+import PartnerBrands from "@/components/home/PartnerBrands";
 import ProofVideos from "@/components/home/ProofVideos";
 import ContactTriage from "@/components/home/ContactTriage";
 import CompanyFacts from "@/components/home/CompanyFacts";
 import { homeMedia } from "@/data/homeMedia";
 import { canonicalUrl } from "@/data/routes";
-import { companyFacts, lifecycle, showroom, triage } from "@/data/home";
-import { detectStageMode, type StageMode } from "@/motion/capability";
-import StageCanvas from "@/motion/stage/StageCanvas";
-import SmoothScroll from "@/motion/SmoothScroll";
+import { companyFacts, triage } from "@/data/home";
 import MobileHome from "@/components/home/mobile/MobileHome";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
 import "@/styles/home.css";
@@ -31,49 +25,26 @@ const HomeHead = () => (
   </Helmet>
 );
 
-/** Computador e tablet: o palco de anéis, a rolagem suave e a cena presa da abertura. */
-const DesktopHome = () => {
-  const [mode, setMode] = useState<StageMode>(detectStageMode);
-  const [wide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches);
-  const downgrade = useCallback(() => setMode("light"), []);
-  const home = useRef<HTMLDivElement>(null);
+/** Computador e tablet: carrossel de banners e as seções por especialidade, tudo na rolagem nativa. */
+const DesktopHome = () => (
+  <Layout>
+    <HomeHead />
 
-  // O palco de anéis existe só na abertura; as seções claras o cobrem, então ele para de desenhar.
-  useGSAP(
-    () => {
-      stageState.set({ visible: true });
-      ScrollTrigger.create({
-        trigger: home.current?.querySelector(".hero"),
-        start: "top bottom",
-        end: "bottom top",
-        onToggle: (self) => stageState.set({ visible: self.isActive }),
-      });
-    },
-    { scope: home },
-  );
-
-  return (
-    <Layout>
-      <HomeHead />
-
-      <div ref={home} className="home" data-stage={mode}>
-        <StageCanvas mode={mode} onDowngrade={downgrade} />
-        {/* No toque a rolagem fica a nativa: o Lenis só entra no desktop imersivo. */}
-        <SmoothScroll enabled={mode === "immersive" && wide} />
-        <HomeHero mode={mode} />
-        <div className="home__light">
-          <CompanyFacts items={companyFacts} />
-          <LifecycleTimeline items={lifecycle} mode={mode} />
-          <Showroom items={showroom} />
-          <ProofVideos ceo={homeMedia.ceo} testimonials={homeMedia.testimonials} />
-          <ContactTriage items={triage} />
-        </div>
+    <div className="home">
+      <HomeBanners />
+      <div className="home__light">
+        <CompanyFacts items={companyFacts} />
+        <Specialties />
+        <HomeServices />
+        <PartnerBrands />
+        <ProofVideos ceo={homeMedia.ceo} testimonials={homeMedia.testimonials} />
+        <ContactTriage items={triage} />
       </div>
-    </Layout>
-  );
-};
+    </div>
+  </Layout>
+);
 
-/** No celular a home é outra (sem palco, sem rolagem suave, sem cena presa), por isso nada do palco roda lá. */
+/** No celular a home é outra (mesmo carrossel, seções em lista), decidida por `useMobileLayout`. */
 const Index = () => {
   const mobile = useMobileLayout();
   if (!mobile) return <DesktopHome />;

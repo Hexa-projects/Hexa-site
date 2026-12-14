@@ -83,8 +83,6 @@ describe("chamadas de contato na home", () => {
     renderHome();
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: /Falar com especialista/ })).toHaveAttribute("href", "/#contato");
-    const hero = screen.getByRole("region", { name: /Ressonância magnética que cabe/ });
-    expect(within(hero).getByRole("link", { name: /Falar com especialista/ })).toHaveAttribute("href", "/#contato");
   });
 
   it("nas outras páginas, falar com especialista continua indo para a página de contato", () => {

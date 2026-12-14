@@ -5,12 +5,6 @@ import { homeMedia, type MediaImage, type StageId } from "./homeMedia";
  * deste repositório e das páginas de produto da Esaote em esaote.com (dados técnicos do fabricante).
  */
 
-/** Título e lead da abertura da home (computador e celular usam o mesmo texto). */
-export const heroCopy = {
-  title: "Ressonância magnética que cabe na sua clínica.",
-  lead: "Sistemas abertos Esaote com instalação a partir de 9 m² e consumo de até 3 kW. A Hexamedical projeta a sala, instala e faz a manutenção, com laboratório próprio para reparo de peças.",
-};
-
 export type CompanyFact = { value: string; label: string };
 
 /**

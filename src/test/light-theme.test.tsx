@@ -5,7 +5,6 @@ import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Index from "@/pages/Index";
-import { RING_TUNNEL_FRAG } from "@/motion/stage/ringTunnel.frag";
 
 /**
  * Paleta da marca: branco e laranja. Preto só em texto e detalhes, nunca como fundo (pedido do Lucas, 2026-11-09).
@@ -63,14 +62,7 @@ describe("tema claro", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("o palco animado da abertura pinta sobre branco", () => {
-    const ground = RING_TUNNEL_FRAG.match(/const vec3 GROUND = vec3\(([^)]+)\)/);
-    expect(ground).not.toBeNull();
-    const [r, g, b] = ground![1].split(",").map(Number);
-    expect(Math.min(r, g, b)).toBeGreaterThan(0.9);
-  });
-
-  it("a abertura da home não pede cabeçalho escuro e o logo é sempre o original", () => {
+  it("a home não pede cabeçalho escuro e o logo é sempre o original", () => {
     render(
       <HelmetProvider>
         <MemoryRouter initialEntries={["/"]}>

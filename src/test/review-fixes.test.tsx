@@ -2,8 +2,6 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { tweenStage } from "@/motion/stage/align";
-import { stageState } from "@/motion/stage/stageState";
 import { shouldDowngrade } from "@/motion/capability";
 import { bannerClip, heroClip } from "@/components/home/heroClip";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
@@ -17,22 +15,6 @@ const renderHome = () =>
       </MemoryRouter>
     </HelmetProvider>,
   );
-
-describe("palco: transições", () => {
-  it("o centro do anel continua um par de números no meio da transição", () => {
-    stageState.set({ center: [0, 0] });
-    const tween = tweenStage({ center: [0.4, -0.2], aperture: 0.3 });
-    tween.progress(0.5);
-    const { center } = stageState.params;
-    expect(Array.isArray(center)).toBe(true);
-    expect(center.every((value) => typeof value === "number" && Number.isFinite(value))).toBe(true);
-    expect(center[0]).toBeGreaterThan(0);
-    expect(center[1]).toBeLessThan(0);
-    tween.progress(1);
-    // O GSAP grava um cache interno no próprio array; compara só os valores.
-    expect([...stageState.params.center]).toEqual([0.4, -0.2]);
-  });
-});
 
 describe("palco: rebaixamento", () => {
   it("só rebaixa com duas janelas lentas seguidas", () => {
@@ -108,13 +90,6 @@ describe("home: ajustes da revisão", () => {
     expect(videos[0]).toHaveAttribute("controls");
   });
 
-  it("o filtro do portfólio anuncia quantos equipamentos ficaram", () => {
-    renderHome();
-    const region = screen.getByRole("region", { name: "Equipamentos" });
-    fireEvent.click(within(region).getByRole("button", { name: "Software" }));
-    expect(within(region).getByRole("status")).toHaveTextContent("1 equipamento");
-  });
-
   it("a triagem mostra o anel sem depender de hover", () => {
     renderHome();
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
@@ -127,16 +102,5 @@ describe("home: ajustes da revisão", () => {
     const marks = Array.from(region.querySelectorAll(".triage__node")).map((node) => node.getAttribute("data-stage"));
     expect(marks).toEqual(["escolha", "manutencao", "laboratorio"]);
     expect(within(region).getByText("Etapa: Escolha", { exact: false })).toBeInTheDocument();
-  });
-
-  it("cada etapa no celular tem a foto no anel com os seis hexágonos", () => {
-    renderHome();
-    const region = screen.getByRole("region", { name: "Uma equipe só, da compra ao reparo" });
-    const badges = region.querySelectorAll(".lifecycle__badge");
-    expect(badges).toHaveLength(6);
-    badges.forEach((badge, index) => {
-      expect(badge.querySelectorAll(".lifecycle__badge-node")).toHaveLength(6);
-      expect(badge.querySelectorAll(".lifecycle__badge-node.is-reached")).toHaveLength(index + 1);
-    });
   });
 });
