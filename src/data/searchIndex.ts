@@ -46,15 +46,21 @@ const navPages: Entry[] = navigation
   .filter((group) => group.label !== "Serviços")
   .flatMap((group) =>
     group.children?.length
-      ? group.children
-          .filter((child) => !known.has(child.href))
-          .map((child) => ({
-            group: "Páginas" as const,
-            title: child.label,
-            meta: group.label,
-            href: child.href,
-            text: `${child.label} ${child.description ?? ""} ${group.label}`,
-          }))
+      ? [
+          ...group.children
+            .filter((child) => !known.has(child.href))
+            .map((child) => ({
+              group: "Páginas" as const,
+              title: child.label,
+              meta: group.label,
+              href: child.href,
+              text: `${child.label} ${child.description ?? ""} ${group.label}`,
+            })),
+          // A página do próprio rótulo (ex.: a visão geral da ressonância), se nenhum filho já levar a ela.
+          ...(known.has(group.href)
+            ? []
+            : [{ group: "Páginas" as const, title: group.label, meta: "Especialidades", href: group.href, text: group.label }]),
+        ]
       : // Especialidades de primeiro nível sem filhos (Raio-X digital, Bombas injetoras, Densitometria).
         known.has(group.href)
         ? []

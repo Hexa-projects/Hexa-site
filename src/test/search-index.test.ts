@@ -13,6 +13,12 @@ describe("busca do site", () => {
     expect(titles("bobina")).toContain("Reparo e laboratório");
   });
 
+  it("acha a página geral da ressonância pelo nome da especialidade", () => {
+    expect(searchSite("ressonancia")).toContainEqual(
+      expect.objectContaining({ group: "Páginas", title: "Ressonância magnética", href: "/solucoes/ressonancia-magnetica" }),
+    );
+  });
+
   it("acha páginas institucionais", () => {
     expect(searchSite("ouvidoria")).toContainEqual(expect.objectContaining({ group: "Páginas", href: "/ouvidoria" }));
   });

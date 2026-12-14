@@ -29,11 +29,11 @@ const company: NavItem = {
 };
 
 export const navigation: NavItem[] = [
+  company,
   {
     label: "Ressonância magnética",
     href: "/solucoes/ressonancia-magnetica",
     children: [
-      { label: "Linha Esaote", href: "/solucoes/ressonancia-magnetica", description: "Os quatro sistemas lado a lado" },
       { label: "Magnifico Open", href: "/solucoes/magnifico-open", description: "Corpo inteiro" },
       { label: "S-scan Open", href: "/solucoes/s-scan-open", description: "Musculoesquelética e coluna" },
       { label: "O-scan SMART", href: "/solucoes/o-scan-smart", description: "Membros superiores e inferiores" },
@@ -62,7 +62,6 @@ export const navigation: NavItem[] = [
     ],
   },
   services,
-  company,
 ];
 
 const plain = ({ label, href }: NavItem): NavItem => ({ label, href });
@@ -70,7 +69,7 @@ const plain = ({ label, href }: NavItem): NavItem => ({ label, href });
 export const footerNav: { label: string; links: NavItem[] }[] = [
   {
     label: "Soluções",
-    links: [...navigation.slice(0, 6).map(plain), { label: "Todas as soluções", href: "/solucoes" }],
+    links: [...navigation.filter((item) => item.href.startsWith("/solucoes/")).map(plain), { label: "Todas as soluções", href: "/solucoes" }],
   },
   { label: "Serviços", links: services.children ?? [] },
   { label: "A Hexamedical", links: company.children ?? [] },
