@@ -154,10 +154,12 @@
 .page-hero__copy {
   grid-area: copy;
   max-width: 40rem;
+  container-type: inline-size;
 }
 
 .page-hero__title {
-  font-size: var(--step-4);
+  /* 12,5% da coluna: em 1024 px a coluna tem ~420 px e "Manutenção," cabe inteira numa linha. */
+  font-size: min(var(--step-4), 12.5cqi);
   font-weight: 650;
   line-height: 1;
   letter-spacing: -0.03em;
