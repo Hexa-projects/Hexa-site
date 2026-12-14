@@ -124,4 +124,14 @@ describe("home do celular com banners", () => {
     expect(search.compareDocumentPosition(need) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
+
+  it("fecha com a faixa de marcas: os mesmos 13 logos, depois dos vídeos", () => {
+    setMobile(true);
+    renderHome();
+    const brands = screen.getByRole("region", { name: "Marcas com que trabalhamos" });
+    const proof = screen.getByRole("region", { name: /quem já trabalhou/i });
+    expect(proof.compareDocumentPosition(brands) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const imgs = within(brands).getAllByRole("img");
+    expect(imgs.map((img) => img.getAttribute("alt"))).toEqual(partnerBrands.map((b) => b.name));
+  });
 });

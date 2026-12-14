@@ -44,6 +44,7 @@ describe("ritmo vertical do celular", () => {
     expect(band(/catálogo/i)).toBe(true);
     expect(band(/da compra ao reparo/i)).toBe(false);
     expect(band(/quem já trabalhou/i)).toBe(true);
+    expect(band(/marcas com que trabalhamos/i)).toBe(false);
   });
 
   it("internas: 48 px de cada lado da seção e fio entre seções claras seguidas", () => {

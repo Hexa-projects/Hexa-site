@@ -363,6 +363,11 @@
     border-bottom: 1px solid var(--rule-light);
   }
 
+  .home-m__brands .brands__list {
+    margin: 0;
+    padding: 0 20px;
+  }
+
   .home-m__sec--band .home-m__vid video {
     background: var(--white);
   }

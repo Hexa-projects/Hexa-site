@@ -1,6 +1,7 @@
 import { ChevronRight, Search } from "lucide-react";
 import { companyFacts, lifecycle, triage, whatsappHref } from "@/data/home";
 import HomeBanners from "@/components/home/HomeBanners";
+import PartnerBrands from "@/components/home/PartnerBrands";
 import { openMobileMenu } from "@/lib/mobileMenu";
 import MobileCatalog from "./MobileCatalog";
 import MobileStages from "./MobileStages";
@@ -56,6 +57,7 @@ const MobileHome = () => {
       <MobileCatalog />
       <MobileStages />
       <MobileProof />
+      <PartnerBrands mobile />
     </div>
   );
 };
