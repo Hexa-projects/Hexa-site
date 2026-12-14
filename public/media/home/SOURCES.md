@@ -37,3 +37,25 @@ Cenas geradas com IA (Higgsfield, modelo Nano Banana 2, 2k, 21:9). Em cada uma, 
 | `lab-*.webp` | Bobina de ressonância do acervo do laboratório | Idem |
 
 O letreiro pequeno "Magnifico Open" no equipamento do banner de RM sai levemente distorcido pela IA; no tamanho exibido ele não se lê.
+
+## Logos das marcas parceiras (`marcas/`, 2026-12-14)
+
+Arquivos oficiais tirados dos sites de cada fabricante. Nenhum foi redesenhado nem teve as cores trocadas. Os PNG foram aparados nas margens transparentes e convertidos para WebP com no máximo 640 px de largura.
+
+| Arquivo | Origem |
+|---|---|
+| `esaote.svg` | esaote.com, logo do cabeçalho sem assinatura (`logo-no-payoff.svg`) |
+| `drgem.webp` | drgemhealthcare.com, `DRGEM_Logo_RGB.png` (o site não tem versão sem "Your Best Healthcare") |
+| `rayence.webp` | vatechnetworks.com/rayence (para onde rayence.com redireciona), `CI_rayence_primary_PNG` |
+| `mindray.webp` | mindray.com, `logo.png` vermelho (o cabeçalho usa a versão branca) |
+| `medtron.webp` | medtron.com, `MEDTRON_logo_4c.png` |
+| `osteosys.webp` | osteosys.com, `logo.png` do cabeçalho (só existe em 176 × 28 px) |
+| `vuno.svg` | vuno.co, SVG do cabeçalho; `currentColor` trocado pela cor calculada do cabeçalho (#0E1725) |
+| `jlk.svg` | jlkgroup.com, `jlkLogo.svg` do cabeçalho |
+| `radiobotics.webp` | radiobotics.com, `Radiobotics-logo-Horizontal-Light-background.png` |
+| `swiftmr.svg` | airsmed.com, `logo-airs.svg` (logo da AIRS Medical; o do SwiftMR tem texto branco e só funciona sobre fundo escuro) |
+| `lg.svg` | Wikimedia Commons, `File:LG_logo_(2014).svg`, derivado do SVG de lg.com; acrescentado `viewBox` para escalar |
+| `wdm.svg` | wandong.com.cn, `logo_btn.svg` vermelho |
+| `careverse.webp` | logo do próprio Careverse (`careverse-site/assets/careverse.png`) |
+
+A lista junta as marcas que a Hexamedical já citava com as parceiras exibidas no site da FutureMed (LG, JLK, OsteoSys, Radiobotics), por indicação do Lucas em 2026-12-14. Future AI e FutureVet ficaram de fora por serem marcas próprias da FutureMed.

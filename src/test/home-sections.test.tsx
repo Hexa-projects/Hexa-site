@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { homeBanners } from "@/data/banners";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
@@ -83,15 +85,30 @@ describe("home larga: seções por especialidade", () => {
     expect(within(region).getAllByRole("link")).toHaveLength(4);
   });
 
-  it("Marcas com que trabalhamos lista os 9 nomes", () => {
+  it("Marcas com que trabalhamos mostra os 13 logos oficiais, cada um com o nome no alt", () => {
     setMobile(false);
     renderHome();
     const region = screen.getByRole("region", { name: "Marcas com que trabalhamos" });
-    expect(partnerBrands).toHaveLength(9);
-    const names = within(region)
-      .getAllByRole("listitem")
-      .map((item) => item.textContent);
-    expect(names).toEqual(["Esaote", "DRGEM", "Mindray", "Rayence", "Medtron", "VUNO", "SwiftMR", "WDM", "Careverse"]);
+    const names = [
+      "Esaote", "DRGEM", "Rayence", "Mindray", "Medtron", "OsteoSys", "VUNO",
+      "JLK", "Radiobotics", "AIRS Medical (SwiftMR)", "LG", "WDM", "Careverse",
+    ];
+    expect(partnerBrands.map((b) => b.name)).toEqual(names);
+    const items = within(region).getAllByRole("listitem");
+    expect(items).toHaveLength(13);
+    items.forEach((item, i) => {
+      const img = within(item).getByRole("img", { name: names[i] });
+      expect(img.getAttribute("src")).toMatch(/^\/media\/home\/marcas\/[a-z]+\.(svg|png|webp)$/);
+      expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
+      expect(Number(img.getAttribute("height"))).toBeGreaterThan(0);
+      expect(img).toHaveAttribute("loading", "lazy");
+    });
+  });
+
+  it("todo logo de marca existe em public/", () => {
+    partnerBrands.forEach((b) => {
+      expect(existsSync(join(process.cwd(), "public", b.logo)), b.logo).toBe(true);
+    });
   });
 });
 

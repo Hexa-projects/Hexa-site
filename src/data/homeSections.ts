@@ -11,5 +11,28 @@ export const specialties: PageCard[] = [
   { title: "Veterinária", meta: "Esaote e WDM", href: "/solucoes/veterinaria", image: cutouts.ispace },
 ];
 
-/** Marcas em texto, até chegarem os logos oficiais. */
-export const partnerBrands: string[] = ["Esaote", "DRGEM", "Mindray", "Rayence", "Medtron", "VUNO", "SwiftMR", "WDM", "Careverse"];
+export type PartnerBrand = { name: string; logo: string; width: number; height: number };
+
+const logo = (name: string, file: string, width: number, height: number): PartnerBrand => ({
+  name,
+  logo: `/media/home/marcas/${file}`,
+  width,
+  height,
+});
+
+/** Marcas parceiras com o logo oficial de cada fabricante (origem em public/media/home/SOURCES.md). */
+export const partnerBrands: PartnerBrand[] = [
+  logo("Esaote", "esaote.svg", 172, 42),
+  logo("DRGEM", "drgem.webp", 640, 224),
+  logo("Rayence", "rayence.webp", 640, 137),
+  logo("Mindray", "mindray.webp", 397, 99),
+  logo("Medtron", "medtron.webp", 546, 215),
+  logo("OsteoSys", "osteosys.webp", 176, 28),
+  logo("VUNO", "vuno.svg", 820, 242),
+  logo("JLK", "jlk.svg", 152, 128),
+  logo("Radiobotics", "radiobotics.webp", 640, 113),
+  logo("AIRS Medical (SwiftMR)", "swiftmr.svg", 102, 36),
+  logo("LG", "lg.svg", 600, 275),
+  logo("WDM", "wdm.svg", 325, 36),
+  logo("Careverse", "careverse.webp", 640, 106),
+];

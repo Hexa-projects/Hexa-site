@@ -266,20 +266,41 @@
 }
 
 .brands__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-8);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-3);
   margin: var(--space-6) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.brands__list li {
-  color: var(--ink-2);
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+.brands__item {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+/* Altura base comum; --logo-scale compensa logos com muito respiro ou formato quadrado. */
+.brands__item img {
+  width: auto;
+  max-width: 100%;
+  height: calc(36px * var(--logo-scale, 1));
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .brands__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brands__item {
+    height: 88px;
+    padding: var(--space-3) var(--space-4);
+  }
 }
 
 /* ---------- Prova ---------- */
