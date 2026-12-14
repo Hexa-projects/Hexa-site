@@ -43,12 +43,20 @@ describe("navegação por especialidade", () => {
       ["Careverse", "/solucoes/careverse", "Cardiovascular e neurológica"],
     ]);
     const vet = navigation.find((item) => item.label === "Veterinária")!;
+    expect(vet.href).toBe("/solucoes/veterinaria");
+    // Sem "Linha veterinária": levava à mesma página do rótulo "Veterinária".
     expect(vet.children!.map((c) => c.href)).toEqual([
-      "/solucoes/veterinaria",
       "/solucoes/ispace-1-5t-vet",
       "/solucoes/turbotom-1s-vet",
       "/solucoes/turbotom-1s-lite-vet",
     ]);
+  });
+
+  it("Ressonância e Veterinária não repetem no submenu a página do próprio rótulo", () => {
+    for (const label of ["Ressonância magnética", "Veterinária"]) {
+      const item = navigation.find((i) => i.label === label)!;
+      expect(item.children!.map((c) => c.href)).not.toContain(item.href);
+    }
   });
 
   it("todo href existe nas rotas públicas", () => {

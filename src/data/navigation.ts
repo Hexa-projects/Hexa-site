@@ -55,7 +55,6 @@ export const navigation: NavItem[] = [
     label: "Veterinária",
     href: "/solucoes/veterinaria",
     children: [
-      { label: "Linha veterinária", href: "/solucoes/veterinaria" },
       { label: "i_Space 1.5T-VET", href: "/solucoes/ispace-1-5t-vet" },
       { label: "TurboTom 1S-VET", href: "/solucoes/turbotom-1s-vet" },
       { label: "TurboTom 1S LITE VET", href: "/solucoes/turbotom-1s-lite-vet" },
