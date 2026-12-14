@@ -41,13 +41,6 @@
   user-select: none;
 }
 
-.banners__caption {
-  padding: var(--space-2) var(--banners-pad) 0;
-  color: var(--ink-2);
-  font-size: var(--step--1);
-  line-height: 1.3;
-}
-
 .banners__copy {
   padding: var(--space-5) var(--banners-pad) var(--space-3);
 }
@@ -187,16 +180,6 @@
     pointer-events: none;
   }
 
-  .banners__caption {
-    position: absolute;
-    right: var(--gutter);
-    bottom: var(--space-3);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-sm);
-    background: rgba(253, 251, 248, 0.88);
-    z-index: 1;
-  }
-
   .banners__copy {
     position: absolute;
     inset: 0;
@@ -245,10 +228,6 @@
     padding: 0 var(--space-2);
     border-radius: var(--radius-sm);
     background: rgba(253, 251, 248, 0.9);
-  }
-
-  .banners__caption {
-    bottom: calc(var(--space-3) + 52px + var(--space-2));
   }
 }
 

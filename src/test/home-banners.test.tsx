@@ -130,9 +130,10 @@ describe("HomeBanners", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("cada slide tem legenda, alt da tabela e nenhum texto na imagem", () => {
+  it("nenhum slide tem legenda sobre a imagem; alt da tabela e nenhum texto na imagem", () => {
     setup();
-    expect(screen.getAllByText("Cena ilustrativa criada com IA", { selector: "figcaption, p, span" })).toHaveLength(6);
+    expect(screen.queryByText("Cena ilustrativa criada com IA")).toBeNull();
+    expect(document.querySelector(".banners figcaption")).toBeNull();
     const slides = document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]');
     homeBanners.forEach((banner, i) => {
       const img = slides[i].querySelector("img")!;

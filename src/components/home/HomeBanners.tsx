@@ -120,7 +120,6 @@ const HomeBanners = () => {
                     draggable={false}
                   />
                 </picture>
-                <figcaption className="banners__caption">Cena ilustrativa criada com IA</figcaption>
               </figure>
               <div className="banners__copy">
                 <h2 className="banners__title">{banner.title}</h2>
