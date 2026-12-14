@@ -1,0 +1,275 @@
+/* Carrossel de destaques da home: imagem clara à direita, texto em HTML à esquerda sobre um véu claro. */
+.banners {
+  --banners-pad: max(var(--gutter), calc((100% - var(--content-max)) / 2 + var(--gutter)));
+  position: relative;
+  background: var(--sand-50);
+  color: var(--ink);
+  touch-action: pan-y;
+}
+
+.banners__slide {
+  display: block;
+}
+
+.banners__slide[hidden] {
+  display: none;
+}
+
+.banners__slide[data-active] {
+  animation: banners-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes banners-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.banners__figure {
+  position: relative;
+  margin: 0;
+}
+
+.banners__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: right center;
+  user-select: none;
+}
+
+.banners__caption {
+  padding: var(--space-2) var(--banners-pad) 0;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+.banners__copy {
+  padding: var(--space-5) var(--banners-pad) var(--space-3);
+}
+
+.banners__title {
+  margin: 0;
+  max-width: 14ch;
+  font: 650 var(--step-3) / 1.04 var(--font-display);
+  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" 112;
+  text-wrap: balance;
+}
+
+.banners__lead {
+  max-width: 34rem;
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+
+/* Controles: alvos de 44 px em tudo. */
+.banners__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--banners-pad) var(--space-5);
+}
+
+.banners__dots,
+.banners__actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.banners__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.banners__dot span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink-2);
+  border-radius: 999px;
+  transition: background-color var(--dur-quick) var(--ease-out), width var(--dur-quick) var(--ease-out);
+}
+
+.banners__dot[aria-current="true"] span {
+  width: 28px;
+  border-color: var(--orange-ink);
+  background: var(--orange);
+}
+
+.banners__pause,
+.banners__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: 600 var(--step--1) / 1 var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.banners__pause:hover,
+.banners__arrow:hover {
+  background: var(--wash);
+}
+
+.banners__pause svg,
+.banners__arrow svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.banners__pause:focus-visible,
+.banners__arrow:focus-visible,
+.banners__dot:focus-visible,
+.banners .button:focus-visible {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .banners__slides {
+    position: relative;
+  }
+
+  .banners__slide {
+    position: relative;
+    height: min(42vw, 600px);
+    min-height: 540px;
+    overflow: hidden;
+  }
+
+  .banners__figure,
+  .banners__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* Véu claro da esquerda: garante contraste do texto, nunca escuro. */
+  .banners__figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(253, 251, 248, 0.96) 0%,
+      rgba(253, 251, 248, 0.88) 34%,
+      rgba(253, 251, 248, 0.4) 56%,
+      rgba(253, 251, 248, 0) 74%
+    );
+    pointer-events: none;
+  }
+
+  .banners__caption {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: rgba(253, 251, 248, 0.88);
+    z-index: 1;
+  }
+
+  .banners__copy {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-9);
+  }
+
+  .banners__title {
+    max-width: 13ch;
+    font-size: var(--step-3);
+  }
+
+  .banners__lead {
+    max-width: 30rem;
+    font-size: var(--step-0);
+  }
+
+  .banners__controls {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    padding-top: 0;
+    padding-bottom: var(--space-3);
+    pointer-events: none;
+  }
+
+  .banners__controls > * {
+    pointer-events: auto;
+  }
+
+  /* Sobre a imagem: o grupo de setas ganha um fundo claro para não perder contraste. */
+  .banners__actions {
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    background: rgba(253, 251, 248, 0.9);
+  }
+
+  .banners__dots {
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: rgba(253, 251, 248, 0.9);
+  }
+
+  .banners__caption {
+    bottom: calc(var(--space-3) + 52px + var(--space-2));
+  }
+}
+
+@media (min-width: 1200px) {
+  .banners__title {
+    font-size: var(--step-4);
+  }
+
+  .banners__lead {
+    max-width: 34rem;
+    font-size: var(--step-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banners__slide[data-active] {
+    animation: none;
+  }
+
+  .banners__dot span,
+  .banners__pause,
+  .banners__arrow {
+    transition: none;
+  }
+}

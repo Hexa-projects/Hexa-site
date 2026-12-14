@@ -1,0 +1,183 @@
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import HomeBanners from "@/components/home/HomeBanners";
+import { homeBanners } from "@/data/banners";
+
+const originalMatchMedia = window.matchMedia;
+
+const mockMedia = (reduced: boolean) => {
+  window.matchMedia = ((query: string) => ({
+    matches: reduced && query.includes("prefers-reduced-motion: reduce"),
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia;
+};
+
+// O jsdom não tem PointerEvent: um MouseEvent com o nome do evento leva o clientX (pointerType fica indefinido, ou seja, não é mouse).
+const pointer = (target: Element, type: string, clientX: number) =>
+  fireEvent(target, new MouseEvent(type, { bubbles: true, clientX }));
+
+const setup = () =>
+  render(
+    <MemoryRouter>
+      <HomeBanners />
+    </MemoryRouter>,
+  );
+
+const visibleTitle = () => {
+  const slides = document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]');
+  const shown = [...slides].filter((s) => !s.hidden);
+  expect(shown).toHaveLength(1);
+  return shown[0].querySelector("h1, h2")?.textContent;
+};
+
+describe("HomeBanners", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    mockMedia(false);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = originalMatchMedia;
+    Object.defineProperty(document, "hidden", { configurable: true, value: false });
+  });
+
+  it("renderiza 6 slides, só o primeiro visível, com h1 no primeiro", () => {
+    setup();
+    expect(document.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(6);
+    expect(screen.getByRole("region", { name: "Destaques" })).toHaveAttribute("aria-roledescription", "carrossel");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ressonância magnética aberta Esaote");
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    const link = screen.getByRole("link", { name: /Conheça a linha$/ });
+    expect(link).toHaveAttribute("href", "/solucoes/ressonancia-magnetica");
+  });
+
+  it("troca sozinho a cada 7 s", () => {
+    setup();
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(visibleTitle()).toBe("Radiografia digital");
+  });
+
+  it("Pausar para a troca e anuncia o estado", () => {
+    setup();
+    const button = screen.getByRole("button", { name: "Pausar" });
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(button);
+    const resume = screen.getByRole("button", { name: "Retomar" });
+    expect(resume).toHaveAttribute("aria-pressed", "true");
+    act(() => void vi.advanceTimersByTime(14000));
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+  });
+
+  it("Próximo no último volta ao primeiro; Anterior no primeiro vai ao último", () => {
+    setup();
+    fireEvent.click(screen.getByRole("button", { name: "Anterior" }));
+    expect(visibleTitle()).toBe("Laboratório próprio de reparo");
+    fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+  });
+
+  it("pontos levam ao destaque e marcam o atual", () => {
+    setup();
+    fireEvent.click(screen.getByRole("button", { name: "Ir para o destaque 3" }));
+    expect(visibleTitle()).toBe("Bombas injetoras de contraste");
+    expect(screen.getByRole("button", { name: "Ir para o destaque 3" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Ir para o destaque 1" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("movimento reduzido: não troca sozinho e começa pausado", () => {
+    mockMedia(true);
+    setup();
+    expect(screen.getByRole("button", { name: "Retomar" })).toHaveAttribute("aria-pressed", "true");
+    act(() => void vi.advanceTimersByTime(14000));
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+  });
+
+  it("pausa com o mouse ou o foco dentro e retoma ao sair", () => {
+    setup();
+    const region = screen.getByRole("region", { name: "Destaques" });
+    fireEvent.mouseEnter(region);
+    act(() => void vi.advanceTimersByTime(14000));
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    fireEvent.mouseLeave(region);
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(visibleTitle()).toBe("Radiografia digital");
+    fireEvent.focus(screen.getByRole("button", { name: "Próximo" }));
+    act(() => void vi.advanceTimersByTime(14000));
+    expect(visibleTitle()).toBe("Radiografia digital");
+  });
+
+  it("não troca com a aba oculta", () => {
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    setup();
+    act(() => void vi.advanceTimersByTime(21000));
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    Object.defineProperty(document, "hidden", { configurable: true, value: false });
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(visibleTitle()).toBe("Radiografia digital");
+  });
+
+  it("limpa os timers ao desmontar", () => {
+    const { unmount } = setup();
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("cada slide tem legenda, alt da tabela e nenhum texto na imagem", () => {
+    setup();
+    expect(screen.getAllByText("Cena ilustrativa criada com IA", { selector: "figcaption, p, span" })).toHaveLength(6);
+    const slides = document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]');
+    homeBanners.forEach((banner, i) => {
+      const img = slides[i].querySelector("img")!;
+      expect(img).toHaveAttribute("alt", banner.alt);
+      expect(img).toHaveAttribute("width", "2400");
+      expect(img).toHaveAttribute("height", "1018");
+      expect(img.getAttribute("srcset")).toContain(`/media/home/banners/${banner.id}-2400.webp 2400w`);
+      expect(slides[i].querySelector("source")).toHaveAttribute("srcset", `/media/home/banners/${banner.id}-m.webp`);
+      expect(slides[i]).toHaveAttribute("aria-label", `${i + 1} de 6`);
+    });
+    expect(slides[0].querySelector("img")).toHaveAttribute("fetchpriority", "high");
+    expect(slides[1].querySelector("img")).toHaveAttribute("loading", "lazy");
+  });
+
+  it("setas do teclado trocam o destaque", () => {
+    setup();
+    const region = screen.getByRole("region", { name: "Destaques" });
+    fireEvent.keyDown(region, { key: "ArrowRight" });
+    expect(visibleTitle()).toBe("Radiografia digital");
+    fireEvent.keyDown(region, { key: "ArrowLeft" });
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+  });
+
+  it("arrastar 40 px troca; menos que isso não", () => {
+    setup();
+    const region = screen.getByRole("region", { name: "Destaques" });
+    pointer(region, "pointerdown", 300);
+    pointer(region, "pointerup", 280);
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    pointer(region, "pointerdown", 300);
+    pointer(region, "pointerup", 250);
+    expect(visibleTitle()).toBe("Radiografia digital");
+    pointer(region, "pointerdown", 100);
+    pointer(region, "pointerup", 160);
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+  });
+
+  it("a região de anúncio só é educada quando a troca veio do usuário", () => {
+    setup();
+    const live = () => document.querySelector("[aria-live]")!;
+    expect(live()).toHaveAttribute("aria-live", "off");
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(live()).toHaveAttribute("aria-live", "off");
+    fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
+    expect(live()).toHaveAttribute("aria-live", "polite");
+    expect(within(live() as HTMLElement).getByRole("heading", { name: "Bombas injetoras de contraste" })).toBeInTheDocument();
+  });
+});
