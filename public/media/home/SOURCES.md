@@ -22,3 +22,18 @@ Gerada por `scripts/build-home-media.sh` em 2026-11-02. Os arquivos de origem fo
 | `etapa-laboratorio.webp` | `public/assets/hexa/Reparo-de-Pecas-e-Eletronicas-foto.webp` (acervo do site oficial) | WebP, 1280 px |
 
 **Decisões pendentes do Lucas antes de publicar:** confirmar o direito de uso do vídeo de fabricante da Esaote fora do site atual, e confirmar se as fotos de manutenção e laboratório são próprias ou de banco de imagens. Fora da home, a foto de `/servicos/contratos` (`public/assets/hexa/Contrato-de-manutencoes-foto-1024x683.webp`, acervo do site oficial) parece de banco de imagens: confirmar a licença.
+
+## Banners da home (`banners/`), 2026-12-14
+
+Cenas geradas com IA (Higgsfield, modelo Nano Banana 2, 2k, 21:9). Em cada uma, a foto oficial do equipamento entrou como referência de imagem e o prompt descreveu só a sala: paredes claras, piso de madeira clara e um fio de luz laranja, sem texto. No site, cada banner leva a legenda "Cena ilustrativa criada com IA".
+
+| Arquivo | Equipamento de referência | Tratamento |
+|---|---|---|
+| `rm-*.webp` | `public/assets/hexa/magnifico-open.jpg` | Recorte 21:9 em 2400 e 1200 px; `-m` é o recorte 4:3 do lado do equipamento, 960 × 720 |
+| `raiox-*.webp` | `public/assets/esaote/mindray-digieye-350.png` | Idem |
+| `injetora-*.webp` | `public/assets/esaote/bombas-accutron-mr.png` (a ressonância ao fundo é genérica, criada pela IA) | Idem |
+| `hexai-*.webp` | `media/home/showroom/hexai.webp` (imagem real do SwiftMR, exibida nos monitores) | Idem |
+| `vet-*.webp` | `public/assets/wdm/` (renderização oficial do i_Space 1.5T-VET) | Idem |
+| `lab-*.webp` | Bobina de ressonância do acervo do laboratório | Idem |
+
+O letreiro pequeno "Magnifico Open" no equipamento do banner de RM sai levemente distorcido pela IA; no tamanho exibido ele não se lê.
