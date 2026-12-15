@@ -31,9 +31,10 @@
   --font-body: "Source Sans 3", system-ui, sans-serif;
   --display-stretch: 112%;
 
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.3125rem;
+  /* Texto corrido: igual no celular, um pouco maior nas telas largas (18 px em 1440, 20 px a partir de ~2100). */
+  --step--1: clamp(0.875rem, 0.8rem + 0.12vw, 1rem);
+  --step-0: clamp(1.0625rem, 0.964rem + 0.179vw, 1.25rem);
+  --step-1: clamp(1.3125rem, 1.15rem + 0.2vw, 1.5rem);
   --step-2: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
   --step-3: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
   --step-4: clamp(2.5rem, 1.5rem + 4.4vw, 5rem);
@@ -49,8 +50,9 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
-  --gutter: clamp(1rem, 4vw, 3.5rem);
-  --content-max: 88rem;
+  /* A coluna ocupa a tela, com um respiro lateral; o limite só pesa em monitores muito largos. */
+  --gutter: clamp(1rem, 3.2vw, 4.5rem);
+  --content-max: 160rem;
 
   --radius-sm: 6px;
   --radius-md: 14px;

@@ -3,6 +3,7 @@ import { useMobileLayout } from "@/hooks/useMobileLayout";
 import Header from "./Header";
 import Footer from "./Footer";
 import MobileDock from "./MobileDock";
+import WhatsAppFab from "./WhatsAppFab";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -16,7 +17,7 @@ const Layout = ({ children }: LayoutProps) => {
       <Header />
       <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
       <Footer />
-      {mobile && <MobileDock />}
+      {mobile ? <MobileDock /> : <WhatsAppFab />}
     </div>
   );
 };

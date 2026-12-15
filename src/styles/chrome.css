@@ -5,8 +5,8 @@
 }
 
 .site-header {
-  /* Margem menor que a do conteúdo: em 1100 px as 8 entradas precisam caber numa linha. */
-  --header-gutter: clamp(1rem, 2.4vw, 3.5rem);
+  /* Mesma margem do conteúdo: logo e menu alinham com a coluna da página. */
+  --header-gutter: var(--gutter);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -59,7 +59,7 @@
   padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 0.82rem + 0.17vw, 1.0625rem);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -109,7 +109,7 @@
   border-radius: var(--radius-sm);
   background: var(--orange);
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 0.82rem + 0.17vw, 1.0625rem);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -155,7 +155,7 @@
   padding-inline: 2px;
   border-bottom: 2px solid transparent;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: clamp(1rem, 0.86rem + 0.2vw, 1.125rem);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -397,6 +397,49 @@
   }
 
   .site-header.is-hidden {
+    transform: none;
+  }
+}
+
+/* ---------- WhatsApp flutuante (a partir de 768 px; no celular a barra de baixo já tem o WhatsApp) ---------- */
+
+.wa-fab {
+  position: fixed;
+  right: clamp(16px, 2vw, 32px);
+  bottom: clamp(16px, 2vw, 32px);
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(22, 25, 28, 0.22);
+  transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
+}
+
+.wa-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(22, 25, 28, 0.26);
+}
+
+.wa-fab:focus-visible {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: 3px;
+}
+
+.wa-fab svg {
+  width: 30px;
+  height: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab {
+    transition: none;
+  }
+
+  .wa-fab:hover {
     transform: none;
   }
 }
