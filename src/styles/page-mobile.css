@@ -101,12 +101,17 @@
     background: var(--sand-100);
   }
 
-  .page .page-hero--accent .page-hero__media:not(.page-hero__media--video, .page-hero__media--screen) {
+  .page .page-hero .page-hero__media--cutout {
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .page .page-hero--accent .page-hero__media:not(.page-hero__media--video, .page-hero__media--screen, .page-hero__media--cutout) {
     background: var(--sand-100);
   }
 
   /* Recorte de equipamento: inteiro (contain); foto de cena: cobrindo (cover, regra de page.css). */
-  .page .page-hero--accent .page-hero__media:not(.page-hero__media--video, .page-hero__media--screen) img {
+  .page .page-hero--accent .page-hero__media:not(.page-hero__media--video, .page-hero__media--screen, .page-hero__media--cutout) img {
     inset: 12px;
     width: calc(100% - 24px);
     height: calc(100% - 24px);

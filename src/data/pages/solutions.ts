@@ -47,6 +47,26 @@ export const cutouts = {
   turbotomLite: shot("turbotom-1s-lite-vet", 960, 635, "Tomógrafo veterinário WDM TurboTom 1S LITE VET"),
 };
 
+/** Versões recortadas (fundo transparente) das fotos de produto, para o topo das páginas. Origem em public/media/home/SOURCES.md. */
+const recorte = (image: MediaImage, width: number, height: number): MediaImage => ({
+  ...image,
+  src: image.src.replace(/\.webp$/, "-recorte.webp"),
+  width,
+  height,
+  cutout: true,
+});
+
+export const heroCutouts = {
+  magnifico: recorte(cutouts.magnifico, 600, 461),
+  sScan: recorte(cutouts.sScan, 958, 617),
+  oScan: recorte(cutouts.oScan, 827, 859),
+  gScan: recorte(cutouts.gScan, 933, 709),
+  accutron: recorte(cutouts.accutron, 177, 536),
+  ispace: recorte(cutouts.ispace, 900, 720),
+  turbotom: recorte(cutouts.turbotom, 844, 403),
+  turbotomLite: recorte(cutouts.turbotomLite, 903, 580),
+};
+
 /** Caminhos de contato: o primeiro abre a conversa com a mensagem da página; manutenção e reparo seguem os da home. */
 export function contactPaths(first: { title: string; whatsappText: string; href?: string; linkLabel?: string }): TriagePath[] {
   const [buy, ...rest] = triage;
@@ -173,7 +193,7 @@ export const rmLine = {
   heroTitle: "Ressonância magnética aberta Esaote",
   heroLead:
     "Quatro sistemas abertos, das extremidades ao corpo inteiro. Compare indicação, campo, área de instalação e consumo e veja qual deles atende os exames que a sua clínica quer fazer.",
-  hero: cutouts.magnifico,
+  hero: heroCutouts.magnifico,
   whatsappText: "Olá! Quero ajuda para escolher uma ressonância magnética Esaote.",
   question: "Extremidades e ortopedia, musculoesquelético amplo com coluna, ou RM aberta de corpo inteiro?",
   /** Regra de escolha da base comercial, mais o G-scan para exame com carga (página de produto do G-scan Open, Esaote). */
@@ -307,7 +327,7 @@ export const products: Record<string, ProductContent> = {
     line: "Esaote · Ressonância dedicada a extremidades",
     description:
       "O-scan SMART, ressonância Esaote dedicada a joelho, mão, punho, pé e tornozelo: 0,31 T, instalação a partir de 9 m² e consumo abaixo de 1 kW.",
-    hero: cutouts.oScan,
+    hero: heroCutouts.oScan,
     lead: "Ressonância dedicada a joelho, mão, punho, pé e tornozelo. Cabe numa sala a partir de 9 m² e consome menos de 1 kW.",
     facts: [
       { value: "0,31 T", label: "campo magnético" },
@@ -368,7 +388,7 @@ export const products: Record<string, ProductContent> = {
     line: "Esaote · Ressonância musculoesquelética",
     description:
       "S-scan Open, ressonância aberta Esaote para joelho, ombro, quadril e coluna: 0,25 T, não usa hélio, instalação a partir de 20 m² e 2 kW em aquisição.",
-    hero: cutouts.sScan,
+    hero: heroCutouts.sScan,
     lead: "Ressonância aberta para joelho, ombro, quadril, coluna e as demais articulações. Não usa hélio e consome 2 kW em média durante a aquisição.",
     facts: [
       { value: "0,25 T", label: "campo aberto" },
@@ -435,7 +455,7 @@ export const products: Record<string, ProductContent> = {
     line: "Esaote · Ressonância musculoesquelética com carga",
     description:
       "G-scan Open, ressonância aberta e inclinável da Esaote para coluna e articulações com o paciente deitado ou com carga: 12 bobinas, a partir de 23 m² e menos de 3 kW.",
-    hero: cutouts.gScan,
+    hero: heroCutouts.gScan,
     lead: "Ressonância aberta que inclina e examina coluna e articulações com o paciente deitado ou com carga, quando a postura pode influenciar os sintomas.",
     facts: [
       { value: "23 m²", label: "área mínima de instalação" },
@@ -542,7 +562,7 @@ export const vetProducts: Record<string, ProductContent> = {
     line: "WDM · Ressonância magnética veterinária",
     description:
       "i_Space 1.5T-VET, ressonância magnética veterinária WDM de 1,5 T e 16 canais, para estudos de crânio, abdômen e sistema musculoesquelético. Contato pela Hexamedical.",
-    hero: cutouts.ispace,
+    hero: heroCutouts.ispace,
     lead: "Ressonância magnética veterinária de 1,5 T, apresentada pela WDM para estudos de crânio, abdômen e sistema musculoesquelético. A implantação e os protocolos são planejados de acordo com o serviço.",
     facts: [
       { value: "1,5 T", label: "campo magnético informado pela WDM" },
@@ -590,7 +610,7 @@ export const vetProducts: Record<string, ProductContent> = {
     line: "WDM · Tomografia computadorizada veterinária",
     description:
       "TurboTom 1S-VET, tomografia computadorizada veterinária WDM: tubo de 4 MHU, rotação de 0,5 s e cortes de 0,5 mm, segundo o folder. Contato pela Hexamedical.",
-    hero: cutouts.turbotom,
+    hero: heroCutouts.turbotom,
     lead: "Tomografia computadorizada veterinária com aquisição rápida e recursos de reconstrução descritos pela WDM. O projeto parte do perfil de exames, do espaço e da equipe que vai operar o sistema.",
     facts: [
       { value: "4 MHU", label: "capacidade térmica do tubo indicada no folder" },
@@ -638,7 +658,7 @@ export const vetProducts: Record<string, ProductContent> = {
     line: "WDM · Tomografia computadorizada veterinária",
     description:
       "TurboTom 1S LITE VET, tomografia computadorizada veterinária WDM com a configuração técnica definida por projeto. Contato pela Hexamedical.",
-    hero: cutouts.turbotomLite,
+    hero: heroCutouts.turbotomLite,
     lead: "Tomografia computadorizada veterinária da WDM. A configuração técnica é definida conforme a aplicação clínica e a proposta comercial, e a escolha começa pela rotina do serviço.",
     facts: [],
     fit: {
@@ -727,7 +747,7 @@ export const lines: Record<string, LineContent> = {
       "Injetoras de contraste Medtron Accutron para ressonância magnética, tomografia e hemodinâmica: Accutron MR não magnética para salas de até 3 T, CT e CT-D para tomografia e HP 832.",
     eyebrow: "Medtron · Injetoras de contraste Accutron",
     lead: "Injetoras de contraste Medtron, da família Accutron, para ressonância magnética, tomografia e hemodinâmica. A indicação começa pelo uso: tomografia, ressonância ou angiografia e hemodinâmica.",
-    hero: cutouts.accutron,
+    hero: heroCutouts.accutron,
     secondary: { label: "Ver os modelos", href: "/solucoes/bombas-injetoras#ressonancia" },
     sections: [
       {
@@ -971,7 +991,7 @@ export const lines: Record<string, LineContent> = {
       "Ressonância magnética veterinária Esaote (Magnifico Vet, O-scan Vet e Equine, Vet-MR Grande) e ressonância e tomografia WDM para clínicas, hospitais e universidades veterinárias, com contato pela Hexamedical.",
     eyebrow: "Esaote e WDM · Diagnóstico por imagem veterinário",
     lead: "Ressonância magnética Esaote e ressonância e tomografia WDM para clínicas, hospitais e universidades veterinárias. O contato e a manutenção são com a Hexamedical.",
-    hero: asset("/assets/hexa/magnifico-vet-2.webp", 1200, 1200, "Ressonância veterinária Esaote Magnifico Vet"),
+    hero: { ...asset("/assets/hexa/magnifico-vet-2-recorte.webp", 1130, 829, "Ressonância veterinária Esaote Magnifico Vet"), cutout: true },
     secondary: { label: "Ver os sistemas", href: "/solucoes/veterinaria#esaote" },
     sections: [
       {

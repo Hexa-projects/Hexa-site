@@ -270,3 +270,17 @@ describe("linhas: rotas e limpeza", () => {
     }
   });
 });
+
+describe("topo das páginas de equipamento", () => {
+  it("o equipamento aparece recortado, sem a cartela branca", () => {
+    const { container } = renderAt("/solucoes/bombas-injetoras");
+    const figure = container.querySelector(".page-hero__media");
+    expect(figure).toHaveClass("page-hero__media--cutout");
+    expect(figure!.querySelector("img")!.getAttribute("src")).toMatch(/-recorte\.webp$/);
+  });
+
+  it("a ilustração do HexAI, que não é foto de produto, continua na cartela", () => {
+    const { container } = renderAt("/solucoes/hexai");
+    expect(container.querySelector(".page-hero__media")).not.toHaveClass("page-hero__media--cutout");
+  });
+});

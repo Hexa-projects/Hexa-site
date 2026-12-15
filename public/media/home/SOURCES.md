@@ -59,3 +59,7 @@ Arquivos oficiais tirados dos sites de cada fabricante. Nenhum foi redesenhado n
 | `careverse.webp` | logo do próprio Careverse (`careverse-site/assets/careverse.png`) |
 
 A lista junta as marcas que a Hexamedical já citava com as parceiras exibidas no site da FutureMed (LG, JLK, OsteoSys, Radiobotics), por indicação do Lucas em 2026-12-14. Future AI e FutureVet ficaram de fora por serem marcas próprias da FutureMed.
+
+## Equipamentos recortados para o topo das páginas (`showroom/*-recorte.webp`, `assets/hexa/magnifico-vet-2-recorte.webp`, 2026-12-15)
+
+Versões com fundo transparente das mesmas fotos oficiais de produto (nenhum pixel do equipamento foi redesenhado). O fundo branco ligado às bordas da foto virou transparente, com a borda suavizada; nos casos com sombra ou reflexo no piso (i_Space 1.5T-VET, TurboTom 1S-VET e O-scan SMART), a faixa do piso usou também a máscara do modelo ISNet (`isnet-general-use`, do projeto rembg) e o reflexo abaixo da base do TurboTom 1S-VET foi cortado. Pedido do Lucas em 2026-12-15: "deixar só o contorno do equipamento".

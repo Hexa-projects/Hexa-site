@@ -159,7 +159,15 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
 
         {media && (
           <figure
-            className={isVideo(media) ? "page-hero__media page-hero__media--video" : media.screen ? "page-hero__media page-hero__media--screen" : "page-hero__media"}
+            className={
+              isVideo(media)
+                ? "page-hero__media page-hero__media--video"
+                : media.screen
+                  ? "page-hero__media page-hero__media--screen"
+                  : media.cutout
+                    ? "page-hero__media page-hero__media--cutout"
+                    : "page-hero__media"
+            }
             data-reveal="media"
           >
             {isVideo(media) ? (
