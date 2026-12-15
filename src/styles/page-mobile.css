@@ -1,0 +1,726 @@
+/* Kit das páginas internas no celular (desenho A + C). Só abaixo de 768 px; de 768 px para cima nada muda.
+   Todas as regras levam o prefixo .page: o triage.css e o magnifico.css entram em outros pacotes e podem
+   chegar depois deste arquivo, então a ordem de importação não decide a cascata. */
+
+/* ---------- Barra "Nesta página" (SectionTabs) ---------- */
+
+@media (max-width: 767px) {
+  .section-tabs {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 20px;
+    border-bottom: 1px solid var(--rule-light);
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    scrollbar-width: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out), visibility 0s linear var(--dur-quick);
+  }
+
+  .section-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-tabs.is-shown {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .section-tabs a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--sand-100);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .section-tabs a[aria-current="true"] {
+    background: var(--wash);
+    color: var(--orange-ink);
+    box-shadow: inset 0 0 0 1.5px var(--orange);
+  }
+
+  .page .page-section,
+  .page .mag-scene {
+    scroll-margin-top: 120px;
+  }
+
+  /* ---------- Abertura ---------- */
+
+  .page .page-crumbs {
+    display: none;
+  }
+
+  .page .page-back {
+    grid-area: crumbs;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--orange-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .page .page-hero__inner {
+    gap: 0;
+    padding: 4px 20px 28px;
+  }
+
+  .page .page-hero:not(.page-hero--text) .page-hero__inner {
+    grid-template-areas:
+      "crumbs"
+      "media"
+      "copy";
+  }
+
+  .page .page-hero--text .page-hero__inner {
+    padding-bottom: 24px;
+  }
+
+  .page .page-hero__media {
+    margin-top: 4px;
+    border-radius: 24px;
+    background: var(--sand-100);
+  }
+
+  .page .page-hero .page-hero__media--cutout {
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .page .page-hero--accent .page-hero__media:not(.page-hero__media--video, .page-hero__media--screen, .page-hero__media--cutout) {
+    background: var(--sand-100);
+  }
+
+  /* Recorte de equipamento: inteiro (contain); foto de cena: cobrindo (cover, regra de page.css). */
+  .page .page-hero--accent .page-hero__media:not(.page-hero__media--video, .page-hero__media--screen, .page-hero__media--cutout) img {
+    inset: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .page .page-hero__copy {
+    max-width: none;
+    margin-top: 18px;
+  }
+
+  .page .page-hero__title {
+    font-size: 32px;
+    line-height: 1.02;
+  }
+
+  .page .page-hero__lead {
+    max-width: none;
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .page .page-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .page .page-hero__actions .button {
+    flex: none;
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .page .page-hero__context {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  /* ---------- Seções ---------- */
+
+  /* 48 px de cada lado da seção; entre duas seções claras seguidas, o fio fica no meio. */
+  .page .page-section__inner {
+    padding: var(--space-7) 20px;
+  }
+
+  .page .page-section--light + .page-section--light .page-section__inner::before {
+    margin-bottom: var(--space-7);
+  }
+
+  .page .page-section h2 {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .page .page-section__head > p,
+  .page .page-section__intro p {
+    max-width: none;
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .page .page-section__body {
+    margin-top: var(--space-5);
+  }
+
+  .page .page-section__body > * + * {
+    margin-top: 24px;
+  }
+
+  .page .mag-scene__head h2 {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  /* ---------- Cards: lista de linhas com miniatura ---------- */
+
+  .page .page-cards,
+  .page .page-cards--media {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--rule-light);
+    border-radius: 18px;
+    background: var(--white);
+  }
+
+  .page .page-cards > li + li {
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .page .page-cards .page-card__link,
+  .page .page-cards .page-card--text .page-card__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .page .page-cards .page-card--media .page-card__link {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  .page .page-cards .page-card--text a.page-card__link:hover {
+    background: var(--sand-50);
+  }
+
+  .page .page-cards .page-card__plinth {
+    width: 60px;
+    height: 60px;
+    aspect-ratio: auto;
+    border-radius: 12px;
+    background: var(--sand-100);
+    outline: 0;
+    box-shadow: none;
+  }
+
+  .page .page-cards .page-card__plinth img,
+  .page .page-cards--media .page-card__plinth img {
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .page .page-cards .page-card--fill .page-card__plinth img,
+  .page .page-cards--media .page-card--fill .page-card__plinth img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+
+  .page .page-cards .page-card__text,
+  .page .page-cards--media .page-card__text {
+    gap: 2px;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .page .page-cards .page-card__title,
+  .page .page-cards--media .page-card__title {
+    align-items: center;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .page .page-cards .page-card__title svg {
+    transform: none;
+  }
+
+  .page .page-cards .page-card__meta,
+  .page .page-cards .page-card__body,
+  .page .page-cards--media .page-card__body {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  /* ---------- Números ---------- */
+
+  .page .page-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .page .page-facts__item,
+  .page .page-facts__item:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--wash);
+  }
+
+  .page .page-facts dt {
+    font-size: 20px;
+  }
+
+  .page .page-facts dd {
+    max-width: none;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  .page .page-facts--tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page .page-facts--tiles:has(.page-facts__item:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page .page-facts--tiles .page-facts__item,
+  .page .page-facts--tiles .page-facts__item:first-child {
+    display: block;
+    padding: 10px;
+  }
+
+  .page .page-facts--tiles dt {
+    font-size: 17px;
+    line-height: 1.1;
+  }
+
+  .page .page-facts--tiles dd {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  /* ---------- Pontos ---------- */
+
+  .page .page-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page .page-points li {
+    max-width: none;
+    padding: 12px 0 12px 24px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .page .page-points li::before {
+    top: calc(12px + 0.38em);
+  }
+
+  /* ---------- Perguntas ---------- */
+
+  .page .page-faq h3 {
+    font-size: 17px;
+  }
+
+  .page .page-faq button {
+    min-height: 54px;
+    padding: 12px 0;
+  }
+
+  .page .page-faq__answer p {
+    font-size: 16px;
+  }
+
+  /* ---------- Ficha técnica ---------- */
+
+  .page .page-spec {
+    padding: 14px 0 12px;
+    border-radius: 18px;
+  }
+
+  .page .page-spec caption {
+    display: block;
+    padding: 0 14px 12px;
+    font-size: 17px;
+  }
+
+  .page .page-spec table,
+  .page .page-spec tbody {
+    display: block;
+  }
+
+  .page .page-spec tr {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    gap: 10px;
+    border-top: 1px solid var(--rule-light);
+    font-size: 15px;
+  }
+
+  .page .page-spec th,
+  .page .page-spec td {
+    width: auto;
+    padding: 12px 0;
+    border-top: 0;
+  }
+
+  .page .page-spec th {
+    padding-left: 14px;
+    padding-right: 0;
+  }
+
+  .page .page-spec td {
+    padding-right: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .page .page-spec__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-top: 1px solid var(--rule-light);
+    background: none;
+    color: var(--orange-ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .page .page-spec__source {
+    margin-top: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  /* ---------- Comparativo e cobertura: um cartão por linha ---------- */
+
+  .page .cmp__title {
+    padding-bottom: 12px;
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+    font-size: 17px;
+    font-weight: 620;
+    line-height: 1.15;
+  }
+
+  .page .cmp__list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page .cmp__card {
+    padding: 14px;
+    border: 1px solid var(--rule-light);
+    border-radius: 18px;
+    background: var(--white);
+  }
+
+  .page .cmp__card h3 {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .page .cmp__card dl {
+    margin: 8px 0 0;
+  }
+
+  .page .cmp__item {
+    display: grid;
+    gap: 2px;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .page .cmp__item:first-child {
+    border-top: 0;
+  }
+
+  .page .cmp__item dt {
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .page .cmp__item dt a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .page .cmp__item dd {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .page .cmp__value {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .page .cmp__bar {
+    display: block;
+    height: 10px;
+    border-radius: 6px;
+    background: var(--sand-100);
+    overflow: hidden;
+  }
+
+  .page .cmp__bar i {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: var(--orange);
+  }
+
+  /* ---------- Canais ---------- */
+
+  .page .page-channels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule-light);
+    border-radius: 18px;
+    background: var(--white);
+  }
+
+  .page .page-channels__item {
+    padding: 12px 14px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .page .page-channels__item + .page-channels__item {
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .page .page-channels dt {
+    font-size: 14px;
+  }
+
+  .page .page-channels dd {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    justify-items: stretch;
+  }
+
+  .page .page-channels__value {
+    font-size: 17px;
+  }
+
+  .page .page-channels .text-link {
+    min-height: 44px;
+  }
+
+  /* ---------- Triagem no fim da página ---------- */
+
+  .page .triage {
+    padding: 32px 20px;
+  }
+
+  .page .triage__head h2 {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .page .triage__head p {
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .page .triage__list {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  /* A linha inteira é o botão do WhatsApp: o ::after dele cobre o cartão. */
+  .page .triage__row {
+    position: relative;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 12px;
+    min-height: 76px;
+    padding: 10px 12px;
+    border-radius: 18px;
+  }
+
+  .page .triage__shape {
+    width: 44px;
+    height: 44px;
+  }
+
+  .page .triage__copy h3 {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .page .triage__copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .page .triage__copy .triage__stage {
+    display: none;
+  }
+
+  .page .triage__actions {
+    grid-column: auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .page .triage__actions .text-link {
+    display: none;
+  }
+
+  .page .triage__actions .button {
+    position: static;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--orange-ink);
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .page .triage__actions .button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .page .triage__actions .button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+  }
+
+  .page .triage__channels {
+    margin-top: 16px;
+  }
+
+  /* ---------- Texto longo: sem rolagem lateral ---------- */
+
+  .page .page-prose,
+  .page .blog-article {
+    overflow-wrap: anywhere;
+  }
+
+  .page .page-prose table,
+  .page .blog-article table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .page .page-prose img,
+  .page .page-prose video,
+  .page .blog-article img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .page .page-prose pre,
+  .page .blog-article pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* ---------- Formulário da Ouvidoria ---------- */
+
+  .page .page-form input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+  .page .page-form select,
+  .page .page-form textarea {
+    font-size: 16px;
+  }
+
+  .page .page-form__step > .button--primary,
+  .page .page-form__receipt-actions .button {
+    justify-self: stretch;
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .section-tabs {
+    transition: none;
+  }
+}
+
+/* O fieldset tem min-width: min-content por padrão; em 320 px os passos da Ouvidoria passavam da tela. */
+@media (max-width: 767px) {
+  .page-form__step {
+    min-width: 0;
+    padding: var(--space-5) var(--space-4);
+  }
+}

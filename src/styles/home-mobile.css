@@ -1,0 +1,374 @@
+/* Home do celular (desenho A + C). Valores da maquete aprovada, nos tokens do site. */
+
+@media (max-width: 767px) {
+  .home-m {
+    padding-bottom: 0;
+    overflow-x: clip;
+  }
+
+  .home-m h1,
+  .home-m h2,
+  .home-m h3,
+  .home-m b {
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+  }
+
+  /* Ações logo abaixo do carrossel: contato e busca, com a margem lateral do resto da home. */
+  .home-m__actions {
+    padding: 20px 20px 0;
+  }
+
+  .home-m__cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .home-m__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 0 16px;
+    border: 1px solid var(--rule-light);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .home-m__search svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Faixa de números: três linhas, valor à esquerda e rótulo completo à direita */
+  .home-m__band {
+    display: grid;
+    gap: 12px;
+    margin: 24px 20px 0;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--wash);
+  }
+
+  .home-m__band > div {
+    display: grid;
+    grid-template-columns: minmax(104px, auto) 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .home-m__band dt {
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .home-m__band dd {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  /* Seções: 48 px de cada lado e faixas alternadas (areia clara / areia) marcam cada dobra. */
+  .home-m__sec {
+    padding: var(--space-7) 0;
+    scroll-margin-top: calc(var(--header-h, 60px) + 8px);
+  }
+
+  .home-m__sec--band {
+    background: var(--sand-100);
+  }
+
+  .home-m__band + .home-m__sec {
+    margin-top: var(--space-5);
+  }
+
+  .home-m__sec > h2 {
+    margin: 0 0 var(--space-5);
+    padding: 0 20px;
+    font-size: 26px;
+    line-height: 1.08;
+  }
+
+  .home-m__need {
+    display: grid;
+    gap: 10px;
+    padding: 0 20px;
+  }
+
+  .home-m__need a {
+    display: grid;
+    grid-template-columns: 60px 1fr 20px;
+    gap: 14px;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--wash);
+  }
+
+  .home-m__need img {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .home-m__need b {
+    display: block;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .home-m__need span span,
+  .home-m__list span span {
+    display: block;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .home-m__need svg,
+  .home-m__list svg {
+    width: 20px;
+    height: 20px;
+    color: var(--orange-ink);
+  }
+
+  /* Segmento e filtros */
+  .home-m__seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 0 20px 12px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--sand-100);
+  }
+
+  .home-m__seg button {
+    min-height: 44px;
+    border-radius: 9px;
+    font-weight: 600;
+  }
+
+  .home-m__seg button[aria-pressed="true"] {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(22, 25, 28, 0.12);
+  }
+
+  .home-m__chips {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-m__chips::-webkit-scrollbar,
+  .home-m__steps::-webkit-scrollbar,
+  .home-m__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-m__chips button,
+  .home-m__steps button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background: var(--sand-100);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .home-m__chips button[aria-pressed="true"],
+  .home-m__steps button[aria-selected="true"] {
+    border-color: var(--orange);
+    background: var(--wash);
+    color: var(--orange-ink);
+  }
+
+  .home-m__steps button {
+    border-color: var(--rule-light);
+    background: transparent;
+  }
+
+  /* Lista */
+  .home-m__list {
+    margin: 0 20px;
+    overflow: hidden;
+    border: 1px solid var(--rule-light);
+    border-radius: 18px;
+  }
+
+  .home-m__list a {
+    display: grid;
+    grid-template-columns: 60px 1fr 20px;
+    gap: 12px;
+    align-items: center;
+    min-height: 76px;
+    padding: 10px 12px;
+  }
+
+  .home-m__list a + a {
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .home-m__list img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: var(--sand-100);
+    object-fit: contain;
+  }
+
+  .home-m__list img.is-cover {
+    object-fit: cover;
+  }
+
+  .home-m__list b {
+    display: block;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .home-m__more {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 12px 20px 0;
+    color: var(--orange-ink);
+    font-weight: 600;
+  }
+
+  /* Etapas */
+  .home-m__steps {
+    display: flex;
+    gap: 6px;
+    padding: 0 20px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .home-m__card {
+    margin: 0 20px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--wash);
+  }
+
+  .home-m__card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .home-m__card > div {
+    padding: 16px 18px 20px;
+  }
+
+  .home-m__card h3 {
+    margin: 0 0 4px;
+    font-size: 21px;
+  }
+
+  .home-m__card p {
+    margin: 0 0 8px;
+    color: var(--ink-2);
+  }
+
+  .home-m__card a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--orange-ink);
+    font-weight: 600;
+  }
+
+  /* Vídeos */
+  .home-m__rail {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px 6px;
+    overflow-x: auto;
+    scroll-padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .home-m__vid {
+    flex: none;
+    width: 82%;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .home-m__vid--tall {
+    width: 56%;
+  }
+
+  .home-m__vid .proof__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .home-m__vid video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--sand-100);
+  }
+
+  .home-m__vid figcaption {
+    margin-top: 8px;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* Dentro da faixa de areia, o que era areia vira branco para não sumir no fundo. */
+  .home-m__sec--band .home-m__seg {
+    background: rgba(22, 25, 28, 0.06);
+  }
+
+  .home-m__sec--band .home-m__chips button,
+  .home-m__sec--band .home-m__list {
+    background: var(--white);
+  }
+
+  .home-m__sec--band .home-m__chips button[aria-pressed="true"] {
+    background: var(--wash);
+  }
+
+  /* A última faixa encosta no rodapé (também quente): um fio marca a divisa. */
+  .home-m > .home-m__sec--band:last-child {
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  .home-m__brands .brands__list {
+    margin: 0;
+    padding: 0 20px;
+  }
+
+  .home-m__sec--band .home-m__vid video {
+    background: var(--white);
+  }
+}

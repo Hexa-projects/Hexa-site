@@ -1,55 +1,75 @@
 export interface NavItem {
   label: string;
   href: string;
+  description?: string;
   children?: NavItem[];
 }
 
+const services: NavItem = {
+  label: "Serviços",
+  href: "/servicos",
+  children: [
+    { label: "Manutenção", href: "/servicos/manutencao" },
+    { label: "Contratos de manutenção", href: "/servicos/contratos" },
+    { label: "Instalação e desinstalação", href: "/servicos/instalacao" },
+    { label: "Reparo e laboratório", href: "/servicos/reparo" },
+  ],
+};
+
+const company: NavItem = {
+  label: "A Hexamedical",
+  href: "/empresa",
+  children: [
+    { label: "Empresa", href: "/empresa" },
+    { label: "Materiais de apoio", href: "/materiais" },
+    { label: "Blog", href: "/blog" },
+    { label: "Ouvidoria", href: "/ouvidoria" },
+    { label: "Contato", href: "/contato" },
+  ],
+};
+
 export const navigation: NavItem[] = [
+  company,
+  {
+    label: "Ressonância magnética",
+    href: "/solucoes/ressonancia-magnetica",
+    children: [
+      { label: "Magnifico Open", href: "/solucoes/magnifico-open", description: "Corpo inteiro" },
+      { label: "S-scan Open", href: "/solucoes/s-scan-open", description: "Musculoesquelética e coluna" },
+      { label: "O-scan SMART", href: "/solucoes/o-scan-smart", description: "Membros superiores e inferiores" },
+      { label: "G-scan Open", href: "/solucoes/g-scan", description: "Inclinável, com e sem carga" },
+    ],
+  },
+  { label: "Raio-X digital", href: "/solucoes/radiografia-digital" },
+  { label: "Bombas injetoras", href: "/solucoes/bombas-injetoras" },
+  { label: "Densitometria", href: "/solucoes/densitometria" },
+  {
+    label: "Inteligência artificial",
+    href: "/solucoes/hexai",
+    children: [
+      { label: "HexAI", href: "/solucoes/hexai", description: "VUNO e SwiftMR" },
+      { label: "Careverse", href: "/solucoes/careverse", description: "Cardiovascular e neurológica" },
+    ],
+  },
+  {
+    label: "Veterinária",
+    href: "/solucoes/veterinaria",
+    children: [
+      { label: "i_Space 1.5T-VET", href: "/solucoes/ispace-1-5t-vet" },
+      { label: "TurboTom 1S-VET", href: "/solucoes/turbotom-1s-vet" },
+      { label: "TurboTom 1S LITE VET", href: "/solucoes/turbotom-1s-lite-vet" },
+    ],
+  },
+  services,
+];
+
+const plain = ({ label, href }: NavItem): NavItem => ({ label, href });
+
+export const footerNav: { label: string; links: NavItem[] }[] = [
   {
     label: "Soluções",
-    href: "/solucoes",
-    children: [
-      { label: "Ressonância Magnética", href: "/solucoes/ressonancia-magnetica" },
-      { label: "HexAI", href: "/solucoes/hexai" },
-    ],
+    links: [...navigation.filter((item) => item.href.startsWith("/solucoes/")).map(plain), { label: "Todas as soluções", href: "/solucoes" }],
   },
-  {
-    label: "Serviços",
-    href: "/servicos",
-    children: [
-      { label: "Manutenção de Equipamentos", href: "/servicos/manutencao" },
-      { label: "Contratos de Manutenção", href: "/servicos/contratos" },
-      { label: "Instalação e Desinstalação", href: "/servicos/instalacao" },
-      { label: "Reparo de Peças e Periféricos", href: "/servicos/reparo" },
-      { label: "Visita Técnica", href: "/servicos/visita-tecnica" },
-    ],
-  },
-  {
-    label: "Segmentos",
-    href: "/segmentos",
-    children: [
-      { label: "Clínicas", href: "/segmentos/clinicas" },
-      { label: "Hospitais", href: "/segmentos/hospitais" },
-      { label: "Centros de Imagem", href: "/segmentos/centros-de-imagem" },
-      { label: "Universidades", href: "/segmentos/universidades" },
-    ],
-  },
-  {
-    label: "Conteúdo",
-    href: "/conteudo",
-    children: [
-      { label: "Blog", href: "/blog" },
-      { label: "Materiais de Apoio", href: "/materiais" },
-      { label: "Cases", href: "/cases" },
-    ],
-  },
-  {
-    label: "Empresa",
-    href: "/empresa",
-    children: [
-      { label: "Estrutura", href: "/estrutura" },
-      { label: "Sobre a Hexamedical", href: "/sobre" },
-      { label: "Contato", href: "/contato" },
-    ],
-  },
+  { label: "Serviços", links: services.children ?? [] },
+  { label: "A Hexamedical", links: company.children ?? [] },
 ];

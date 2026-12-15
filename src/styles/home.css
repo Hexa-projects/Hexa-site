@@ -1,0 +1,418 @@
+/* Home larga: carrossel de banners no topo; todo o resto fica na superfície clara. */
+
+.home {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+.home__light {
+  position: relative;
+  background: var(--sand-50);
+  color: var(--ink);
+}
+
+.home h2,
+.home h3 {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.home h2 {
+  font-size: var(--step-4);
+  font-weight: 640;
+  /* 1,05: acentos e descendentes do português não se tocam entre linhas. */
+  line-height: 1.05;
+}
+
+.home p {
+  text-wrap: pretty;
+}
+
+/* ---------- Quem é a Hexamedical ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: end;
+}
+
+.about__head p {
+  max-width: 52ch;
+  margin-top: var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.about__head p + p {
+  margin-top: var(--space-4);
+}
+
+.about__head .text-link {
+  margin-top: var(--space-4);
+}
+
+.about__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin: 0;
+}
+
+/* Com três números, o primeiro (o destaque laranja) ocupa a linha inteira e os outros dois dividem a de baixo. */
+.about__fact:first-child:nth-last-child(3) {
+  grid-column: 1 / -1;
+}
+
+.about__fact {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-light);
+}
+
+/* O primeiro número leva o laranja: um só destaque, como no resto do sistema. */
+.about__fact:first-child {
+  border-top: 2px solid var(--orange);
+}
+
+.about__fact dt {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  /* Menor que --step-3: "5 unidades" cabe numa linha mesmo na coluna de 390 px. */
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem);
+  white-space: nowrap;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.about__fact dd {
+  max-width: 28ch;
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+/* ---------- Seções ---------- */
+
+.about,
+.specialties,
+.proof {
+  position: relative;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-9) var(--gutter);
+}
+
+.specialties__head,
+.proof__head {
+  max-width: 46rem;
+}
+
+.specialties__head p,
+.proof__head p {
+  max-width: 52ch;
+  margin-top: var(--space-5);
+  color: var(--ink-2);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+/* ---------- Especialidades e Serviços ---------- */
+
+.home-cards {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-cards--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-card__link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--rule-light);
+  overflow: hidden;
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+
+.home-card__link:hover {
+  box-shadow: inset 0 0 0 1px var(--rule-light), 0 22px 36px -22px rgba(22, 25, 28, 0.3);
+}
+
+.home-card__plinth {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.home-card__plinth img {
+  position: absolute;
+  inset: var(--space-5);
+  width: calc(100% - 2 * var(--space-5));
+  height: calc(100% - 2 * var(--space-5));
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Foto de cena (serviços): cobre a cartela inteira. */
+.home-card__plinth--fill img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+.home-card__link:hover .home-card__plinth img {
+  transform: scale(1.035);
+}
+
+/* Sem foto: painel --wash com o título grande. */
+.home-card--text .home-card__plinth {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: var(--wash);
+}
+
+.home-card__mark {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--step-3);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.home-card__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.home-card__title {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--step-1);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.home-card__meta {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.home-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--orange-ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.home-card__go svg {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+.home-card__link:hover .home-card__go svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Marcas ---------- */
+
+.brands {
+  background: var(--sand-100);
+}
+
+.brands__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter);
+}
+
+.brands__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brands__item {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+/* Altura base comum; --logo-scale compensa logos com muito respiro ou formato quadrado. */
+.brands__item img {
+  width: auto;
+  max-width: 100%;
+  height: calc(36px * var(--logo-scale, 1));
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .brands__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brands__item {
+    height: 88px;
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* ---------- Prova ---------- */
+
+.proof__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.316fr);
+  gap: var(--space-5);
+  align-items: start;
+  margin-top: var(--space-7);
+}
+
+.proof figure {
+  margin: 0;
+}
+
+.proof__media {
+  position: relative;
+}
+
+.proof video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: var(--sand-100);
+}
+
+/* Pílula de ação sobre o pôster: laranja porque inicia a reprodução (a do hero é discreta porque só pausa). */
+.proof__play {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 10px 24px -14px rgba(22, 25, 28, 0.45);
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.proof__play:hover {
+  background: var(--orange-hover);
+}
+
+.proof__play svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+.proof figcaption {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+}
+
+/* ---------- Tablet e celular ---------- */
+
+@media (max-width: 1023px) {
+  .about,
+  .specialties,
+  .proof {
+    padding-block: var(--space-8);
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .home-cards--3,
+  .home-cards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proof__side {
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Depoimento vertical: sem limite ele passava de 600 px de altura na tela do celular. */
+  .proof__side {
+    max-width: 16rem;
+  }
+
+  .home-cards--3,
+  .home-cards--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card__link,
+  .home-card__plinth img,
+  .home-card__go svg,
+  .proof__play {
+    transition: none;
+  }
+
+  .home-card__link:hover .home-card__plinth img,
+  .home-card__link:hover .home-card__go svg {
+    transform: none;
+  }
+}

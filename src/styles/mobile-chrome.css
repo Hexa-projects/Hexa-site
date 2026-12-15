@@ -1,0 +1,358 @@
+/* Menu em tela cheia e busca valem em qualquer largura (o botão Buscar também abre no modo largo); cabeçalho compacto até 1099 px; barra fixa e rodapé em sanfona só abaixo de 768 px (desenho A + C). */
+
+.mobile-menu a,
+.mobile-menu button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu__top .site-header__brand {
+  margin-right: auto;
+  background: transparent;
+}
+
+.mobile-menu__top .site-header__logo {
+  width: auto;
+  height: 28px;
+  background: transparent;
+}
+
+/* Menu em tela cheia */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  color: var(--ink);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-menu__top {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 60px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.site-search {
+  flex: 1;
+}
+
+.site-search__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  margin: 14px 20px 0;
+  padding: 0 16px;
+  border: 2px solid var(--orange);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-search__field svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-2);
+}
+
+.site-search__field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+
+.site-search__empty {
+  margin: 22px 20px 0;
+  color: var(--ink-2);
+}
+
+.site-search__empty a {
+  color: var(--orange-ink);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.mm-group h2 {
+  margin: 22px 20px 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.mm-rows,
+.mm-list {
+  display: block;
+  margin: 0 20px;
+  border: 1px solid var(--rule-light);
+  border-radius: 18px;
+  overflow: hidden;
+  list-style: none;
+  padding: 0;
+}
+
+.mm-rows li + li,
+.mm-list a + a {
+  border-top: 1px solid var(--rule-light);
+}
+
+.mm-rows a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 16px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.mm-rows a::after {
+  content: "›";
+  color: var(--orange-ink);
+  font-size: 22px;
+}
+
+.mm-list a {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 76px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+.mm-list img,
+.mm-list a > span[aria-hidden] {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: var(--sand-100);
+}
+
+.mm-list__text b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.mm-list__text small {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.mobile-menu__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: none;
+  margin: 24px 20px 20px;
+}
+
+/* Botões de contato (menu e barra fixa) */
+.mobile-dock__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--sand-100);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-dock__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-dock__btn--wa {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+/* O título do grupo é um link (ou a própria linha, nas entradas sem lista). */
+.mm-group h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mm-group h2 {
+  margin-block: 14px 2px;
+}
+
+/* Entrada sem lista: uma linha só, sem título, separada das vizinhas. */
+.mm-group--single {
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu__top {
+    padding-inline: max(16px, calc((100% - 600px) / 2));
+  }
+
+  .site-search {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .mobile-menu__actions {
+    width: calc(100% - 40px);
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 1099px) {
+  :root {
+    --header-h: 60px;
+  }
+
+  /* Cabeçalho: sempre visível, branco translúcido, inclusive sobre a abertura da home.
+     A caixa cinza atrás do logo no iPhone era o realce de toque do Safari sobre o link do logo. */
+  .site-header--mobile,
+  .site-header--mobile.site-header--overlay,
+  .site-header--mobile.site-header--overlay:not(.is-scrolled),
+  .site-header--mobile.site-header--overlay.is-scrolled {
+    transform: none;
+    border-bottom: 1px solid var(--rule-light);
+    background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .site-header--mobile a,
+  .site-header--mobile button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-header--mobile .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 60px;
+    min-height: 60px;
+    padding: 0 12px 0 16px;
+  }
+
+  .site-header--mobile .site-header__brand {
+    margin-right: auto;
+    background: transparent;
+  }
+
+  .site-header--mobile .site-header__logo {
+    width: auto;
+    height: 28px;
+    background: transparent;
+  }
+
+  .mobile-ico {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--sand-100);
+    color: var(--ink);
+  }
+
+  .mobile-ico svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Tinta escura no laranja (6,3:1), como o .button--primary do site; branco daria 2,8:1. */
+  .mobile-ico--wa {
+    background: var(--orange);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --dock-h: 70px;
+  }
+
+  body.has-dock {
+    padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
+  }
+
+  .mobile-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .mobile-dock .mobile-dock__btn {
+    min-height: 50px;
+  }
+
+  /* Rodapé em sanfona */
+  .site-footer__nav {
+    display: block;
+  }
+
+  .site-footer__group {
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .site-footer__group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 54px;
+    font-size: 17px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .site-footer__group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-footer__group summary::after {
+    content: "+";
+    flex: none;
+    font-size: 22px;
+    color: var(--orange-ink);
+  }
+
+  .site-footer__group[open] summary::after {
+    content: "–";
+  }
+}
