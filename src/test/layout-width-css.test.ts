@@ -47,3 +47,17 @@ describe("largura e tipografia", () => {
     }
   });
 });
+
+describe("Careverse dentro do site", () => {
+  it("a coluna da landing usa a mesma margem lateral do site", () => {
+    const landing = css("careverse-landing.css");
+    const tail = landing.slice(landing.lastIndexOf("/* Alinhamento com o site"));
+    expect(tail).toMatch(/\.cv-landing\.cv-landing \.cv-container\s*\{\s*width:\s*calc\(min\(100%, var\(--content-max\)\) - 2 \* var\(--gutter\)\)/);
+  });
+
+  it("o rótulo do pé da abertura não fica embaixo do botão do WhatsApp", () => {
+    const landing = css("careverse-landing.css");
+    const tail = landing.slice(landing.lastIndexOf("/* Alinhamento com o site"));
+    expect(tail).toMatch(/@media \(min-width: 768px\)\s*\{\s*\.cv-landing\.cv-landing \.cv-hero-bottom\s*\{\s*padding-right:\s*max\(0px, calc\(100px - var\(--gutter\)\)\)/);
+  });
+});

@@ -49,7 +49,9 @@ describe("tema claro", () => {
       return v ? resolve(vars[v[1]] ?? "") : value;
     };
     const offenders: string[] = [];
-    for (const file of readdirSync(STYLES).filter((f) => f.endsWith(".css"))) {
+    // Exceção: a landing do Careverse em /solucoes/careverse mantém o desenho escuro da marca parceira, isolado sob
+    // .cv-landing (pedido de 2026-12-16: a mesma landing de /lp/careverse, dentro do cabeçalho e do rodapé do site).
+    for (const file of readdirSync(STYLES).filter((f) => f.endsWith(".css") && f !== "careverse-landing.css")) {
       const css = readFileSync(join(STYLES, file), "utf8");
       for (const m of css.matchAll(/background(?:-color)?:\s*([^;]+);/g)) {
         const colors = m[1].match(/var\(--[\w-]+\)|#[0-9a-f]{3,6}\b|rgba?\([^)]*\)/gi) ?? [];
