@@ -29,6 +29,9 @@ const LinePage = ({ slug }: { slug: string }) => {
         actions={[
           { label: "Conversar pelo WhatsApp", href: whatsappHref(line.whatsappText), kind: "primary" },
           { label: line.secondary.label, href: line.secondary.href, kind: "quiet" },
+          ...(line.brochure
+            ? [{ label: `Baixar folheto (PDF, ${line.brochure.sizeLabel})`, href: line.brochure.href, kind: "quiet" as const, download: true }]
+            : []),
         ]}
         eyebrow={line.eyebrow}
       />

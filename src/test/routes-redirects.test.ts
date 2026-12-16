@@ -90,8 +90,8 @@ describe("redirecionamentos 301", () => {
 
 describe("navegação", () => {
   const navigation = mainSite("www.hexamedical.com.br").navigation;
-  // Páginas das Tasks 3 e 4 (HexAI e Vet): o link pode existir antes da rota.
-  const later = ["/solucoes/swiftmr", "/solucoes/jlk", "/solucoes/radiobotics"];
+  // Rotas que ainda não existem: o link pode existir antes da página.
+  const later: string[] = [];
   const links = navigation
     .flatMap((item) => [item, ...(item.children ?? [])])
     .filter((item) => !item.external && !later.includes(item.href))

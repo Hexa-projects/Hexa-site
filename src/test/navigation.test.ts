@@ -6,8 +6,8 @@ import { publicRoutes } from "@/data/routes";
 const PROD = "www.hexamedical.com.br";
 const navigation = mainSite(PROD).navigation;
 const footerNav = mainSite(PROD).footerNav;
-/** Rotas que as Tasks 3 e 4 criam: o link pode existir antes da página. */
-const LATER = ["/solucoes/swiftmr", "/solucoes/jlk", "/solucoes/radiobotics"];
+/** Rotas que ainda não existem: o link pode existir antes da página. */
+const LATER: string[] = [];
 
 describe("navegação de 4 itens", () => {
   it("tem A Hexamedical, Ressonância Magnética, HexAI e Linha Veterinária, nessa ordem", () => {

@@ -747,6 +747,8 @@ export type LineContent = {
   hero?: MediaImage;
   /** Ação secundária do hero. */
   secondary: { label: string; href: string };
+  /** Folheto em PDF, baixado por um botão a mais no hero. */
+  brochure?: Brochure;
   sections: LineSection[];
   faq?: { q: string; a: string }[];
   whatsappText: string;
@@ -760,6 +762,46 @@ const injector = (title: string, body: string): PageCard => ({
   body,
   href: whatsappHref(`Olá! Quero receber a ficha técnica da injetora ${title}.`),
 });
+
+/** Imagens das páginas SwiftMR, JLK e Radiobotics e dos cards da HexAI. Capturas de tela dos folhetos de 2026-12-11 (ver public/media/home/SOURCES.md). */
+const swiftmrHero: MediaImage = {
+  src: "/media/home/showroom/hexai-comparativo.webp",
+  width: 1049,
+  height: 580,
+  alt: "O mesmo corte axial de coluna lombar em varredura acelerada, sem e com o SwiftMR: à direita, a imagem com menos ruído",
+  screen: true,
+};
+const jlkHero: MediaImage = {
+  src: "/media/hexai/jlk-mamografia-suspeito-alto.webp",
+  width: 1255,
+  height: 1736,
+  alt: "Mamografia nas incidências CC e MLO com o resultado do JBD-01K: mapa de calor sobre o achado, Confidence Score 0.93 e densidade mamária B",
+  screen: true,
+};
+const radioboticsHero: MediaImage = {
+  src: "/media/hexai/radiobotics-relatorio-resumo.webp",
+  width: 983,
+  height: 746,
+  alt: "Relatório visual do RBfracture com três radiografias de joelho: achados marcados em vermelho e a lista de fratura, luxação, derrame e lipohemartrose detectados ou não",
+  screen: true,
+};
+const careverseCard: MediaImage = {
+  src: "/media/careverse/coronary-cta.webp",
+  width: 640,
+  height: 360,
+  alt: "Tela Coronary CTA do Careverse com análise do grau de estenose na descendente anterior",
+};
+
+/** As cinco etapas da implantação do SwiftMR, na página da HexAI e na do SwiftMR. */
+const swiftmrSteps: PageCard[] = [
+  { title: "Vistoria de pré-instalação", meta: "Etapa 1", body: "Levantamento das necessidades do serviço, IP fixo e PACS." },
+  { title: "Instalação e conexão", meta: "Etapa 2", body: "Gateway (PC) instalado e ligado em rede à ressonância e ao PACS." },
+  { title: "Configuração do protocolo", meta: "Etapa 3", body: "Ajuste do protocolo de ressonância magnética." },
+  { title: "Otimização e personalização", meta: "Etapa 4", body: "Otimização de nitidez e redução de ruído na configuração." },
+  { title: "Monitoramento", meta: "Etapa 5", body: "Acompanhamento do uso e da satisfação da equipe." },
+];
+
+const SUPPORT_NOTE = "Ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.";
 
 export const lines: Record<string, LineContent> = {
   /** Nota Injetoras Medtron Accutron + lista de modelos do site atual (/bombas-injetoras/). */
@@ -1023,9 +1065,9 @@ export const lines: Record<string, LineContent> = {
     crumb: "HexAI",
     docTitle: "HexAI, inteligência artificial para diagnóstico por imagem",
     description:
-      "HexAI: SwiftMR, que acelera a aquisição dos exames de ressonância magnética em equipamentos de todas as marcas, e módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
-    eyebrow: "SwiftMR · VUNO · Inteligência artificial",
-    lead: "Inteligência artificial de apoio ao diagnóstico por imagem: o SwiftMR, que acelera a aquisição dos exames de ressonância magnética, e módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
+      "HexAI: Careverse, SwiftMR, JLK JBD-01K e Radiobotics RBfracture, mais módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
+    eyebrow: "Careverse · SwiftMR · JLK · Radiobotics · VUNO",
+    lead: "Inteligência artificial de apoio ao diagnóstico por imagem: Careverse, SwiftMR para ressonância, JLK para mamografia e Radiobotics para raio-X, mais módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
     /** Comparativo do site oficial (varredura-hexai.png) só com os dois cortes acelerados, sem os tempos: mostra a redução de ruído. */
     hero: {
       src: "/media/home/showroom/hexai-comparativo.webp",
@@ -1036,6 +1078,17 @@ export const lines: Record<string, LineContent> = {
     },
     secondary: { label: "Ver a implantação", href: "/solucoes/hexai#implantacao" },
     sections: [
+      {
+        id: "solucoes",
+        title: "Soluções HexAI",
+        intro: "Quatro soluções de inteligência artificial, cada uma com a sua página.",
+        cards: [
+          { title: "Careverse", meta: "Cardiovascular e neurológica", body: "Plataforma de inteligência artificial para exames cardiovasculares e neurológicos.", href: "/solucoes/careverse", image: careverseCard },
+          { title: "SwiftMR", meta: "Ressonância magnética", body: "Acelera a aquisição dos exames em ressonâncias de todas as marcas e modelos.", href: "/solucoes/swiftmr", image: swiftmrHero },
+          { title: "JLK JBD-01K", meta: "Mamografia", body: "Apoio à leitura de mamografias, com percentual de probabilidade e densidade mamária.", href: "/solucoes/jlk", image: jlkHero },
+          { title: "Radiobotics RBfracture™", meta: "Raio-X musculoesquelético", body: "Apoio à detecção de fraturas, luxações e derrames articulares em radiografias.", href: "/solucoes/radiobotics", image: radioboticsHero },
+        ],
+      },
       {
         id: "swiftmr",
         title: "SwiftMR na ressonância magnética",
@@ -1051,13 +1104,7 @@ export const lines: Record<string, LineContent> = {
         id: "implantacao",
         title: "Implantação do SwiftMR",
         intro: "Cinco etapas, da vistoria ao acompanhamento do uso.",
-        cards: [
-          { title: "Vistoria de pré-instalação", meta: "Etapa 1", body: "Levantamento das necessidades do serviço, IP fixo e PACS." },
-          { title: "Instalação e conexão", meta: "Etapa 2", body: "Gateway (PC) instalado e ligado em rede à ressonância e ao PACS." },
-          { title: "Configuração do protocolo", meta: "Etapa 3", body: "Ajuste do protocolo de ressonância magnética." },
-          { title: "Otimização e personalização", meta: "Etapa 4", body: "Otimização de nitidez e redução de ruído na configuração." },
-          { title: "Monitoramento", meta: "Etapa 5", body: "Acompanhamento do uso e da satisfação da equipe." },
-        ],
+        cards: swiftmrSteps,
       },
       {
         id: "vuno",
@@ -1090,6 +1137,322 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer a HexAI para o meu serviço de imagem.",
     contactTitle: "Quero conhecer a HexAI",
+  },
+
+  /** SwiftMR: fatos do folheto do SwiftMR (HexAI, 2026-12-11) e da seção swiftmr/implantacao da HexAI. Números do folheto sempre com "até". */
+  swiftmr: {
+    slug: "swiftmr",
+    title: "SwiftMR",
+    crumb: "SwiftMR",
+    docTitle: "SwiftMR, inteligência artificial para ressonância magnética",
+    description:
+      "SwiftMR, da HexAI: inteligência artificial que reduz o tempo de digitalização e melhora a qualidade da imagem na ressonância magnética, sem trocar o hardware e em equipamentos de todas as marcas e modelos.",
+    eyebrow: "HexAI · Ressonância magnética",
+    lead: "O SwiftMR é uma inteligência artificial que reduz o tempo de digitalização e melhora a qualidade da imagem da ressonância magnética, sem precisar trocar o hardware. É compatível com todas as marcas e modelos.",
+    hero: swiftmrHero,
+    secondary: { label: "Ver como se integra", href: "/solucoes/swiftmr#integracao" },
+    brochure: brochures.swiftmr,
+    sections: [
+      {
+        id: "desafios",
+        title: "Desafios que o SwiftMR ataca",
+        intro: "Os quatro problemas da radiologia de hoje que o folheto do SwiftMR coloca em primeiro lugar.",
+        cards: [
+          { title: "Filas e atrasos", body: "Longos tempos de espera dificultam a entrega de cuidados de qualidade." },
+          { title: "Estresse do paciente", body: "Barulho e claustrofobia durante o exame levam a repetições e atrasos." },
+          { title: "Reembolso baixo", body: "Baixos reembolsos reduzem a lucratividade dos serviços de ressonância." },
+          { title: "Equipamento novo é caro", body: "Equipamentos novos exigem altos investimentos e adaptações físicas." },
+        ],
+      },
+      {
+        id: "o-que-faz",
+        title: "O que o SwiftMR faz",
+        intro: "Segundo o folheto do SwiftMR, uma IA que reduz o tempo de digitalização e melhora a qualidade da imagem sem trocar o hardware.",
+        points: [
+          "Redução de até 50% no tempo de exame, com mais conforto para o paciente",
+          "Aumento de até 40% na produtividade e no faturamento",
+          "Protocolos padronizados, que facilitam o uso por profissionais com diferentes níveis de experiência",
+          "Compatível com todas as marcas e modelos de ressonância magnética",
+        ],
+      },
+      {
+        id: "integracao",
+        title: "Como se integra ao fluxo de trabalho",
+        intro: "Um gateway (PC) fica entre a ressonância e o PACS. O radiologista continua no fluxo de sempre.",
+        points: [
+          "A imagem é processada e devolvida em menos de 2 minutos",
+          "Os dados do paciente não saem do serviço: só os dados de pixel são usados no processamento",
+          "Limpeza automática dos dados após 24 horas",
+          "Compatível com GDPR e HIPAA, segundo o folheto do SwiftMR",
+        ],
+      },
+      {
+        id: "implantacao",
+        title: "Implantação do SwiftMR",
+        intro: "Cinco etapas, da vistoria ao acompanhamento do uso.",
+        cards: swiftmrSteps,
+      },
+    ],
+    faq: [
+      {
+        q: "O SwiftMR funciona na minha ressonância?",
+        a: "O SwiftMR é compatível com todas as marcas e modelos de ressonância magnética. A vistoria de pré-instalação confere a rede, o IP fixo e o PACS do serviço.",
+      },
+      {
+        q: "Preciso trocar o equipamento?",
+        a: "Não. A proposta do SwiftMR é reduzir o tempo de digitalização e melhorar a qualidade da imagem sem trocar o hardware.",
+      },
+      {
+        q: "Os dados do paciente saem do serviço?",
+        a: "Pelo folheto do SwiftMR, os dados do paciente não saem do serviço. Só os dados de pixel são usados no processamento, e há limpeza automática dos dados após 24 horas.",
+      },
+      {
+        q: "Como é o licenciamento?",
+        a: "Uma licença por equipamento de ressonância.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer o SwiftMR para a ressonância do meu serviço.",
+    contactTitle: "Quero conhecer o SwiftMR",
+  },
+
+  /** JLK JBD-01K: folheto do JBD-01K (2026-12-11). O folheto não traz estudos nem números de acurácia. Só a JLK e a Hexamedical aparecem. */
+  jlk: {
+    slug: "jlk",
+    title: "JLK JBD-01K",
+    crumb: "JLK JBD-01K",
+    docTitle: "JLK JBD-01K, inteligência artificial para mamografia",
+    description:
+      "JLK JBD-01K, da HexAI: software de inteligência artificial que apoia o radiologista na mamografia, com percentual de probabilidade de nódulos e microcalcificações e avaliação automatizada da densidade mamária, instalado no próprio serviço.",
+    eyebrow: "HexAI · Mamografia",
+    lead: "O JBD-01K é o software de inteligência artificial da JLK para mamografia. Ele apoia o radiologista com o percentual de probabilidade de nódulos e microcalcificações e com a avaliação automatizada da densidade mamária.",
+    hero: jlkHero,
+    secondary: { label: "Ver a ficha", href: "/solucoes/jlk#ficha" },
+    sections: [
+      {
+        id: "analisa",
+        title: "O que o JBD-01K analisa",
+        intro: "A solução identifica e quantifica, de forma objetiva, o que merece atenção na mamografia.",
+        cards: [
+          { title: "Nódulos mamários", meta: "Percentual de probabilidade", body: "Identifica nódulos e informa o percentual de probabilidade de cada achado." },
+          { title: "Microcalcificações", meta: "Percentual de probabilidade", body: "Identifica microcalcificações e informa o percentual de probabilidade de cada achado." },
+          { title: "Densidade mamária", meta: "Avaliação automatizada", body: "Identifica a densidade da mama de forma automática e padronizada, útil nas mamas densas, em que as lesões são mais difíceis de detectar." },
+        ],
+      },
+      {
+        id: "relatorio",
+        title: "O relatório da análise",
+        intro:
+          "O relatório é simples e direto: indica suspeita ou ausência de lesão, com percentuais de probabilidade e níveis de suspeição. Os três cenários abaixo são capturas ilustrativas do folheto.",
+        cards: [
+          {
+            title: "Sem lesão identificada",
+            meta: "Exemplo ilustrativo",
+            body: "Normalidade mamográfica: Confidence Score 0.00 e nenhuma marcação nas imagens.",
+            image: { src: "/media/hexai/jlk-mamografia-normal.webp", width: 824, height: 1098, alt: "Mamografia sem achados no JBD-01K: Confidence Score 0.00 e nenhuma marcação" },
+          },
+          {
+            title: "Baixa probabilidade de lesão",
+            meta: "Exemplo ilustrativo",
+            body: "Mínima suspeição: Confidence Score 0.62, com o achado marcado em mapa de calor.",
+            image: { src: "/media/hexai/jlk-mamografia-suspeito-baixo.webp", width: 824, height: 1098, alt: "Mamografia com baixa probabilidade de lesão no JBD-01K: Confidence Score 0.62 e achado marcado em verde" },
+          },
+          {
+            title: "Alta probabilidade de lesão",
+            meta: "Exemplo ilustrativo",
+            body: "Achados sinalizados: Confidence Score 0.93, com os achados marcados em mapa de calor.",
+            image: { src: "/media/hexai/jlk-mamografia-suspeito-alto.webp", width: 1255, height: 1736, alt: "Mamografia com alta probabilidade de lesão no JBD-01K: Confidence Score 0.93 e achados marcados em vermelho" },
+          },
+        ],
+      },
+      {
+        id: "como-funciona",
+        title: "Como funciona",
+        intro: "O JBD-01K entra no fluxo que o serviço já tem.",
+        points: [
+          "Instalação local (on-premise), sem nuvem: o processamento fica dentro do serviço e as imagens não vão a servidores externos",
+          "Por isso, segundo o folheto, há maior conformidade com as políticas de privacidade e com a LGPD",
+          "Durante o exame, o mamógrafo envia as imagens ao PACS e à IA ao mesmo tempo",
+          "A análise leva cerca de 5 minutos",
+          "O resultado volta ao PACS como imagem Secondary Capture, e o radiologista o vê no fluxo habitual, sem plataforma adicional",
+          SUPPORT_NOTE,
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha do JBD-01K",
+        intro: "Dados do folheto do fabricante.",
+        specs: {
+          caption: "Ficha do JLK JBD-01K",
+          source: "folheto do JBD-01K, da JLK",
+          rows: [
+            ["Fabricante", "JLK"],
+            ["Registro Anvisa", "81756780003"],
+            ["Exames", "Mamografia, nas incidências CC e MLO"],
+            ["Análise", "Nódulos mamários e microcalcificações, com percentual de probabilidade, e densidade mamária automatizada"],
+            ["Instalação", "Local (on-premise), sem nuvem"],
+            ["Integração", "PACS, com retorno da imagem em Secondary Capture"],
+            ["Tempo de análise", "Cerca de 5 minutos"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "O JBD-01K faz o laudo?",
+        a: "Não. É uma ferramenta de apoio ao radiologista. A interpretação dos exames e o laudo seguem com o médico.",
+      },
+      {
+        q: "As imagens saem do serviço?",
+        a: "Não. A instalação é local (on-premise), sem dependência de nuvem, e as imagens não são enviadas a servidores externos.",
+      },
+      {
+        q: "Onde o radiologista vê o resultado?",
+        a: "No PACS, no fluxo habitual. O sistema devolve ao PACS uma imagem Secondary Capture, sem plataformas adicionais.",
+      },
+      {
+        q: "Quanto tempo leva a análise?",
+        a: "Cerca de 5 minutos, a partir do envio das imagens pelo mamógrafo.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer o JLK JBD-01K para a mamografia do meu serviço.",
+    contactTitle: "Quero conhecer o JLK JBD-01K",
+  },
+
+  /** Radiobotics RBfracture™: folheto do RBfracture (2026-12-11). Números atribuídos ao fabricante; o 93%/91% do bloco principal fica de fora (o folheto não informa a base). */
+  radiobotics: {
+    slug: "radiobotics",
+    title: "Radiobotics RBfracture™",
+    crumb: "Radiobotics RBfracture",
+    docTitle: "Radiobotics RBfracture, inteligência artificial para raio-X",
+    description:
+      "Radiobotics RBfracture™, da HexAI: software de inteligência artificial que apoia a detecção de fraturas, luxações, derrames articulares e lipohemartrose em radiografias musculoesqueléticas de pacientes pediátricos e adultos.",
+    eyebrow: "HexAI · Raio-X musculoesquelético",
+    lead: "O RBfracture™ é um software de detecção e diagnóstico com IA que ajuda profissionais de saúde a encontrar achados relacionados a trauma na revisão de radiografias musculoesqueléticas, em pacientes pediátricos e adultos.",
+    hero: radioboticsHero,
+    secondary: { label: "Ver a ficha", href: "/solucoes/radiobotics#ficha" },
+    sections: [
+      {
+        id: "detecta",
+        title: "O que o RBfracture detecta",
+        intro: "Quatro tipos de achado, nas regiões que o folheto da Radiobotics lista.",
+        cards: [
+          {
+            title: "Fraturas",
+            meta: "Regiões",
+            body: "Quadril, pélvis, fêmur, joelho, tíbia, mão, pulso, dedos, cotovelo, úmero, pé, tornozelo, dedos dos pés, antebraço, ombro, costelas, coluna torácica e lombar.",
+          },
+          {
+            title: "Luxações",
+            meta: "Regiões",
+            body: "Ombro, cotovelo, pulso, mão e dedos, pélvis e quadris, joelho, tornozelo e pé e dedos dos pés.",
+          },
+          { title: "Derrames articulares", meta: "Regiões", body: "Joelhos e cotovelos." },
+          { title: "Lipohemartrose", meta: "Região", body: "Joelhos." },
+        ],
+      },
+      {
+        id: "resultados",
+        title: "Resultados das validações",
+        intro:
+          "Números de validações internas, segundo a Radiobotics, fabricante do software. Cada validação tem o seu próprio conjunto de casos, indicado em cada card.",
+        cards: [
+          {
+            title: "Fraturas de Jones",
+            meta: "Validação interna de 665 casos de pés",
+            body: "Sensibilidade de 100% e especificidade de 97% na detecção de todas as fraturas do 5º metatarso proximal.",
+          },
+          {
+            title: "Luxações",
+            meta: "Validação interna de 1.731 casos de luxação",
+            body: "Sensibilidade de 91% e especificidade de 99% em todas as partes do corpo suportadas.",
+          },
+          {
+            title: "Derrame articular no cotovelo",
+            meta: "Validação interna de 298 casos de cotovelo",
+            body: "Especificidade de 93% e sensibilidade de 93% na detecção de derrames articulares.",
+          },
+          {
+            title: "Lipohemartrose",
+            meta: "Validação interna de 365 casos de joelho",
+            body: "Sensibilidade de 93% e especificidade de 98% na detecção de lipohemartrose.",
+          },
+        ],
+      },
+      {
+        id: "estudo",
+        title: "Estudo com leitores",
+        intro:
+          "Estudo multi-leitor de R. Bachmann et al., sobre a detecção de fraturas traumáticas em radiografias do esqueleto apendicular por clínicos de emergência com apoio de IA. Segundo o folheto, a redução geral de fraturas não detectadas foi de 29%, e o maior ganho ocorreu nas fraturas não óbvias. A tabela traz a média de fraturas não detectadas por grupo, com o intervalo entre colchetes.",
+        specs: {
+          caption: "Fraturas não detectadas por grupo de leitores, sem e com o auxílio da IA (estudo multi-leitor)",
+          source: "R. Bachmann et al., estudo multi-leitor, conforme o folheto do RBfracture",
+          rows: [
+            ["Todos os leitores", "Sem auxílio: 53,1 [26;89] · Com auxílio: 37,8 [20;60] · Redução: 29%"],
+            ["Residentes em radiologia", "Sem auxílio: 31,3 [26;41] · Com auxílio: 24,7 [20;32] · Redução: 21%"],
+            ["Residentes em ortopedia", "Sem auxílio: 65,3 [61;70] · Com auxílio: 42,7 [41;43] · Redução: 35%"],
+            ["Estagiários de emergência", "Sem auxílio: 47,8 [42;57] · Com auxílio: 32,2 [30;39] · Redução: 33%"],
+            ["Laudadores radiográficos", "Sem auxílio: 52,3 [41;74] · Com auxílio: 41,0 [31;59] · Redução: 22%"],
+            ["Enfermeiros de trauma avançado", "Sem auxílio: 79,0 [69;89] · Com auxílio: 56,5 [53;60] · Redução: 29%"],
+          ],
+        },
+      },
+      {
+        id: "recursos",
+        title: "Recursos",
+        intro: "O RBfracture integra-se aos fluxos de trabalho clínicos que o serviço já tem.",
+        media: {
+          src: "/media/hexai/radiobotics-quadril.webp",
+          width: 842,
+          height: 864,
+          alt: "Radiografia de quadril com a fratura marcada pelo RBfracture",
+          screen: true,
+        },
+        points: [
+          "Ponto vermelho: mostra rapidamente os achados relacionados a trauma, para laudos mais rápidos",
+          "Resumo visual do relatório, com cada tipo de achado detectado ou não detectado",
+          "Apoio a pacientes pediátricos e adultos",
+          "Integração local ou em nuvem: raio-X, PACS e estação de trabalho",
+          SUPPORT_NOTE,
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha do RBfracture™",
+        intro: "Dados do folheto do fabricante. As instruções de uso estão disponíveis mediante solicitação.",
+        specs: {
+          caption: "Ficha do Radiobotics RBfracture™",
+          source: "folheto do RBfracture, da Radiobotics",
+          rows: [
+            ["Fabricante", "Radiobotics"],
+            ["Marcação CE", "Classe IIa (MDR)"],
+            ["Registro Anvisa", "81464750151"],
+            ["Exame", "Radiografia (raio-X) musculoesquelética"],
+            ["Pacientes", "Pediátricos e adultos"],
+            ["Integração", "Local ou em nuvem: raio-X, PACS e estação de trabalho"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "O RBfracture faz o laudo?",
+        a: "Não. É uma ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.",
+      },
+      {
+        q: "De onde vêm os números de sensibilidade e especificidade?",
+        a: "De validações internas da Radiobotics, fabricante do software, com o número de casos de cada uma na página. O estudo multi-leitor é de R. Bachmann et al.",
+      },
+      {
+        q: "Funciona para crianças?",
+        a: "Sim. O RBfracture oferece suporte a pacientes pediátricos e adultos.",
+      },
+      {
+        q: "A instalação é no serviço ou na nuvem?",
+        a: "A integração pode ser local ou em nuvem, no fluxo raio-X, PACS e estação de trabalho.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer o Radiobotics RBfracture para o raio-X do meu serviço.",
+    contactTitle: "Quero conhecer o RBfracture",
   },
 
   /** Site atual (/area-veterinaria-hexamedical/), nota Linha Veterinária (fatos do Magnifico Vet e do O-Scan Vet) e src/data/wdm.ts. */

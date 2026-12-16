@@ -7,10 +7,10 @@ import { describe, expect, it } from "vitest";
 import App from "@/App";
 import LinePage from "@/pages/solucoes/LinePage";
 import ProductPage from "@/pages/solucoes/ProductPage";
-import { lines, vetProducts } from "@/data/pages/solutions";
+import { brochures, lines, vetProducts } from "@/data/pages/solutions";
 import { whatsappHref } from "@/data/home";
 
-const LINE_SLUGS = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "veterinaria"] as const;
+const LINE_SLUGS = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "veterinaria", "swiftmr", "jlk", "radiobotics"] as const;
 
 const renderAt = (url: string) =>
   render(
@@ -311,5 +311,158 @@ describe("topo das páginas de equipamento", () => {
   it("a ilustração do HexAI, que não é foto de produto, continua na cartela", () => {
     const { container } = renderAt("/solucoes/hexai");
     expect(container.querySelector(".page-hero__media")).not.toHaveClass("page-hero__media--cutout");
+  });
+});
+
+describe("linhas: HexAI reúne as quatro soluções", () => {
+  it("a primeira seção tem 4 cards com link para Careverse, SwiftMR, JLK e Radiobotics, cada um com imagem", () => {
+    renderAt("/solucoes/hexai");
+    const first = lines.hexai.sections[0];
+    expect(first.title).toBe("Soluções HexAI");
+    const region = screen.getByRole("region", { name: "Soluções HexAI" });
+    const expected: [string, string][] = [
+      ["Careverse", "/solucoes/careverse"],
+      ["SwiftMR", "/solucoes/swiftmr"],
+      ["JLK JBD-01K", "/solucoes/jlk"],
+      ["Radiobotics RBfracture™", "/solucoes/radiobotics"],
+    ];
+    for (const [title, href] of expected) {
+      const link = cardLink(region, title);
+      expect(link?.getAttribute("href"), title).toBe(href);
+      expect(link?.querySelector("img"), title).not.toBeNull();
+    }
+    expect(region.querySelector("h2")?.closest("section")?.parentElement).not.toBeNull();
+  });
+
+  it("o texto de abertura cita as quatro soluções e mantém o VUNO", () => {
+    const { description, lead, eyebrow } = lines.hexai;
+    for (const text of [description, lead]) {
+      for (const name of ["Careverse", "SwiftMR", "JLK", "Radiobotics", "VUNO"]) expect(text, name).toContain(name);
+    }
+    expect(eyebrow).toContain("VUNO");
+  });
+});
+
+describe("linhas: SwiftMR", () => {
+  it("abre com o h1, o comparativo da HexAI e o botão do folheto", () => {
+    const { container } = renderAt("/solucoes/swiftmr");
+    expect(screen.getByRole("heading", { level: 1, name: /SwiftMR/ })).toBeInTheDocument();
+    const figure = page(container).querySelector(".page-hero__media");
+    expect(figure?.className).toMatch(/page-hero__media--screen/);
+    expect(figure?.querySelector("img")?.getAttribute("src")).toMatch(/hexai-comparativo/);
+    const link = screen.getByRole("link", { name: /Baixar folheto/ });
+    expect(link).toHaveAttribute("href", brochures.swiftmr.href);
+    expect(link).toHaveAttribute("download");
+    expect(link.textContent).toContain(`PDF, ${brochures.swiftmr.sizeLabel}`);
+  });
+
+  it("traz os desafios, os resultados do folheto, a integração e a implantação em 5 etapas", () => {
+    const { container } = renderAt("/solucoes/swiftmr");
+    const text = ownText(container);
+    expect(text).toMatch(/até 50%/);
+    expect(text).toMatch(/até 40%/);
+    expect(text).toMatch(/todas as marcas e modelos/i);
+    expect(text).toMatch(/menos de 2 minutos/i);
+    expect(text).toMatch(/24 horas/);
+    expect(text).toMatch(/GDPR/);
+    expect(text).toMatch(/HIPAA/);
+    expect(text).toMatch(/folheto do SwiftMR/);
+    const desafios = screen.getByRole("region", { name: /desafios/i });
+    expect(within(desafios).getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    const steps = screen.getByRole("region", { name: /implantação/i });
+    expect(within(steps).getAllByRole("heading", { level: 3 })).toHaveLength(5);
+    expect(screen.getByRole("heading", { level: 2, name: /Perguntas frequentes/ })).toBeInTheDocument();
+  });
+});
+
+describe("linhas: JLK JBD-01K", () => {
+  it("h1, eyebrow de mamografia e o relatório com os 3 cenários, cada um com a captura", () => {
+    const { container } = renderAt("/solucoes/jlk");
+    expect(screen.getByRole("heading", { level: 1, name: "JLK JBD-01K" })).toBeInTheDocument();
+    expect(lines.jlk.eyebrow).toBe("HexAI · Mamografia");
+    expect(page(container).querySelector(".page-hero__media img")?.getAttribute("src")).toBe("/media/hexai/jlk-mamografia-suspeito-alto.webp");
+    const relatorio = screen.getByRole("region", { name: /relatório/i });
+    const cards = within(relatorio).getAllByRole("heading", { level: 3 });
+    expect(cards).toHaveLength(3);
+    expect(relatorio.querySelectorAll("img")).toHaveLength(3);
+  });
+
+  it("fatos do folheto: registro Anvisa, on-premise, PACS, cerca de 5 minutos e Secondary Capture, sem números de acurácia", () => {
+    const { container } = renderAt("/solucoes/jlk");
+    const text = ownText(container);
+    expect(text).toContain("81756780003");
+    expect(text).toMatch(/on-premise/);
+    expect(text).toMatch(/cerca de 5 minutos/);
+    expect(text).toMatch(/Secondary Capture/);
+    expect(text).toMatch(/LGPD/);
+    expect(text).toMatch(/incidências CC e MLO/);
+    expect(text).not.toMatch(/sensibilidade|especificidade|acurácia de \d/i);
+    expect(text).toContain("Ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.");
+  });
+});
+
+describe("linhas: Radiobotics RBfracture", () => {
+  it("h1, eyebrow de raio-X e as quatro categorias de achado", () => {
+    renderAt("/solucoes/radiobotics");
+    expect(screen.getByRole("heading", { level: 1, name: "Radiobotics RBfracture™" })).toBeInTheDocument();
+    expect(lines.radiobotics.eyebrow).toBe("HexAI · Raio-X musculoesquelético");
+    const detecta = screen.getByRole("region", { name: /detecta/i });
+    for (const title of ["Fraturas", "Luxações", "Derrames articulares", "Lipohemartrose"]) {
+      expect(within(detecta).getByRole("heading", { level: 3, name: title })).toBeInTheDocument();
+    }
+  });
+
+  it("validações internas com o número de casos, atribuídas ao fabricante, e o estudo multi-leitor com a tabela por grupo", () => {
+    const { container } = renderAt("/solucoes/radiobotics");
+    const text = ownText(container);
+    for (const casos of ["665", "1.731", "298", "365"]) expect(text, casos).toContain(casos);
+    expect(text).toMatch(/segundo a Radiobotics/i);
+    expect(text).toMatch(/Bachmann/);
+    expect(text).toMatch(/29%/);
+    const table = screen.getByRole("table", { name: /multi-leitor|leitores/i });
+    for (const grupo of ["Todos os leitores", "Residentes em radiologia", "Residentes em ortopedia", "Estagiários de emergência", "Laudadores radiográficos", "Enfermeiros de trauma avançado"]) {
+      expect(within(table).getByRole("rowheader", { name: grupo })).toBeInTheDocument();
+    }
+    expect(page(container).textContent).toMatch(/Fonte:/);
+    // O 93%/91% do bloco principal não informa a base e fica de fora.
+    expect(text).not.toMatch(/91%\s*de especificidade|93%\s*de sensibilidade e 91%/i);
+  });
+
+  it("ficha com CE Classe IIa (MDR) e registro Anvisa, mais a ressalva de apoio", () => {
+    const { container } = renderAt("/solucoes/radiobotics");
+    const text = ownText(container);
+    expect(text).toMatch(/Classe IIa/);
+    expect(text).toMatch(/MDR/);
+    expect(text).toContain("81464750151");
+    expect(text).toContain("Ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.");
+  });
+});
+
+describe("as três páginas novas não citam outras marcas", () => {
+  it.each(["swiftmr", "jlk", "radiobotics"] as const)("%s: nada de Future no conteúdo, nos alts nem nos nomes de arquivo", (slug) => {
+    expect(JSON.stringify(lines[slug])).not.toMatch(/future/i);
+    const { container } = renderAt(`/solucoes/${slug}`);
+    expect(page(container).textContent).not.toMatch(/future/i);
+    for (const img of Array.from(container.querySelectorAll("img"))) expect(`${img.getAttribute("src")} ${img.getAttribute("alt")}`).not.toMatch(/future/i);
+  });
+
+  it("as imagens existem em public/, em WEBP e com até 1400 px de largura", () => {
+    const srcs = new Set<string>();
+    for (const slug of ["hexai", "swiftmr", "jlk", "radiobotics"] as const) {
+      const line = lines[slug];
+      if (line.hero) srcs.add(line.hero.src);
+      for (const section of line.sections) {
+        if (section.media) srcs.add(section.media.src);
+        for (const card of section.cards ?? []) if (card.image) srcs.add(card.image.src);
+      }
+    }
+    for (const src of srcs) {
+      expect(src, src).toMatch(/\.webp$/);
+      expect(fs.existsSync(path.join(process.cwd(), "public", src)), src).toBe(true);
+    }
+    for (const slug of ["jlk", "radiobotics"] as const) {
+      const images = [lines[slug].hero, ...lines[slug].sections.flatMap((s) => [s.media, ...(s.cards ?? []).map((c) => c.image)])];
+      for (const image of images) if (image) expect(image.width, image.src).toBeLessThanOrEqual(1400);
+    }
   });
 });
