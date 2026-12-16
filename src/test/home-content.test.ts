@@ -3,6 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { lifecycle, showroom, showroomFilters, triage, whatsappHref } from "@/data/home";
 import { publicRoutes } from "@/data/routes";
+import { vetRoutes } from "@/data/pages/vet";
+
+/** Rotas públicas do site principal mais as do Vet sob /vet (host de teste: localhost). */
+const knownRoutes = [...publicRoutes, ...vetRoutes.map((route) => (route === "/" ? "/vet" : `/vet${route}`))];
 
 describe("conteúdo da home", () => {
   it("conta as seis etapas da vida do equipamento, na ordem", () => {
@@ -15,22 +19,26 @@ describe("conteúdo da home", () => {
       ...showroom.map((item) => item.href),
       ...triage.map((path) => path.href),
     ];
-    for (const href of hrefs) expect(publicRoutes, href).toContain(href);
+    for (const href of hrefs) expect(knownRoutes, href).toContain(href);
   });
 
-  it("o showroom só tem links internos: o Magnifico Open abre a página interna", () => {
-    for (const item of showroom) expect(item.href, item.name).toMatch(/^\/solucoes(\/|$)/);
+  it("o showroom só tem links internos: o Magnifico Open abre a página interna e a linha veterinária, o site Vet", () => {
+    for (const item of showroom) expect(item.href, item.name).toMatch(/^\/(solucoes|vet)(\/|$)/);
     expect(showroom.find((item) => item.id === "magnifico-open")?.href).toBe("/solucoes/magnifico-open");
   });
 
-  it("o Vet-MR Grande leva à página da veterinária (a rota antiga redireciona)", () => {
-    expect(showroom.find((item) => item.id === "vet-mr-grande")?.href).toBe("/solucoes/veterinaria");
+  it("os modelos veterinários levam às páginas do site Vet (sob /vet fora do domínio dele)", () => {
+    const href = (id: string) => showroom.find((item) => item.id === id)?.href;
+    expect(href("vet-mr-grande")).toBe("/vet/ressonancia-magnetica/vet-mr-grande-elite");
+    expect(href("ispace-1-5t-vet")).toBe("/vet/ressonancia-magnetica/ispace-1-5t-vet");
+    expect(href("turbotom-1s-vet")).toBe("/vet/tomografia/turbotom-1s-vet");
+    expect(href("turbotom-1s-lite-vet")).toBe("/vet/tomografia/turbotom-1s-lite-vet");
   });
 
   it("toda imagem do showroom existe em public/", () => {
     for (const item of showroom) {
       expect(fs.existsSync(path.join(process.cwd(), "public", item.image.src)), item.image.src).toBe(true);
-      expect(item.image.alt).toContain(item.name);
+      expect(item.image.alt).toContain(item.name.replace(" Elite", ""));
     }
   });
 

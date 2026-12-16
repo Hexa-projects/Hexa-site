@@ -6,7 +6,8 @@ import { useMobileLayout } from "@/hooks/useMobileLayout";
 import PageLink from "./PageLink";
 
 export type PageCrumb = { label: string; href?: string };
-export type PageAction = { label: string; href: string; kind: "primary" | "quiet" };
+/** `download`: arquivo do próprio site (PDF) baixado pelo navegador, sem passar pelo roteador. */
+export type PageAction = { label: string; href: string; kind: "primary" | "quiet"; download?: boolean };
 
 type PageHeroProps = {
   tone: "accent" | "light";
@@ -122,19 +123,21 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
             ‹ {parent.label}
           </Link>
         )}
-        <nav className="page-crumbs" aria-label="Você está em">
-          <ol>
-            {crumbs.map((crumb, index) => (
-              <li key={`${crumb.label}-${index}`}>
-                {index === last || !crumb.href ? (
-                  <span aria-current={index === last ? "page" : undefined}>{crumb.label}</span>
-                ) : (
-                  <Link to={crumb.href}>{crumb.label}</Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {crumbs.length > 0 && (
+          <nav className="page-crumbs" aria-label="Você está em">
+            <ol>
+              {crumbs.map((crumb, index) => (
+                <li key={`${crumb.label}-${index}`}>
+                  {index === last || !crumb.href ? (
+                    <span aria-current={index === last ? "page" : undefined}>{crumb.label}</span>
+                  ) : (
+                    <Link to={crumb.href}>{crumb.label}</Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         <div className="page-hero__copy">
           <h1 id={titleId} className="page-hero__title" data-reveal="title">
@@ -146,7 +149,7 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
               {actions.map((action) => {
                 const external = !action.href.startsWith("/");
                 return (
-                  <PageLink key={action.label} href={action.href} className={`button button--${action.kind}`}>
+                  <PageLink key={action.label} href={action.href} download={action.download} className={`button button--${action.kind}`}>
                     {action.label}
                     {action.kind === "primary" && (external ? <ArrowUpRight aria-hidden="true" /> : <ArrowRight aria-hidden="true" />)}
                   </PageLink>

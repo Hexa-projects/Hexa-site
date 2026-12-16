@@ -11,11 +11,17 @@ const rule = (source: string, selector: string) => {
 };
 
 describe("largura e tipografia", () => {
-  it("o conteúdo usa a tela inteira com um respiro lateral, alinhado ao cabeçalho", () => {
+  it("a margem lateral fica no meio termo da Futuremed (~96 px em 1440) e o conteúdo centraliza nas telas largas", () => {
     const tokens = css("tokens.css");
-    expect(tokens).toMatch(/--content-max:\s*160rem;/);
-    expect(tokens).toMatch(/--gutter:\s*clamp\(1rem,\s*3\.2vw,\s*4\.5rem\);/);
-    expect(rule(css("chrome.css"), ".site-header")).toMatch(/--header-gutter:\s*var\(--gutter\);/);
+    expect(tokens).toMatch(/--content-max:\s*110rem;/);
+    expect(tokens).toMatch(/--gutter:\s*clamp\(1\.25rem,\s*6\.6vw,\s*6rem\);/);
+    const chrome = css("chrome.css");
+    expect(rule(chrome, ".site-header")).toMatch(/--header-gutter:\s*var\(--gutter\);/);
+    // Logo e menu na mesma coluna do conteúdo: as faixas do topo também param em --content-max.
+    for (const inner of [".site-header__top-inner", ".site-header__bar-inner"]) {
+      expect(rule(chrome, inner), inner).toMatch(/max-width:\s*var\(--content-max\)/);
+      expect(rule(chrome, inner), inner).toMatch(/margin-inline:\s*auto/);
+    }
   });
 
   it("o texto corrido cresce um pouco nas telas largas", () => {
@@ -39,5 +45,35 @@ describe("largura e tipografia", () => {
       expect(image.src, key).toMatch(/-recorte\.webp$/);
       expect(existsSync(join(process.cwd(), "public", image.src)), image.src).toBe(true);
     }
+  });
+});
+
+describe("Careverse dentro do site", () => {
+  it("a coluna da landing usa a mesma margem lateral do site", () => {
+    const landing = css("careverse-landing.css");
+    const tail = landing.slice(landing.lastIndexOf("/* Alinhamento com o site"));
+    expect(tail).toMatch(/\.cv-landing\.cv-landing \.cv-container\s*\{\s*width:\s*calc\(min\(100%, var\(--content-max\)\) - 2 \* var\(--gutter\)\)/);
+  });
+
+  it("o rótulo do pé da abertura não fica embaixo do botão do WhatsApp", () => {
+    const landing = css("careverse-landing.css");
+    const tail = landing.slice(landing.lastIndexOf("/* Alinhamento com o site"));
+    expect(tail).toMatch(/@media \(min-width: 768px\)\s*\{\s*\.cv-landing\.cv-landing \.cv-hero-bottom\s*\{\s*padding-right:\s*max\(0px, calc\(100px - var\(--gutter\)\)\)/);
+  });
+});
+
+describe("cabeçalho compacto", () => {
+  it("abaixo de 1100 px o logo segue a mesma margem do conteúdo", () => {
+    const inner = rule(css("mobile-chrome.css"), ".site-header--mobile .site-header__inner");
+    expect(inner).toMatch(/padding:\s*0 max\(12px, calc\(var\(--gutter\) - 4px\)\) 0 var\(--gutter\);/);
+  });
+});
+
+describe("política de privacidade", () => {
+  it("cita as duas páginas do Careverse que têm o formulário", async () => {
+    const { legalPages } = await import("@/data/pages/company");
+    const text = JSON.stringify(legalPages.privacidade);
+    expect(text).toContain("/solucoes/careverse");
+    expect(text).toContain("/lp/careverse/");
   });
 });

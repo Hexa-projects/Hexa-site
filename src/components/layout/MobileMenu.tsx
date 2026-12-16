@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Phone, X } from "lucide-react";
-import { navigation } from "@/data/navigation";
 import { whatsappHref } from "@/data/home";
 import { PHONE_TEL } from "@/data/pages/company";
 import SiteSearch from "./SiteSearch";
-import { WHATSAPP_MESSAGE } from "./MobileDock";
+import NavAnchor from "./NavAnchor";
+import SiteBrand from "./SiteBrand";
+import { useSite } from "./SiteContext";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 type Props = { focusSearch: boolean; onClose: () => void };
@@ -17,6 +18,8 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
+  const site = useSite();
+  const { navigation } = site;
   const firstPath = useRef(pathname);
 
   useEffect(() => {
@@ -75,9 +78,7 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
   return (
     <div ref={dialog} className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="mobile-menu__top">
-        <Link to="/" className="site-header__brand" aria-label="Hexamedical, página inicial" onClick={onClose}>
-          <img src="/assets/brand/hexamedical-logo.webp" alt="Hexamedical" width={108} height={28} className="site-header__logo" />
-        </Link>
+        <SiteBrand width={108} height={28} onClick={onClose} />
         <button ref={closeButton} type="button" className="mobile-ico" onClick={onClose} aria-label="Fechar menu">
           <X aria-hidden="true" />
         </button>
@@ -89,16 +90,16 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
             {item.children ? (
               <>
                 <h2>
-                  <Link to={item.href} onClick={onClose}>
+                  <NavAnchor item={item} onClick={onClose}>
                     {item.label}
-                  </Link>
+                  </NavAnchor>
                 </h2>
                 <ul className="mm-rows">
                   {item.children.map((child) => (
                     <li key={child.href}>
-                      <Link to={child.href} onClick={onClose}>
+                      <NavAnchor item={child} onClick={onClose}>
                         {child.label}
-                      </Link>
+                      </NavAnchor>
                     </li>
                   ))}
                 </ul>
@@ -106,9 +107,9 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
             ) : (
               <ul className="mm-rows">
                 <li>
-                  <Link to={item.href} onClick={onClose}>
+                  <NavAnchor item={item} onClick={onClose}>
                     {item.label}
-                  </Link>
+                  </NavAnchor>
                 </li>
               </ul>
             )}
@@ -117,7 +118,7 @@ const MobileMenu = ({ focusSearch, onClose }: Props) => {
       </SiteSearch>
 
       <div className="mobile-menu__actions">
-        <a className="mobile-dock__btn mobile-dock__btn--wa" href={whatsappHref(WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer">
+        <a className="mobile-dock__btn mobile-dock__btn--wa" href={whatsappHref(site.whatsappMessage)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon /> WhatsApp
         </a>
         <a className="mobile-dock__btn" href={PHONE_TEL}>

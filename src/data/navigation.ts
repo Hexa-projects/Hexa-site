@@ -1,9 +1,20 @@
+import { rmCards } from "@/data/pages/solutions";
+import { vetEntryHref } from "@/lib/site";
+
 export interface NavItem {
   label: string;
   href: string;
   description?: string;
   children?: NavItem[];
+  /** Miniatura mostrada antes do texto no painel aberto. */
+  image?: string;
+  /** Leva para outro site (ou outro domínio): vira <a href>, não <Link>. */
+  external?: boolean;
+  /** `button`: item sem lista, desenhado como botão de contorno. */
+  variant?: "button";
 }
+
+export type FooterGroup = { label: string; links: NavItem[] };
 
 const services: NavItem = {
   label: "Serviços",
@@ -20,56 +31,76 @@ const company: NavItem = {
   label: "A Hexamedical",
   href: "/empresa",
   children: [
-    { label: "Empresa", href: "/empresa" },
-    { label: "Materiais de apoio", href: "/materiais" },
+    { label: "Sobre nós", href: "/empresa" },
     { label: "Blog", href: "/blog" },
-    { label: "Ouvidoria", href: "/ouvidoria" },
     { label: "Contato", href: "/contato" },
   ],
 };
 
-export const navigation: NavItem[] = [
+const rm = (slug: string, label: string, description: string): NavItem => ({
+  label,
+  href: rmCards[slug].href,
+  description,
+  image: rmCards[slug].image?.src,
+});
+
+const resonance: NavItem = {
+  label: "Ressonância Magnética",
+  href: "/solucoes/ressonancia-magnetica",
+  children: [
+    rm("o-scan-smart", "O-scan SMART", "Membros superiores e inferiores"),
+    rm("s-scan-open", "S-scan Open", "Musculoesquelética e coluna"),
+    rm("g-scan", "G-scan Open", "Inclinável, com e sem carga"),
+    rm("magnifico-open", "Magnifico Open", "Corpo inteiro"),
+  ],
+};
+
+const hexai: NavItem = {
+  label: "HexAI",
+  href: "/solucoes/hexai",
+  children: [
+    { label: "Careverse", href: "/solucoes/careverse", description: "Análise coronariana" },
+    { label: "SwiftMR", href: "/solucoes/swiftmr", description: "Ressonância mais rápida" },
+    { label: "JLK", href: "/solucoes/jlk", description: "Mamografia" },
+    { label: "Radiobotics", href: "/solucoes/radiobotics", description: "Fraturas em raio-X" },
+    { label: "VUNO", href: "/solucoes/vuno", description: "Tórax, cérebro e idade óssea" },
+  ],
+};
+
+/** Menu do site principal. O botão da Linha Veterinária depende do host (domínio Vet na produção, /vet no resto). */
+export const mainNavigation = (hostname: string): NavItem[] => [
   company,
-  {
-    label: "Ressonância magnética",
-    href: "/solucoes/ressonancia-magnetica",
-    children: [
-      { label: "Magnifico Open", href: "/solucoes/magnifico-open", description: "Corpo inteiro" },
-      { label: "S-scan Open", href: "/solucoes/s-scan-open", description: "Musculoesquelética e coluna" },
-      { label: "O-scan SMART", href: "/solucoes/o-scan-smart", description: "Membros superiores e inferiores" },
-      { label: "G-scan Open", href: "/solucoes/g-scan", description: "Inclinável, com e sem carga" },
-    ],
-  },
-  { label: "Raio-X digital", href: "/solucoes/radiografia-digital" },
-  { label: "Bombas injetoras", href: "/solucoes/bombas-injetoras" },
-  { label: "Densitometria", href: "/solucoes/densitometria" },
-  {
-    label: "Inteligência artificial",
-    href: "/solucoes/hexai",
-    children: [
-      { label: "HexAI", href: "/solucoes/hexai", description: "VUNO e SwiftMR" },
-      { label: "Careverse", href: "/solucoes/careverse", description: "Cardiovascular e neurológica" },
-    ],
-  },
-  {
-    label: "Veterinária",
-    href: "/solucoes/veterinaria",
-    children: [
-      { label: "i_Space 1.5T-VET", href: "/solucoes/ispace-1-5t-vet" },
-      { label: "TurboTom 1S-VET", href: "/solucoes/turbotom-1s-vet" },
-      { label: "TurboTom 1S LITE VET", href: "/solucoes/turbotom-1s-lite-vet" },
-    ],
-  },
-  services,
+  resonance,
+  hexai,
+  { label: "Linha Veterinária", href: vetEntryHref(hostname), external: true, variant: "button" },
 ];
 
-const plain = ({ label, href }: NavItem): NavItem => ({ label, href });
+export const mainFooterNav = (hostname: string): FooterGroup[] => {
+  const solutions: NavItem[] = [
+    { label: "Ressonância magnética", href: "/solucoes/ressonancia-magnetica" },
+    { label: "Raio-X digital", href: "/solucoes/radiografia-digital" },
+    { label: "Bombas injetoras", href: "/solucoes/bombas-injetoras" },
+    { label: "Densitometria", href: "/solucoes/densitometria" },
+    { label: "HexAI", href: "/solucoes/hexai" },
+    { label: "Careverse", href: "/solucoes/careverse" },
+    { label: "Linha veterinária", href: vetEntryHref(hostname), external: true },
+    { label: "Todas as soluções", href: "/solucoes" },
+  ];
+  return [
+    { label: "Soluções", links: solutions },
+    { label: "Serviços", links: services.children ?? [] },
+    {
+      label: "A Hexamedical",
+      links: [
+        { label: "Sobre nós", href: "/empresa" },
+        { label: "Blog", href: "/blog" },
+        { label: "Ouvidoria", href: "/ouvidoria" },
+        { label: "Contato", href: "/contato" },
+      ],
+    },
+  ];
+};
 
-export const footerNav: { label: string; links: NavItem[] }[] = [
-  {
-    label: "Soluções",
-    links: [...navigation.filter((item) => item.href.startsWith("/solucoes/")).map(plain), { label: "Todas as soluções", href: "/solucoes" }],
-  },
-  { label: "Serviços", links: services.children ?? [] },
-  { label: "A Hexamedical", links: company.children ?? [] },
-];
+/** Menu e rodapé do site principal sem host (links locais): usado onde não há contexto de site, como o índice de busca. */
+export const navigation: NavItem[] = mainNavigation("");
+export const footerNav: FooterGroup[] = mainFooterNav("");

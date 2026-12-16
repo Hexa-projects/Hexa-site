@@ -257,7 +257,7 @@
     gap: 6px;
     height: 60px;
     min-height: 60px;
-    padding: 0 12px 0 16px;
+    padding: 0 max(12px, calc(var(--gutter) - 4px)) 0 var(--gutter);
   }
 
   .site-header--mobile .site-header__brand {

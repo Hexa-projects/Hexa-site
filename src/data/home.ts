@@ -1,4 +1,5 @@
 import { homeMedia, type MediaImage, type StageId } from "./homeMedia";
+import { currentHostname, vetHref } from "@/lib/site";
 
 /**
  * Conteúdo da home. Os textos partem do site oficial (hexamedical.com.br), da home anterior
@@ -160,11 +161,11 @@ export const showroom: ShowroomItem[] = [
   },
   {
     id: "vet-mr-grande",
-    name: "Vet-MR Grande",
+    name: "Vet-MR Grande Elite",
     line: "Ressonância dedicada à medicina veterinária",
     filters: ["rm", "veterinaria"],
-    image: shot("vet-mr-grande", 960, 641, "Ressonância veterinária Esaote Vet-MR Grande com um tigre posicionado"),
-    href: "/solucoes/veterinaria",
+    image: { src: "/media/vet/grande-elite-main.webp", width: 1400, height: 1108, alt: "Ressonância veterinária Esaote Vet-MR Grande Elite" },
+    href: vetHref("/ressonancia-magnetica/vet-mr-grande-elite", currentHostname()),
     fill: true,
   },
   {
@@ -173,7 +174,7 @@ export const showroom: ShowroomItem[] = [
     line: "Ressonância veterinária supercondutora",
     filters: ["rm", "veterinaria"],
     image: shot("ispace-1-5t-vet", 960, 842, "Renderização oficial da ressonância veterinária WDM i_Space 1.5T-VET"),
-    href: "/solucoes/ispace-1-5t-vet",
+    href: vetHref("/ressonancia-magnetica/ispace-1-5t-vet", currentHostname()),
   },
   {
     id: "turbotom-1s-vet",
@@ -181,7 +182,7 @@ export const showroom: ShowroomItem[] = [
     line: "Tomografia veterinária",
     filters: ["tc", "veterinaria"],
     image: shot("turbotom-1s-vet", 960, 461, "Renderização oficial do tomógrafo veterinário WDM TurboTom 1S-VET"),
-    href: "/solucoes/turbotom-1s-vet",
+    href: vetHref("/tomografia/turbotom-1s-vet", currentHostname()),
   },
   {
     id: "turbotom-1s-lite-vet",
@@ -189,7 +190,7 @@ export const showroom: ShowroomItem[] = [
     line: "Tomografia veterinária, versão LITE",
     filters: ["tc", "veterinaria"],
     image: shot("turbotom-1s-lite-vet", 960, 635, "Renderização oficial do tomógrafo veterinário WDM TurboTom 1S LITE VET"),
-    href: "/solucoes/turbotom-1s-lite-vet",
+    href: vetHref("/tomografia/turbotom-1s-lite-vet", currentHostname()),
   },
   {
     id: "accutron-mr",

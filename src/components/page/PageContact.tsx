@@ -10,12 +10,15 @@ const PageContact = ({
   intro,
   paths,
   channelsLink,
+  channelsHref,
 }: {
   title?: string;
   intro?: string;
   paths: TriagePath[];
   /** Falso só em /contato, para a triagem não apontar para a própria página. */
   channelsLink?: boolean;
-}) => <ContactTriage items={paths} title={title} intro={intro} channelsLink={channelsLink} />;
+  /** Contato do site em que a página está (padrão: /contato). */
+  channelsHref?: string;
+}) => <ContactTriage items={paths} title={title} intro={intro} channelsLink={channelsLink} channelsHref={channelsHref} />;
 
 export default PageContact;

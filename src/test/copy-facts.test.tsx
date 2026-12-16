@@ -7,12 +7,12 @@ import { describe, expect, it } from "vitest";
 import ServicosHub from "@/pages/servicos/ServicosHub";
 import RmLinePage from "@/pages/solucoes/RmLinePage";
 import { hub, lines, products } from "@/data/pages/solutions";
+import { vetHome, vetPages, vetRmPage } from "@/data/pages/vet";
 import { magnifico } from "@/data/pages/magnifico";
-import { services } from "@/data/pages/services";
-import { contactPage, legalPages, materialsPage } from "@/data/pages/company";
+import { serviceHub, services } from "@/data/pages/services";
+import { contactPage, legalPages } from "@/data/pages/company";
 import { careverse } from "@/data/pages/careverse";
 import { showroom } from "@/data/home";
-import { homeMedia } from "@/data/homeMedia";
 
 /** Revisão de fatos e de texto das páginas internas: cada frase diz só o que a fonte diz. */
 
@@ -52,11 +52,14 @@ describe("fatos atribuídos à fonte certa", () => {
     expect(card.body).not.toMatch(/leito/);
   });
 
-  it("a FAQ veterinária pergunta pelo O-scan Vet, sem sugerir que os outros modelos usam hélio", () => {
-    const vetFaq = lines.veterinaria.faq ?? [];
-    expect(vetFaq.map((item) => item.q)).toContain("O O-scan Vet usa hélio?");
-    expect(faq(vetFaq)).not.toMatch(/Qual ressonância veterinária funciona sem hélio/);
-    expect(faq(vetFaq)).not.toMatch(/\bpiso\b/);
+  it("a FAQ do Vet só afirma hélio para o Magnifico Vet, o único cujo folheto traz a informação", () => {
+    const pages = vetPages("");
+    const all = [vetHome("").faq, vetRmPage("").faq, ...Object.values(pages.products).map((product) => product.faq)].map(faq).join("\n");
+    for (const sentence of all.split("\n").filter((line) => /hélio/i.test(line))) {
+      expect(sentence, sentence).toMatch(/Magnifico Vet|requisito é confirmado/);
+    }
+    expect(pages.products["o-scan-vet"].faq.map((item) => item.q)).not.toContain("O O-scan Vet usa hélio?");
+    expect(all).not.toMatch(/\bpiso\b/);
   });
 
   it("nitidez e redução de ruído aparecem como etapa da implantação do SwiftMR, não como recurso do produto", () => {
@@ -85,19 +88,21 @@ describe("fatos atribuídos à fonte certa", () => {
     expect(contactPage.channelsIntro).toBe("Para quem prefere ligar ou escrever.");
   });
 
-  it("a nota de remoção do Careverse não nomeia o conteúdo bloqueado", () => {
-    expect(fs.readFileSync(path.join(process.cwd(), "public/media/careverse/SOURCES.md"), "utf8")).not.toMatch(/CT-FFR/);
+  // 2026-12-16: /solucoes/careverse passou a reproduzir a landing inteira (careverse-page.test.tsx compara com ela).
+  it("a mídia do Careverse mantém a ressalva de direitos e revisão regulatória pendentes", () => {
+    expect(fs.readFileSync(path.join(process.cwd(), "public/media/careverse/SOURCES.md"), "utf8")).toMatch(/Direitos e revisão regulatória pendentes/);
   });
 });
 
 describe("hub de serviços", () => {
-  it("abre com a foto do projeto da sala no hero e deixa a seção de estrutura sem foto", () => {
+  it("abre com a foto real do Magnifico em operação no hero e deixa a seção de estrutura sem foto", () => {
     const { container } = renderPage(<ServicosHub />, "/servicos");
     const hero = container.querySelector(".page-hero") as HTMLElement;
-    expect(within(hero).getByRole("img")).toHaveAttribute("src", homeMedia.stages.projeto.src);
+    expect(within(hero).getByRole("img")).toHaveAttribute("src", serviceHub.heroMedia.src);
+    expect(serviceHub.heroMedia.src).toMatch(/magnifico-equipe/);
     const estrutura = container.querySelector("#estrutura") as HTMLElement;
     expect(estrutura.querySelector("img")).toBeNull();
-    expect(screen.getAllByRole("img").filter((img) => img.getAttribute("src") === homeMedia.stages.projeto.src)).toHaveLength(1);
+    expect(screen.getAllByRole("img").filter((img) => img.getAttribute("src") === serviceHub.heroMedia.src)).toHaveLength(1);
   });
 
   it("a foto de banco dos contratos está na lista de direitos a confirmar", () => {
@@ -110,15 +115,13 @@ describe("revisão final: fatos com fonte", () => {
   const all = (value: unknown) => JSON.stringify(value);
 
   it("radiografia: DRGEM é a linha principal, com placas Rayence; Mindray só como 'também'", () => {
-    const radiografia = materialsPage.byLine.find((item) => item.title === "Radiografia digital");
-    expect(radiografia?.body).toBe("Sistemas DRGEM e placas DR Rayence. Também a linha Mindray.");
     expect(showroom.find((item) => item.id === "digieye-350")?.line).toBe("Radiografia digital Mindray, além da linha DRGEM");
   });
 
-  it("o fechamento do Careverse é uma frase simples, sem slogan", () => {
-    expect(all(careverse.closing)).not.toMatch(/solidez/);
-    expect(careverse.closing.intro[0]).toBe(
-      "A inteligência artificial da Careverse tem implantação e suporte da Hexamedical. Veja como o Careverse Digital Heart™ pode apoiar o seu serviço.",
+  it("o Careverse usa o título e a descrição da landing", () => {
+    expect(careverse.title).toBe("Careverse Digital Heart™");
+    expect(careverse.description).toBe(
+      "Conheça o Careverse Digital Heart™ com a Hexamedical: IA para apoiar a análise coronariana da anatomia à função, com revisão médica em um fluxo integrado.",
     );
   });
 

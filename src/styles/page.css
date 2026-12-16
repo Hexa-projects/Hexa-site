@@ -578,6 +578,13 @@
   list-style: none;
 }
 
+/* A partir de 1100 px a grade usa o número de colunas do CardGrid: a última linha fecha cheia. */
+@media (min-width: 1100px) {
+  .page-cards[style*="--cards-cols"] {
+    grid-template-columns: repeat(var(--cards-cols), minmax(0, 1fr));
+  }
+}
+
 .page-card__link {
   display: grid;
   align-content: start;
@@ -666,6 +673,27 @@ a.page-card__link:hover .page-card__title svg {
   line-height: 1.45;
 }
 
+/* Atalhos abaixo do card (ver detalhes, baixar o folheto): links próprios, fora do link da foto e do título.
+   O card vira coluna: o link toma o espaço que sobra e os atalhos ficam todos na mesma linha da grade. */
+.page-card--actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-card--actions .page-card__link {
+  flex: 1;
+  height: auto;
+}
+
+.page-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
 /* Card só de texto: painel branco com fio; o hover muda o tom, nada levanta. */
 /* O fio é sombra interna, não outline: outline aqui venceria o anel de :focus-visible e o foco sumiria. */
 .page-card--text .page-card__link {
@@ -699,6 +727,10 @@ a.page-card__link:hover .page-card__title svg {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: var(--space-6) var(--space-5);
   margin: 0;
+}
+
+.page-facts + .page-points {
+  margin-top: var(--space-7);
 }
 
 .page-facts__item {

@@ -1,7 +1,7 @@
 import type { MediaImage } from "@/data/homeMedia";
 import type { CompanyFact } from "@/data/home";
 import type { PageCard } from "@/components/page/CardGrid";
-import { rmCards, type CompareTableData } from "@/data/pages/solutions";
+import { brochures, rmCards, type CompareTableData } from "@/data/pages/solutions";
 
 /**
  * Página-vitrine do Magnifico Open (/solucoes/magnifico-open).
@@ -32,6 +32,7 @@ export const magnifico = {
   lead: "Ressonância aberta de corpo inteiro, com ímã permanente de 0,4 T. Não usa hélio, é instalada em cerca de 20 m² e funciona em rede monofásica 220 V, com consumo de até 3 kW.",
   whatsappText: "Olá! Quero saber mais sobre o Magnifico Open.",
   compare: { label: "Comparar com a linha", href: `${RM_ROUTE}#comparativo` },
+  brochure: brochures["magnifico-open"],
 
   /** A cena do vídeo: os três dados que entram em sequência. */
   scene: {

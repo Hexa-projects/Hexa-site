@@ -45,17 +45,24 @@ export type ServiceContent = {
 
 const asset = (src: string, width: number, height: number, alt: string): MediaImage => ({ src, width, height, alt });
 
+/**
+ * Fotos reais (sem banco de imagens): a ressonância aberta pela equipe, a sala de comando, um densitômetro instalado
+ * (OsteoSys PRIMUS, sem identificar o cliente), a bancada do laboratório e o Magnifico Open em operação (acervo do site oficial).
+ */
 const media = {
-  manutencao: homeMedia.stages.manutencao,
-  contratos: asset(
-    "/assets/hexa/Contrato-de-manutencoes-foto-1024x683.webp",
-    1024,
-    683,
-    "Aperto de mãos sobre uma prancheta com documentos, no fechamento de um contrato",
-  ),
-  instalacao: homeMedia.stages.instalacao,
+  manutencao: {
+    ...homeMedia.stages.instalacao,
+    alt: "Ressonância magnética aberta pela equipe técnica, com ferramentas de medição sobre a mesa",
+  },
+  contratos: homeMedia.stages.projeto,
+  instalacao: asset("/media/densitometria/primus-sala.webp", 1150, 862, "Densitômetro ósseo instalado numa sala de exames"),
   laboratorio: homeMedia.stages.laboratorio,
-  estrutura: homeMedia.stages.projeto,
+  estrutura: asset(
+    "/media/servicos/magnifico-equipe.webp",
+    1000,
+    750,
+    "Ressonância magnética Esaote Magnifico Open em operação, com duas profissionais e um paciente na mesa",
+  ),
 };
 
 /** Fatos de estrutura e cobertura repetidos nas páginas de serviço do site atual (e em /estrutura/). */

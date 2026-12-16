@@ -14,3 +14,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.hexamedical.com.br/sitemap.xml
+Sitemap: https://vet.hexamedical.com.br/sitemap-vet.xml

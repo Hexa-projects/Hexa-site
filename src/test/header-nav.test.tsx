@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it } from "vitest";
 import Header from "@/components/layout/Header";
 import Layout from "@/components/layout/Layout";
-import { navigation } from "@/data/navigation";
+import { mainSite, SiteProvider } from "@/components/layout/SiteContext";
 import { openMobileMenu } from "@/lib/mobileMenu";
 
 const original = window.matchMedia;
@@ -27,29 +27,31 @@ const setQueries = (...truthy: string[]) => {
 const renderHeader = (path = "/servicos") =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Header />
+      <SiteProvider value={mainSite("www.hexamedical.com.br")}>
+        <Header />
+      </SiteProvider>
     </MemoryRouter>,
   );
 
 describe("header largo (a partir de 1100 px)", () => {
-  it("tem a barra principal com as 8 especialidades", () => {
+  it("tem a barra principal com os 4 itens do desenho", () => {
     setQueries();
     renderHeader();
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
-    const labels = navigation.map((item) => item.label);
-    expect(labels).toHaveLength(8);
+    const labels = mainSite("www.hexamedical.com.br").navigation.map((item) => item.label);
+    expect(labels).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Linha Veterinária"]);
     for (const label of labels) {
       expect(within(nav).getByRole("link", { name: new RegExp(`^${label}`) })).toBeInTheDocument();
     }
-    expect(nav.querySelectorAll(".site-nav-item")).toHaveLength(8);
+    expect(nav.querySelectorAll(".site-nav-item")).toHaveLength(4);
   });
 
   it("só entradas com lista ganham aria-expanded; abre no foco e Esc devolve o foco ao link", () => {
     setQueries();
     renderHeader();
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
-    expect(within(nav).getByRole("link", { name: "Raio-X digital" })).not.toHaveAttribute("aria-expanded");
-    const trigger = within(nav).getByRole("link", { name: "Ressonância magnética" });
+    expect(within(nav).getByRole("link", { name: "Linha Veterinária" })).not.toHaveAttribute("aria-expanded");
+    const trigger = within(nav).getByRole("link", { name: "Ressonância Magnética" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByText("Musculoesquelética e coluna")).toBeNull();
     act(() => trigger.focus());
@@ -69,10 +71,13 @@ describe("header largo (a partir de 1100 px)", () => {
   it("marca como ativa a entrada da rota atual", () => {
     setQueries();
     renderHeader("/solucoes/s-scan-open");
-    expect(screen.getByRole("link", { name: "Ressonância magnética" })).not.toHaveClass("site-nav-link--active");
+    expect(screen.getByRole("link", { name: "Ressonância Magnética" })).not.toHaveClass("site-nav-link--active");
     cleanup();
-    renderHeader("/solucoes/radiografia-digital/algo");
-    expect(screen.getByRole("link", { name: "Raio-X digital" })).toHaveClass("site-nav-link--active");
+    renderHeader("/solucoes/ressonancia-magnetica/algo");
+    expect(screen.getByRole("link", { name: "Ressonância Magnética" })).toHaveClass("site-nav-link--active");
+    cleanup();
+    renderHeader("/solucoes/hexai");
+    expect(screen.getByRole("link", { name: "HexAI" })).toHaveClass("site-nav-link--active");
   });
 
   it("tem telefone, WhatsApp e e-mail na faixa de cima, sem botão Abrir menu", () => {
@@ -119,9 +124,11 @@ describe("header compacto (até 1099 px)", () => {
     setQueries("max-width: 1099px");
     render(
       <MemoryRouter initialEntries={["/servicos"]}>
-        <Layout>
-          <p>x</p>
-        </Layout>
+        <SiteProvider value={mainSite("www.hexamedical.com.br")}>
+          <Layout>
+            <p>x</p>
+          </Layout>
+        </SiteProvider>
       </MemoryRouter>,
     );
     expect(screen.queryByRole("navigation", { name: "Navegação principal" })).toBeNull();
@@ -129,11 +136,11 @@ describe("header compacto (até 1099 px)", () => {
     expect(document.body).not.toHaveClass("has-dock");
     fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
     const dialog = screen.getByRole("dialog", { name: "Menu" });
-    expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(8);
-    // Entrada sem filhos: uma linha só, com o link dela.
-    expect(within(dialog).getByRole("link", { name: "Raio-X digital" })).toHaveAttribute("href", "/solucoes/radiografia-digital");
+    expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(4);
+    // Entrada sem filhos: uma linha só, com o link dela (a Linha Veterinária é externa ao app, então vira <a>).
+    expect(within(dialog).getByRole("link", { name: "Linha Veterinária" })).toHaveAttribute("href", "https://vet.hexamedical.com.br/");
     // Entrada com filhos: título como link e filhos em linhas.
-    expect(within(dialog).getByRole("link", { name: "Ressonância magnética" })).toHaveAttribute("href", "/solucoes/ressonancia-magnetica");
+    expect(within(dialog).getByRole("link", { name: "Ressonância Magnética" })).toHaveAttribute("href", "/solucoes/ressonancia-magnetica");
     expect(within(dialog).getByRole("link", { name: /S-scan Open/ })).toBeInTheDocument();
   });
 

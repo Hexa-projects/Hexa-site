@@ -14,7 +14,6 @@ import ContactTriage from "@/components/home/ContactTriage";
 import EmpresaPage from "@/pages/empresa/EmpresaPage";
 import ContatoPage from "@/pages/empresa/ContatoPage";
 import OuvidoriaPage from "@/pages/empresa/OuvidoriaPage";
-import MateriaisPage from "@/pages/empresa/MateriaisPage";
 import LegalPage from "@/pages/empresa/LegalPage";
 import { companyFacts, triage, whatsappHref } from "@/data/home";
 import { OUVIDORIA_ENDPOINT } from "@/data/ouvidoria";
@@ -29,7 +28,6 @@ const renderAt = (url: string) =>
           <Route path="/empresa" element={<EmpresaPage />} />
           <Route path="/contato" element={<ContatoPage />} />
           <Route path="/ouvidoria" element={<OuvidoriaPage />} />
-          <Route path="/materiais" element={<MateriaisPage />} />
           <Route path="/politica-de-privacidade" element={<LegalPage kind="privacidade" />} />
           <Route path="/termos" element={<LegalPage kind="termos" />} />
         </Routes>
@@ -438,25 +436,6 @@ describe("ouvidoria", () => {
   });
 });
 
-describe("materiais", () => {
-  it("explica os materiais sob pedido, sem download falso", () => {
-    const { container } = renderAt("/materiais");
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    const text = page(container).textContent ?? "";
-    expect(text).toMatch(/fichas técnicas/i);
-    expect(text).toMatch(/guias/i);
-    expect(text).toMatch(/vídeos/i);
-    const anchors = Array.from(page(container).querySelectorAll("a"));
-    expect(anchors.some((a) => a.hasAttribute("download"))).toBe(false);
-    expect(anchors.some((a) => /\.(pdf|zip|docx?)$/i.test(a.getAttribute("href") ?? ""))).toBe(false);
-    const asks = anchors
-      .map((a) => a.getAttribute("href") ?? "")
-      .filter((href) => href.startsWith("https://wa.me/"))
-      .map((href) => decodeURIComponent(new URL(href).searchParams.get("text") ?? ""))
-      .filter((message) => message.startsWith("Olá! Quero receber material de apoio sobre "));
-    expect(asks.length).toBeGreaterThanOrEqual(1);
-  });
-});
 
 describe("páginas legais", () => {
   it.each([
@@ -528,7 +507,6 @@ describe("institucional: rotas e limpeza", () => {
     ["/empresa", "A Hexamedical | Hexamedical"],
     ["/contato", "Contato | Hexamedical"],
     ["/ouvidoria", "Ouvidoria | Hexamedical"],
-    ["/materiais", "Materiais de apoio | Hexamedical"],
     ["/politica-de-privacidade", "Política de Privacidade | Hexamedical"],
     ["/termos", "Termos de Uso | Hexamedical"],
   ])("%s abre pela rota pública no sistema novo", async (url, title) => {
@@ -549,6 +527,7 @@ describe("institucional: rotas e limpeza", () => {
       "src/pages/EstruturaPage.tsx",
       "src/pages/Contato.tsx",
       "src/pages/MateriaisPage.tsx",
+      "src/pages/empresa/MateriaisPage.tsx",
       "src/pages/PrivacyPage.tsx",
       "src/pages/TermsPage.tsx",
       "src/pages/StaticPage.tsx",

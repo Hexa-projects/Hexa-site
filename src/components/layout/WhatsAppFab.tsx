@@ -1,5 +1,5 @@
 import { whatsappHref } from "@/data/home";
-import { WHATSAPP_MESSAGE } from "./MobileDock";
+import { useSite } from "./SiteContext";
 
 /** Marca oficial do WhatsApp (Simple Icons, CC0). */
 const WhatsAppLogo = () => (
@@ -9,17 +9,20 @@ const WhatsAppLogo = () => (
 );
 
 /** Botão fixo no canto inferior direito que abre a conversa no WhatsApp. Só fora do celular. */
-const WhatsAppFab = () => (
-  <a
-    className="wa-fab"
-    href={whatsappHref(WHATSAPP_MESSAGE)}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Conversar pelo WhatsApp"
-    title="Conversar pelo WhatsApp"
-  >
-    <WhatsAppLogo />
-  </a>
-);
+const WhatsAppFab = () => {
+  const site = useSite();
+  return (
+    <a
+      className="wa-fab"
+      href={whatsappHref(site.whatsappMessage)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Conversar pelo WhatsApp"
+      title="Conversar pelo WhatsApp"
+    >
+      <WhatsAppLogo />
+    </a>
+  );
+};
 
 export default WhatsAppFab;

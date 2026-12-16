@@ -4,7 +4,7 @@ import { publishedPosts } from "@/data/blog";
 export const SITE_URL = "https://www.hexamedical.com.br";
 
 /** Link canônico da rota: sem barra final, exceto a home. */
-export const canonicalUrl = (pathname: string) => `${SITE_URL}${pathname === "/" ? "/" : pathname.replace(/\/+$/, "")}`;
+export const canonicalUrl = (pathname: string, origin: string = SITE_URL) => `${origin}${pathname === "/" ? "/" : pathname.replace(/\/+$/, "")}`;
 
 export interface LegacyRedirect {
   source: string;
@@ -39,13 +39,15 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/bombas-injetoras", destination: "/solucoes/bombas-injetoras" },
   { source: "/mindray", destination: "/solucoes/radiografia-digital" },
   { source: "/hexai", destination: "/solucoes/hexai" },
-  { source: "/area-veterinaria", destination: "/solucoes/veterinaria" },
-  { source: "/area-veterinaria-hexamedical", destination: "/solucoes/veterinaria" },
+  { source: "/area-veterinaria", destination: "/vet" },
+  { source: "/area-veterinaria-hexamedical", destination: "/vet" },
   { source: "/manutencao-de-equipamentos", destination: "/servicos/manutencao" },
   { source: "/contratos-de-manutencao", destination: "/servicos/contratos" },
   { source: "/desinstalacao-e-instalacao-de-equipamentos", destination: "/servicos/instalacao" },
   { source: "/reparo-de-pecas-e-perifericos", destination: "/servicos/reparo" },
-  { source: "/apoio", destination: "/materiais" },
+  // Materiais de apoio saiu do site em 2026-12-16 (pedido do Lucas): os pedidos de material vão para o contato.
+  { source: "/apoio", destination: "/contato" },
+  { source: "/materiais", destination: "/contato" },
   { source: "/sobre", destination: "/empresa" },
   { source: "/estrutura", destination: "/empresa" },
   { source: "/conteudo", destination: "/blog" },
@@ -58,10 +60,25 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/solucoes/rm-g-scan", destination: "/solucoes/g-scan" },
   { source: "/solucoes/rm-magnifico-open", destination: "/solucoes/magnifico-open" },
   { source: "/solucoes/mindray", destination: "/solucoes/radiografia-digital" },
-  { source: "/solucoes/veterinario", destination: "/solucoes/veterinaria" },
-  // Vet-MR Grande: sem dados de fonte para uma página própria; a família veterinária fica em /solucoes/veterinaria.
-  { source: "/solucoes/vet-mr-grande", destination: "/solucoes/veterinaria" },
+  { source: "/solucoes/veterinario", destination: "/vet" },
+  { source: "/solucoes/vet-mr-grande", destination: "/vet" },
+  // A linha veterinária saiu de /solucoes e virou o site Hexamedical Vet (vet.hexamedical.com.br; fora do domínio, /vet).
+  { source: "/solucoes/veterinaria", destination: "/vet" },
+  { source: "/solucoes/ispace-1-5t-vet", destination: "/vet/ressonancia-magnetica/ispace-1-5t-vet" },
+  { source: "/solucoes/turbotom-1s-vet", destination: "/vet/tomografia/turbotom-1s-vet" },
+  { source: "/solucoes/turbotom-1s-lite-vet", destination: "/vet/tomografia/turbotom-1s-lite-vet" },
 ];
+
+/**
+ * Redirecionamentos por host, só no vercel.json (não valem para o app): no www, /vet e /vet/* vão para o domínio Vet.
+ * Não são permanentes até o domínio ser ligado e validado; depois de validado, viram permanentes.
+ * Duas entradas por host (www e sem www). O teste routes-redirects.test.ts confere o vercel.json contra esta lista.
+ */
+export const vetHostRedirects: { source: string; destination: string }[] = [
+  { source: "/vet", destination: "https://vet.hexamedical.com.br/" },
+  { source: "/vet/:path*", destination: "https://vet.hexamedical.com.br/:path*" },
+];
+export const vetRedirectHosts = ["www.hexamedical.com.br", "hexamedical.com.br"];
 
 /** Rotas públicas (sem barra final). O public/sitemap.xml lista exatamente estas rotas (src/test/seo.test.ts confere). */
 export const publicRoutes: string[] = [
@@ -76,11 +93,11 @@ export const publicRoutes: string[] = [
   "/solucoes/radiografia-digital",
   "/solucoes/densitometria",
   "/solucoes/hexai",
+  "/solucoes/swiftmr",
+  "/solucoes/jlk",
+  "/solucoes/radiobotics",
+  "/solucoes/vuno",
   "/solucoes/careverse",
-  "/solucoes/veterinaria",
-  "/solucoes/ispace-1-5t-vet",
-  "/solucoes/turbotom-1s-vet",
-  "/solucoes/turbotom-1s-lite-vet",
   "/servicos",
   "/servicos/manutencao",
   "/servicos/contratos",
@@ -89,7 +106,6 @@ export const publicRoutes: string[] = [
   "/empresa",
   "/contato",
   "/ouvidoria",
-  "/materiais",
   "/blog",
   ...publishedPosts.map((post) => `/blog/${post.slug}`),
   "/politica-de-privacidade",

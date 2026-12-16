@@ -1,6 +1,7 @@
 import { homeMedia, type MediaImage } from "@/data/homeMedia";
 import { triage, whatsappHref, type CompanyFact, type TriagePath } from "@/data/home";
 import type { PageCard } from "@/components/page/CardGrid";
+import { currentHostname, vetEntryHref } from "@/lib/site";
 
 /**
  * Conteúdo das páginas de Soluções (hub, linha de RM e produtos de RM).
@@ -23,7 +24,6 @@ import type { PageCard } from "@/components/page/CardGrid";
  */
 
 const RM_ROUTE = "/solucoes/ressonancia-magnetica";
-const VET_ROUTE = "/solucoes/veterinaria";
 
 const shot = (id: string, width: number, height: number, alt: string): MediaImage => ({
   src: `/media/home/showroom/${id}.webp`,
@@ -65,6 +65,7 @@ export const heroCutouts = {
   ispace: recorte(cutouts.ispace, 900, 720),
   turbotom: recorte(cutouts.turbotom, 844, 403),
   turbotomLite: recorte(cutouts.turbotomLite, 903, 580),
+  digieye: recorte(cutouts.digieye, 960, 612),
 };
 
 /** Caminhos de contato: o primeiro abre a conversa com a mensagem da página; manutenção e reparo seguem os da home. */
@@ -109,7 +110,7 @@ export const hub = {
       title: "Veterinária",
       meta: "Esaote e WDM",
       body: "Ressonância e tomografia para clínicas, hospitais e universidades veterinárias.",
-      href: "/solucoes/veterinaria",
+      href: vetEntryHref(currentHostname()),
       image: cutouts.vet,
       fill: true,
     },
@@ -283,6 +284,23 @@ export type ProductFamily = {
   cards: Record<string, PageCard>;
 };
 
+/** Folheto PDF da Hexamedical (comprimido por scripts/comprimir-folhetos.py), baixado pelo botão do hero. */
+export type Brochure = { href: string; sizeLabel: string };
+
+const brochure = (file: string, sizeLabel: string): Brochure => ({ href: `/media/folhetos/${file}.pdf`, sizeLabel });
+
+/** Tamanhos dos arquivos finais em public/media/folhetos (o teste folhetos.test.tsx confere). Os veterinários e o SwiftMR entram nas páginas Vet e HexAI. */
+export const brochures = {
+  "o-scan-smart": brochure("o-scan-smart", "1,5 MB"),
+  "s-scan-open": brochure("s-scan-open", "1,4 MB"),
+  "g-scan": brochure("g-scan-open", "1,7 MB"),
+  "magnifico-open": brochure("magnifico-open", "1,7 MB"),
+  "magnifico-vet": brochure("magnifico-vet", "2,5 MB"),
+  "o-scan-vet": brochure("o-scan-vet", "2,1 MB"),
+  "vet-mr-grande-elite": brochure("vet-mr-grande-elite", "1,7 MB"),
+  swiftmr: brochure("swiftmr", "0,7 MB"),
+} satisfies Record<string, Brochure>;
+
 export type ProductContent = {
   slug: string;
   name: string;
@@ -302,6 +320,8 @@ export type ProductContent = {
   specSource: string;
   faq: { q: string; a: string }[];
   whatsappText: string;
+  /** Folheto PDF do fabricante; sem ele o hero não mostra o botão. */
+  brochure?: Brochure;
   /** Slugs de `family.cards`. */
   related: string[];
 };
@@ -321,6 +341,7 @@ const rmFamily: ProductFamily = {
 export const products: Record<string, ProductContent> = {
   "o-scan-smart": {
     slug: "o-scan-smart",
+    brochure: brochures["o-scan-smart"],
     kind: "ressonância magnética Esaote",
     family: rmFamily,
     name: "O-scan SMART",
@@ -382,6 +403,7 @@ export const products: Record<string, ProductContent> = {
   },
   "s-scan-open": {
     slug: "s-scan-open",
+    brochure: brochures["s-scan-open"],
     kind: "ressonância magnética Esaote",
     family: rmFamily,
     name: "S-scan Open",
@@ -449,6 +471,7 @@ export const products: Record<string, ProductContent> = {
   },
   "g-scan": {
     slug: "g-scan",
+    brochure: brochures["g-scan"],
     kind: "ressonância magnética Esaote",
     family: rmFamily,
     name: "G-scan Open",
@@ -515,40 +538,44 @@ export const rmServicesMedia = homeMedia.stages.escolha;
 
 const asset = (src: string, width: number, height: number, alt: string): MediaImage => ({ src, width, height, alt });
 
-/** Cards dos três sistemas WDM: usados na linha veterinária e nos relacionados das páginas de produto. */
+/**
+ * Os três sistemas WDM do site Hexamedical Vet. Os endereços são relativos ao Vet ("/tomografia/..."):
+ * src/data/pages/vet.ts põe o prefixo do site (vazio no domínio Vet, /vet nos demais hosts).
+ */
 export const vetCards: Record<string, PageCard> = {
   "ispace-1-5t-vet": {
     title: "i_Space 1.5T-VET",
     meta: "Ressonância magnética · 1,5 T",
     body: "Ressonância veterinária para estudos de crânio, abdômen e sistema musculoesquelético.",
-    href: "/solucoes/ispace-1-5t-vet",
+    href: "/ressonancia-magnetica/ispace-1-5t-vet",
     image: cutouts.ispace,
   },
   "turbotom-1s-vet": {
     title: "TurboTom 1S-VET",
     meta: "Tomografia computadorizada",
     body: "Tomografia veterinária com aquisição rápida e recursos de reconstrução descritos pela WDM.",
-    href: "/solucoes/turbotom-1s-vet",
+    href: "/tomografia/turbotom-1s-vet",
     image: cutouts.turbotom,
   },
   "turbotom-1s-lite-vet": {
     title: "TurboTom 1S LITE VET",
     meta: "Tomografia computadorizada",
     body: "Tomografia veterinária com a configuração técnica definida por projeto.",
-    href: "/solucoes/turbotom-1s-lite-vet",
+    href: "/tomografia/turbotom-1s-lite-vet",
     image: cutouts.turbotomLite,
   },
 };
 
+/** Família de referência dos WDM (endereços relativos ao Vet); vet.ts a troca pela família de cada modalidade, com o prefixo do site. */
 const vetFamily: ProductFamily = {
-  label: "Veterinária",
-  href: VET_ROUTE,
-  compare: { label: "Ver a linha veterinária", href: VET_ROUTE },
+  label: "Ressonância Magnética",
+  href: "/ressonancia-magnetica",
+  compare: { label: "Ver as ressonâncias", href: "/ressonancia-magnetica" },
   relatedId: "outros-sistemas",
-  relatedTitle: "Outros sistemas WDM",
-  relatedIntro: "A linha veterinária reúne também a ressonância Esaote, com o O-scan Vet, o Magnifico Vet e o Vet-MR Grande.",
-  relatedLink: "Ver a linha veterinária",
-  contactLink: "Ver a linha veterinária",
+  relatedTitle: "Outros sistemas",
+  relatedIntro: "A Hexamedical Vet reúne ressonância Esaote e WDM e tomografia WDM.",
+  relatedLink: "Ver as ressonâncias",
+  contactLink: "Ver as ressonâncias",
   cards: vetCards,
 };
 
@@ -692,8 +719,8 @@ export const vetProducts: Record<string, ProductContent> = {
   },
 };
 
-/** Todas as páginas de produto, por slug: RM Esaote e modelos veterinários WDM. */
-export const productPages: Record<string, ProductContent> = { ...products, ...vetProducts };
+/** Páginas de produto de /solucoes/:slug: só as ressonâncias humanas. Os modelos veterinários vivem no site Vet (src/data/pages/vet.ts). */
+export const productPages: Record<string, ProductContent> = { ...products };
 
 /* ---------- Demais linhas ---------- */
 
@@ -705,6 +732,8 @@ export type LineSection = {
   media?: MediaImage;
   cards?: PageCard[];
   points?: string[];
+  /** Ficha técnica do fabricante, sempre com a fonte. */
+  specs?: { caption: string; source: string; rows: [string, string][] };
 };
 
 export type LineContent = {
@@ -722,6 +751,8 @@ export type LineContent = {
   hero?: MediaImage;
   /** Ação secundária do hero. */
   secondary: { label: string; href: string };
+  /** Folheto em PDF, baixado por um botão a mais no hero. */
+  brochure?: Brochure;
   sections: LineSection[];
   faq?: { q: string; a: string }[];
   whatsappText: string;
@@ -735,6 +766,60 @@ const injector = (title: string, body: string): PageCard => ({
   body,
   href: whatsappHref(`Olá! Quero receber a ficha técnica da injetora ${title}.`),
 });
+
+/** Imagens das páginas SwiftMR, JLK e Radiobotics e dos cards da HexAI. Capturas de tela dos folhetos de 2026-12-11 (ver public/media/home/SOURCES.md). */
+const swiftmrHero: MediaImage = {
+  src: "/media/home/showroom/hexai-comparativo.webp",
+  width: 1049,
+  height: 580,
+  alt: "O mesmo corte axial de coluna lombar em varredura acelerada, sem e com o SwiftMR: à direita, a imagem com menos ruído",
+  screen: true,
+};
+const jlkHero: MediaImage = {
+  src: "/media/hexai/jlk-mamografia-suspeito-alto.webp",
+  width: 1255,
+  height: 1736,
+  alt: "Mamografia nas incidências CC e MLO com o resultado do JBD-01K: mapa de calor sobre o achado, Confidence Score 0.93 e densidade mamária B",
+  screen: true,
+};
+const radioboticsHero: MediaImage = {
+  src: "/media/hexai/radiobotics-relatorio-resumo.webp",
+  width: 983,
+  height: 746,
+  alt: "Relatório visual do RBfracture com três radiografias de joelho: achados marcados em vermelho e a lista de fratura, luxação, derrame e lipohemartrose detectados ou não",
+  screen: true,
+};
+const vunoHero: MediaImage = {
+  src: "/media/hexai/vuno-interface.webp",
+  width: 1121,
+  height: 591,
+  alt: "Interface do VUNO Med-Chest X-Ray: lista de exames à esquerda, radiografia de tórax com um nódulo marcado em mapa de calor e a pontuação de anormalidade à direita",
+  screen: true,
+};
+const vunoPacs: MediaImage = {
+  src: "/media/hexai/vuno-pacs.webp",
+  width: 1093,
+  height: 613,
+  alt: "Resultado do VUNO Med-Chest X-Ray aberto no PACS: radiografia de tórax com opacidade intersticial marcada nos dois pulmões",
+  screen: true,
+};
+const careverseCard: MediaImage = {
+  src: "/media/careverse/coronary-cta.webp",
+  width: 640,
+  height: 360,
+  alt: "Tela Coronary CTA do Careverse com análise do grau de estenose na descendente anterior",
+};
+
+/** As cinco etapas da implantação do SwiftMR, na página da HexAI e na do SwiftMR. */
+const swiftmrSteps: PageCard[] = [
+  { title: "Vistoria de pré-instalação", meta: "Etapa 1", body: "Levantamento das necessidades do serviço, IP fixo e PACS." },
+  { title: "Instalação e conexão", meta: "Etapa 2", body: "Gateway (PC) instalado e ligado em rede à ressonância e ao PACS." },
+  { title: "Configuração do protocolo", meta: "Etapa 3", body: "Ajuste do protocolo de ressonância magnética." },
+  { title: "Otimização e personalização", meta: "Etapa 4", body: "Otimização de nitidez e redução de ruído na configuração." },
+  { title: "Monitoramento", meta: "Etapa 5", body: "Acompanhamento do uso e da satisfação da equipe." },
+];
+
+const SUPPORT_NOTE = "Ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.";
 
 export const lines: Record<string, LineContent> = {
   /** Nota Injetoras Medtron Accutron + lista de modelos do site atual (/bombas-injetoras/). */
@@ -810,6 +895,7 @@ export const lines: Record<string, LineContent> = {
       "Radiografia digital DRGEM com detector de painel plano, geradores de 32, 40 ou 52 kW e opções móveis para o leito e a UTI; placas DR Rayence e a linha Mindray.",
     eyebrow: "DRGEM · Rayence · Mindray",
     lead: "Sistemas DRGEM de radiografia digital direta para a sala de raio-X, o leito e a UTI, placas DR Rayence e a linha Mindray. A indicação começa pelo uso: sala fixa, leito e UTI ou projeto completo.",
+    hero: heroCutouts.digieye,
     secondary: { label: "Ver os sistemas DRGEM", href: "/solucoes/radiografia-digital#drgem" },
     sections: [
       {
@@ -889,27 +975,105 @@ export const lines: Record<string, LineContent> = {
     contactTitle: "Quero um sistema de radiografia digital",
   },
 
-  /** Nota Densitometria: só a descrição geral confirmada, sem modelo, ficha ou número. */
+  /**
+   * OsteoSys PRIMUS: fatos da página oficial do fabricante (osteosys.com/product/primus/, versão coreana, mais completa que a
+   * inglesa), consultada em 2026-12-16. Fotos reais do equipamento instalado num cliente (sala e console, sem identificar o local).
+   * Composição corporal (gordura e massa magra) fica fora até o CEO confirmar o software vendido (nota Densitometria do cérebro).
+   */
   densitometria: {
     slug: "densitometria",
     title: "Densitometria óssea",
     crumb: "Densitometria",
-    docTitle: "Densitometria óssea DXA",
+    docTitle: "Densitometria óssea DXA OsteoSys PRIMUS",
     description:
-      "Sistemas DXA de densitometria óssea, que medem a densidade mineral óssea e são essenciais no diagnóstico de osteoporose. Configuração com a equipe da Hexamedical.",
-    eyebrow: "Densitometria óssea · DXA",
-    lead: "Sistemas DXA que medem a densidade mineral óssea, essenciais no diagnóstico de osteoporose. A configuração é definida com a nossa equipe.",
-    secondary: { label: "Ver todas as soluções", href: "/solucoes" },
+      "Densitômetro DXA OsteoSys PRIMUS, de feixe em leque com detector de 16 canais, para medir a densidade mineral óssea no diagnóstico de osteoporose: coluna, fêmur, antebraço e corpo inteiro, com instalação e manutenção pela Hexamedical.",
+    eyebrow: "OsteoSys PRIMUS · DXA de feixe em leque",
+    lead: "O OsteoSys PRIMUS mede a densidade mineral óssea por DXA, exame essencial no diagnóstico de osteoporose. Coluna em cerca de 30 segundos, com resultados em T-score e Z-score e envio ao PACS.",
+    hero: asset("/media/densitometria/primus-sala.webp", 1150, 862, "Densitômetro ósseo OsteoSys PRIMUS instalado numa sala de exames"),
+    secondary: { label: "Ver a ficha técnica", href: "/solucoes/densitometria#ficha" },
     sections: [
       {
-        id: "configuracao",
-        title: "Configuração com a equipe",
+        id: "primus",
+        title: "OsteoSys PRIMUS",
         intro:
-          "Modelo, dados técnicos e configuração do sistema DXA são definidos com a equipe da Hexamedical, a partir dos exames que a sua clínica quer oferecer. Conte a sua rotina pelo WhatsApp e peça a configuração.",
+          "Densitômetro DXA de feixe em leque estreito, com detector de 16 canais, que mede a densidade mineral óssea da coluna ao corpo inteiro. A mesa é baixa, o que facilita a subida de pacientes idosos e de baixa estatura.",
+        media: asset("/media/densitometria/primus-console.webp", 960, 1280, "Console de comandos do densitômetro OsteoSys PRIMUS sobre a mesa de exame"),
+        points: [
+          "Coluna AP em cerca de 30 segundos e fêmur em cerca de 25 segundos",
+          "Reprodutibilidade de até 1,0% (coeficiente de variação)",
+          "Resultados em T-score e Z-score, com FRAX e relatório de evolução do paciente",
+          "Envio das imagens e dos resultados em DICOM para o PACS",
+        ],
+      },
+      {
+        id: "exames",
+        title: "Exames",
+        intro: "Tempos do fabricante, com variação de 2 segundos. No corpo inteiro, o tempo depende da altura do paciente.",
+        cards: [
+          { title: "Coluna", meta: "AP em 30 s", body: "Coluna AP e lateral, com avaliação de fratura vertebral (VFA)." },
+          { title: "Fêmur", meta: "25 s", body: "Fêmur e fêmur duplo, com análise do quadril." },
+          { title: "Antebraço", meta: "23 s", body: "Densidade mineral óssea do antebraço." },
+          { title: "Corpo inteiro", meta: "7 a 11 min", body: "Densidade mineral óssea de corpo inteiro: 7 minutos no modo ergonômico e 11 no padrão." },
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha técnica",
+        intro: "Dados de referência do fabricante. A configuração final é confirmada com a nossa equipe.",
+        specs: {
+          caption: "Ficha técnica do OsteoSys PRIMUS",
+          source: "página do PRIMUS no site da OsteoSys (osteosys.com/product/primus), consultada em 16/12/2026",
+          rows: [
+            ["Método", "DXA de feixe em leque estreito (narrow fan beam)"],
+            ["Detector", "16 canais"],
+            ["Exames", "Corpo inteiro, coluna AP, fêmur e fêmur duplo, antebraço, coluna lateral e VFA"],
+            ["Tempo de exame", "Coluna AP 30 s, fêmur 25 s e antebraço 23 s (± 2 s); corpo inteiro 7 min (ergonômico) ou 11 min (padrão)"],
+            ["Reprodutibilidade", "≤ 1,0% C.V."],
+            ["Resultados", "DMO, CMO, IMC, T-score, Z-score, área e análise do quadril"],
+            ["Software", "Ortopedia, pediatria, FRAX, mapa de cores, exame ergonômico, relatório de evolução, DICOM e PACS"],
+            ["Opcional", "TBS iNsight™"],
+            ["Área de varredura", "2020 × 580 mm (opcional 2020 × 620 mm)"],
+            ["Dimensões", "2784 × 1045 × 1258 mm (padrão) ou 2284 × 1045 × 1258 mm (SB)"],
+            ["Peso", "210 kg"],
+            ["Alimentação", "110 ou 220 VAC (± 10%)"],
+          ],
+        },
+      },
+      {
+        id: "instalacao",
+        title: "Instalação e manutenção",
+        intro: "A Hexamedical acompanha o densitômetro da sala ao suporte.",
+        points: [
+          "Projeto da sala antes da compra: área, rede elétrica e requisitos de instalação, conforme o fabricante",
+          "Instalação pela equipe técnica da Hexamedical",
+          "Manutenção preventiva e corretiva em todo o território nacional, avulsa ou por contrato",
+        ],
       },
     ],
-    whatsappText: "Olá! Quero saber a configuração de densitometria óssea DXA para a minha clínica.",
-    contactTitle: "Quero a configuração de densitometria",
+    faq: [
+      {
+        q: "Qual densitômetro a Hexamedical oferece?",
+        a: "O OsteoSys PRIMUS, um densitômetro DXA de feixe em leque estreito com detector de 16 canais, para densidade mineral óssea da coluna, do fêmur, do antebraço e do corpo inteiro.",
+      },
+      {
+        q: "Quanto tempo leva o exame?",
+        a: "Pelo fabricante, a coluna AP leva cerca de 30 segundos, o fêmur 25 e o antebraço 23, com variação de 2 segundos. O corpo inteiro leva de 7 a 11 minutos, conforme o modo e a altura do paciente.",
+      },
+      {
+        q: "O PRIMUS calcula o FRAX?",
+        a: "Sim. O software traz T-score, Z-score e FRAX. A interpretação do exame e o laudo seguem com o médico.",
+      },
+      {
+        q: "O exame vai para o meu PACS?",
+        a: "Sim. O PRIMUS envia as imagens e os resultados em DICOM para o PACS do serviço.",
+      },
+      {
+        q: "Que espaço e energia o equipamento precisa?",
+        a: "O PRIMUS mede 2784 × 1045 × 1258 mm na versão padrão (a SB tem 2284 mm de largura), pesa 210 kg e funciona em 110 ou 220 VAC. O layout da sala é confirmado no projeto com a nossa equipe.",
+      },
+    ],
+    whatsappText: "Olá! Quero saber mais sobre o densitômetro OsteoSys PRIMUS para a minha clínica.",
+    contactTitle: "Quero o densitômetro OsteoSys PRIMUS",
   },
 
   /** Nota IA VUNO HexAI + SwiftMR do site atual (/hexai/), sem percentual de produtividade e sem prometer resultado clínico. */
@@ -919,12 +1083,31 @@ export const lines: Record<string, LineContent> = {
     crumb: "HexAI",
     docTitle: "HexAI, inteligência artificial para diagnóstico por imagem",
     description:
-      "HexAI: SwiftMR, que acelera a aquisição dos exames de ressonância magnética em equipamentos de todas as marcas, e módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
-    eyebrow: "SwiftMR · VUNO · Inteligência artificial",
-    lead: "Inteligência artificial de apoio ao diagnóstico por imagem: o SwiftMR, que acelera a aquisição dos exames de ressonância magnética, e módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
-    hero: cutouts.hexai,
+      "HexAI: Careverse, SwiftMR, JLK JBD-01K e Radiobotics RBfracture, mais módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
+    eyebrow: "Careverse · SwiftMR · JLK · Radiobotics · VUNO",
+    lead: "Inteligência artificial de apoio ao diagnóstico por imagem: Careverse, SwiftMR para ressonância, JLK para mamografia e Radiobotics para raio-X, mais módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
+    /** Comparativo do site oficial (varredura-hexai.png) só com os dois cortes acelerados, sem os tempos: mostra a redução de ruído. */
+    hero: {
+      src: "/media/home/showroom/hexai-comparativo.webp",
+      width: 1049,
+      height: 580,
+      alt: "O mesmo corte axial de coluna lombar em varredura acelerada, sem e com o SwiftMR: à direita, a imagem com menos ruído",
+      screen: true,
+    },
     secondary: { label: "Ver a implantação", href: "/solucoes/hexai#implantacao" },
     sections: [
+      {
+        id: "solucoes",
+        title: "Soluções HexAI",
+        intro: "Cinco soluções de inteligência artificial, cada uma com a sua página.",
+        cards: [
+          { title: "Careverse", meta: "Cardiovascular e neurológica", body: "Plataforma de inteligência artificial para exames cardiovasculares e neurológicos.", href: "/solucoes/careverse", image: careverseCard },
+          { title: "SwiftMR", meta: "Ressonância magnética", body: "Acelera a aquisição dos exames em ressonâncias de todas as marcas e modelos.", href: "/solucoes/swiftmr", image: swiftmrHero },
+          { title: "JLK JBD-01K", meta: "Mamografia", body: "Apoio à leitura de mamografias, com percentual de probabilidade e densidade mamária.", href: "/solucoes/jlk", image: jlkHero },
+          { title: "Radiobotics RBfracture™", meta: "Raio-X musculoesquelético", body: "Apoio à detecção de fraturas, luxações e derrames articulares em radiografias.", href: "/solucoes/radiobotics", image: radioboticsHero },
+          { title: "VUNO", meta: "Tórax, cérebro e idade óssea", body: "Apoio à leitura do raio-X de tórax, com 8 achados anormais, e módulos para cérebro e idade óssea.", href: "/solucoes/vuno", image: vunoHero },
+        ],
+      },
       {
         id: "swiftmr",
         title: "SwiftMR na ressonância magnética",
@@ -940,18 +1123,12 @@ export const lines: Record<string, LineContent> = {
         id: "implantacao",
         title: "Implantação do SwiftMR",
         intro: "Cinco etapas, da vistoria ao acompanhamento do uso.",
-        cards: [
-          { title: "Vistoria de pré-instalação", meta: "Etapa 1", body: "Levantamento das necessidades do serviço, IP fixo e PACS." },
-          { title: "Instalação e conexão", meta: "Etapa 2", body: "Gateway (PC) instalado e ligado em rede à ressonância e ao PACS." },
-          { title: "Configuração do protocolo", meta: "Etapa 3", body: "Ajuste do protocolo de ressonância magnética." },
-          { title: "Otimização e personalização", meta: "Etapa 4", body: "Otimização de nitidez e redução de ruído na configuração." },
-          { title: "Monitoramento", meta: "Etapa 5", body: "Acompanhamento do uso e da satisfação da equipe." },
-        ],
+        cards: swiftmrSteps,
       },
       {
         id: "vuno",
         title: "Módulos VUNO",
-        intro: "Ferramentas de apoio à análise e ao fluxo de trabalho da equipe. A interpretação dos exames e o laudo seguem com o médico.",
+        intro: "Ferramentas de apoio à análise e ao fluxo de trabalho da equipe. A interpretação dos exames e o laudo seguem com o médico. Os detalhes estão na página da VUNO.",
         cards: [
           { title: "DeepBrain", meta: "Cérebro", body: "Análise de volume e atrofia cerebral, como apoio na avaliação de demência e Alzheimer." },
           {
@@ -981,81 +1158,416 @@ export const lines: Record<string, LineContent> = {
     contactTitle: "Quero conhecer a HexAI",
   },
 
-  /** Site atual (/area-veterinaria-hexamedical/), nota Linha Veterinária (fatos do Magnifico Vet e do O-Scan Vet) e src/data/wdm.ts. */
-  veterinaria: {
-    slug: "veterinaria",
-    title: "Ressonância e tomografia veterinária",
-    crumb: "Veterinária",
-    docTitle: "Ressonância e tomografia veterinária",
+  /** SwiftMR: fatos do folheto do SwiftMR (HexAI, 2026-12-11) e da seção swiftmr/implantacao da HexAI. Números do folheto sempre com "até". */
+  swiftmr: {
+    slug: "swiftmr",
+    title: "SwiftMR",
+    crumb: "SwiftMR",
+    docTitle: "SwiftMR, inteligência artificial para ressonância magnética",
     description:
-      "Ressonância magnética veterinária Esaote (Magnifico Vet, O-scan Vet e Equine, Vet-MR Grande) e ressonância e tomografia WDM para clínicas, hospitais e universidades veterinárias, com contato pela Hexamedical.",
-    eyebrow: "Esaote e WDM · Diagnóstico por imagem veterinário",
-    lead: "Ressonância magnética Esaote e ressonância e tomografia WDM para clínicas, hospitais e universidades veterinárias. O contato e a manutenção são com a Hexamedical.",
-    hero: { ...asset("/assets/hexa/magnifico-vet-2-recorte.webp", 1130, 829, "Ressonância veterinária Esaote Magnifico Vet"), cutout: true },
-    secondary: { label: "Ver os sistemas", href: "/solucoes/veterinaria#esaote" },
+      "SwiftMR, da HexAI: inteligência artificial que reduz o tempo de digitalização e melhora a qualidade da imagem na ressonância magnética, sem trocar o hardware e em equipamentos de todas as marcas e modelos.",
+    eyebrow: "HexAI · Ressonância magnética",
+    lead: "O SwiftMR é uma inteligência artificial que reduz o tempo de digitalização e melhora a qualidade da imagem da ressonância magnética, sem precisar trocar o hardware. É compatível com todas as marcas e modelos.",
+    hero: swiftmrHero,
+    secondary: { label: "Ver como se integra", href: "/solucoes/swiftmr#integracao" },
+    brochure: brochures.swiftmr,
     sections: [
       {
-        id: "esaote",
-        title: "Ressonância veterinária Esaote",
-        intro: "Sistemas para pequenos animais, equinos e animais de grande porte.",
+        id: "desafios",
+        title: "Desafios que o SwiftMR ataca",
+        intro: "Os quatro problemas da radiologia de hoje que o SwiftMR ataca.",
         cards: [
-          {
-            title: "Magnifico Vet",
-            meta: "RM aberta · cerca de 20 m²",
-            body: "Sistema aberto e sem criogenia, com protocolos e bobinas dedicados a animais de diferentes portes, MAR para artefatos de metal e microchips e instalação em cerca de 20 m².",
-            image: asset("/assets/hexa/magnifico-vet.webp", 941, 660, "Profissional prepara o paciente na mesa da ressonância Esaote Magnifico Vet"),
-            fill: true,
-          },
-          {
-            title: "O-scan Vet e Equine",
-            meta: "RM dedicada · 0,31 T",
-            body: "O O-scan Vet tem ímã permanente de 0,31 T, alimentação monofásica 220 V, cerca de 1 kVA e funciona sem líquidos criogênicos nem hélio. Atende gatos e cães de pequeno porte, exóticos como aves e extremidades de equinos, como casco, boleto e carpo.",
-            image: asset("/assets/hexa/oscan.webp", 600, 500, "Ressonância veterinária Esaote O-scan Equine"),
-          },
-          {
-            title: "Vet-MR Grande",
-            meta: "RM veterinária",
-            body: "Projetada com médicos veterinários, para animais de grande e pequeno porte. Configuração sob consulta com a nossa equipe.",
-            image: cutouts.vet,
-            fill: true,
-          },
+          { title: "Filas e atrasos", body: "Longos tempos de espera dificultam a entrega de cuidados de qualidade." },
+          { title: "Estresse do paciente", body: "Barulho e claustrofobia durante o exame levam a repetições e atrasos." },
+          { title: "Reembolso baixo", body: "Baixos reembolsos reduzem a lucratividade dos serviços de ressonância." },
+          { title: "Equipamento novo é caro", body: "Equipamentos novos exigem altos investimentos e adaptações físicas." },
         ],
       },
       {
-        id: "wdm",
-        title: "Ressonância e tomografia WDM",
-        intro: "Sistemas WDM para medicina veterinária, com contato pela Hexamedical.",
-        cards: Object.values(vetCards),
-      },
-      {
-        id: "manutencao",
-        title: "Manutenção e laboratório",
-        intro: "A Hexamedical também cuida da manutenção dos equipamentos veterinários.",
+        id: "o-que-faz",
+        title: "O que o SwiftMR faz",
+        intro: "Uma IA que reduz o tempo de aquisição e melhora a qualidade da imagem sem trocar o hardware.",
         points: [
-          "Manutenção em todo o território nacional, avulsa ou por contrato, com ou sem peças",
-          "Laboratório de eletrônica para bobinas, fontes, placas e periféricos",
+          "Redução de até 50% no tempo de exame, com mais conforto para o paciente",
+          "Aumento de até 40% na produtividade e no faturamento",
+          "Protocolos padronizados, que facilitam o uso por profissionais com diferentes níveis de experiência",
+          "Compatível com todas as marcas e modelos de ressonância magnética",
         ],
+      },
+      {
+        id: "integracao",
+        title: "Como se integra ao fluxo de trabalho",
+        intro: "Um gateway (PC) fica entre a ressonância e o PACS. As imagens DICOM anonimizadas vão para o processamento na nuvem do SwiftMR e voltam para o PACS. O radiologista continua no fluxo de sempre.",
+        points: [
+          "A imagem é processada e devolvida em menos de 2 minutos",
+          "A anonimização acontece no serviço: os dados do paciente não saem dele, e só os dados de pixel da imagem vão para o processamento",
+          "Limpeza automática dos dados após 24 horas",
+          "Compatível com GDPR e HIPAA",
+        ],
+      },
+      {
+        id: "implantacao",
+        title: "Implantação do SwiftMR",
+        intro: "Cinco etapas, da vistoria ao acompanhamento do uso.",
+        cards: swiftmrSteps,
       },
     ],
     faq: [
       {
-        q: "O O-scan Vet usa hélio?",
-        a: "Não. O O-scan Vet, de ímã permanente de 0,31 T, funciona sem líquidos criogênicos nem hélio, com alimentação monofásica 220 V e cerca de 1 kVA.",
+        q: "O SwiftMR funciona na minha ressonância?",
+        a: "O SwiftMR é compatível com todas as marcas e modelos de ressonância magnética. A vistoria de pré-instalação confere a rede, o IP fixo e o PACS do serviço.",
       },
       {
-        q: "Quanto espaço o Magnifico Vet precisa?",
-        a: "A instalação fica em cerca de 20 m². Layout e rede elétrica são confirmados no projeto da sala.",
+        q: "Preciso trocar o equipamento?",
+        a: "Não. A proposta do SwiftMR é reduzir o tempo de digitalização e melhorar a qualidade da imagem sem trocar o hardware.",
       },
       {
-        q: "Com quem eu falo sobre os sistemas WDM?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone, como para os sistemas Esaote.",
+        q: "As imagens vão para a nuvem?",
+        a: "Sim, anonimizadas. O gateway retira os dados do paciente antes do envio, só os dados de pixel são processados na nuvem do SwiftMR e há limpeza automática após 24 horas. A imagem volta ao PACS em menos de 2 minutos.",
       },
       {
-        q: "A Hexamedical faz a manutenção dos equipamentos veterinários?",
-        a: "Sim. Fazemos manutenção em todo o território nacional, avulsa ou por contrato, com ou sem peças, e temos laboratório de eletrônica para bobinas, fontes, placas e periféricos.",
+        q: "Como é o licenciamento?",
+        a: "Uma licença por equipamento de ressonância.",
       },
     ],
-    whatsappText: "Olá! Quero conhecer a linha veterinária da Hexamedical.",
-    contactTitle: "Quero um equipamento veterinário",
+    whatsappText: "Olá! Quero conhecer o SwiftMR para a ressonância do meu serviço.",
+    contactTitle: "Quero conhecer o SwiftMR",
+  },
+
+  /** JLK JBD-01K: folheto do JBD-01K (2026-12-11). O folheto não traz estudos nem números de acurácia. Só a JLK e a Hexamedical aparecem. */
+  jlk: {
+    slug: "jlk",
+    title: "JLK JBD-01K",
+    crumb: "JLK JBD-01K",
+    docTitle: "JLK JBD-01K, inteligência artificial para mamografia",
+    description:
+      "JLK JBD-01K, da HexAI: software de inteligência artificial que apoia o radiologista na mamografia, com percentual de probabilidade de nódulos e microcalcificações e avaliação automatizada da densidade mamária, instalado no próprio serviço.",
+    eyebrow: "HexAI · Mamografia",
+    lead: "O JBD-01K é o software de inteligência artificial da JLK para mamografia. Ele apoia o radiologista com o percentual de probabilidade de nódulos e microcalcificações e com a avaliação automatizada da densidade mamária.",
+    hero: jlkHero,
+    secondary: { label: "Ver a ficha", href: "/solucoes/jlk#ficha" },
+    sections: [
+      {
+        id: "analisa",
+        title: "O que o JBD-01K analisa",
+        intro: "A solução identifica e quantifica, de forma objetiva, o que merece atenção na mamografia.",
+        cards: [
+          { title: "Nódulos mamários", meta: "Percentual de probabilidade", body: "Identifica nódulos e informa o percentual de probabilidade de cada achado." },
+          { title: "Microcalcificações", meta: "Percentual de probabilidade", body: "Identifica microcalcificações e informa o percentual de probabilidade de cada achado." },
+          { title: "Densidade mamária", meta: "Avaliação automatizada", body: "Identifica a densidade da mama de forma automática e padronizada, útil nas mamas densas, em que as lesões são mais difíceis de detectar." },
+        ],
+      },
+      {
+        id: "relatorio",
+        title: "O relatório da análise",
+        intro:
+          "O relatório é simples e direto: indica suspeita ou ausência de lesão, com percentuais de probabilidade e níveis de suspeição. Os três cenários abaixo são capturas ilustrativas.",
+        cards: [
+          {
+            title: "Sem lesão identificada",
+            meta: "Exemplo ilustrativo",
+            body: "Normalidade mamográfica: Confidence Score 0.00 e nenhuma marcação nas imagens.",
+            image: { src: "/media/hexai/jlk-mamografia-normal.webp", width: 824, height: 1098, alt: "Mamografia sem achados no JBD-01K: Confidence Score 0.00 e nenhuma marcação" },
+          },
+          {
+            title: "Baixa probabilidade de lesão",
+            meta: "Exemplo ilustrativo",
+            body: "Mínima suspeição: Confidence Score 0.62, com o achado marcado em mapa de calor.",
+            image: { src: "/media/hexai/jlk-mamografia-suspeito-baixo.webp", width: 824, height: 1098, alt: "Mamografia com baixa probabilidade de lesão no JBD-01K: Confidence Score 0.62 e achado marcado em verde" },
+          },
+          {
+            title: "Alta probabilidade de lesão",
+            meta: "Exemplo ilustrativo",
+            body: "Achados sinalizados: Confidence Score 0.93, com os achados marcados em mapa de calor.",
+            image: { src: "/media/hexai/jlk-mamografia-suspeito-alto.webp", width: 1255, height: 1736, alt: "Mamografia com alta probabilidade de lesão no JBD-01K: Confidence Score 0.93 e achados marcados em vermelho" },
+          },
+        ],
+      },
+      {
+        id: "como-funciona",
+        title: "Como funciona",
+        intro: "O JBD-01K entra no fluxo que o serviço já tem.",
+        points: [
+          "Instalação local (on-premise), sem nuvem: o processamento fica dentro do serviço e as imagens não vão a servidores externos",
+          "Mais conformidade com as políticas de privacidade e com a LGPD",
+          "Durante o exame, o mamógrafo envia as imagens ao PACS e à IA ao mesmo tempo",
+          "A análise leva cerca de 5 minutos",
+          "O resultado volta ao PACS como imagem Secondary Capture, e o radiologista o vê no fluxo habitual, sem plataforma adicional",
+          SUPPORT_NOTE,
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha do JBD-01K",
+        intro: "Dados do fabricante.",
+        specs: {
+          caption: "Ficha do JLK JBD-01K",
+          source: "folheto do JBD-01K, da JLK",
+          rows: [
+            ["Fabricante", "JLK"],
+            ["Registro Anvisa", "81756780003"],
+            ["Exames", "Mamografia, nas incidências CC e MLO"],
+            ["Análise", "Nódulos mamários e microcalcificações, com percentual de probabilidade, e densidade mamária automatizada"],
+            ["Instalação", "Local (on-premise), sem nuvem"],
+            ["Integração", "PACS, com retorno da imagem em Secondary Capture"],
+            ["Tempo de análise", "Cerca de 5 minutos"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "O JBD-01K faz o laudo?",
+        a: "Não. É uma ferramenta de apoio ao radiologista. A interpretação dos exames e o laudo seguem com o médico.",
+      },
+      {
+        q: "As imagens saem do serviço?",
+        a: "Não. A instalação é local (on-premise), sem dependência de nuvem, e as imagens não são enviadas a servidores externos.",
+      },
+      {
+        q: "Onde o radiologista vê o resultado?",
+        a: "No PACS, no fluxo habitual. O sistema devolve ao PACS uma imagem Secondary Capture, sem plataformas adicionais.",
+      },
+      {
+        q: "Quanto tempo leva a análise?",
+        a: "Cerca de 5 minutos, a partir do envio das imagens pelo mamógrafo.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer o JLK JBD-01K para a mamografia do meu serviço.",
+    contactTitle: "Quero conhecer o JLK JBD-01K",
+  },
+
+  /** Radiobotics RBfracture™: folheto do RBfracture (2026-12-11). Números atribuídos ao fabricante; o 93%/91% do bloco principal fica de fora (o folheto não informa a base). */
+  radiobotics: {
+    slug: "radiobotics",
+    title: "Radiobotics RBfracture™",
+    crumb: "Radiobotics RBfracture",
+    docTitle: "Radiobotics RBfracture, inteligência artificial para raio-X",
+    description:
+      "Radiobotics RBfracture™, da HexAI: software de inteligência artificial que apoia a detecção de fraturas, luxações, derrames articulares e lipohemartrose em radiografias musculoesqueléticas de pacientes pediátricos e adultos.",
+    eyebrow: "HexAI · Raio-X musculoesquelético",
+    lead: "O RBfracture™ é um software de detecção e diagnóstico com IA que ajuda profissionais de saúde a encontrar achados relacionados a trauma na revisão de radiografias musculoesqueléticas, em pacientes pediátricos e adultos.",
+    hero: radioboticsHero,
+    secondary: { label: "Ver a ficha", href: "/solucoes/radiobotics#ficha" },
+    sections: [
+      {
+        id: "detecta",
+        title: "O que o RBfracture detecta",
+        intro: "Quatro tipos de achado, nas regiões que a Radiobotics informa.",
+        cards: [
+          {
+            title: "Fraturas",
+            meta: "Regiões",
+            body: "Quadril, pélvis, fêmur, joelho, tíbia, mão, pulso, dedos, cotovelo, úmero, pé, tornozelo, dedos dos pés, antebraço, ombro, costelas, coluna torácica e lombar.",
+          },
+          {
+            title: "Luxações",
+            meta: "Regiões",
+            body: "Ombro, cotovelo, pulso, mão e dedos, pélvis e quadris, joelho, tornozelo e pé e dedos dos pés.",
+          },
+          { title: "Derrames articulares", meta: "Regiões", body: "Joelhos e cotovelos." },
+          { title: "Lipohemartrose", meta: "Região", body: "Joelhos." },
+        ],
+      },
+      {
+        id: "resultados",
+        title: "Resultados das validações",
+        intro:
+          "Números de validações internas, segundo a Radiobotics, fabricante do software. Cada validação tem o seu próprio conjunto de casos, indicado em cada card.",
+        cards: [
+          {
+            title: "Fraturas de Jones",
+            meta: "Validação interna de 665 casos de pés",
+            body: "Sensibilidade de 100% e especificidade de 97% na detecção de todas as fraturas do 5º metatarso proximal.",
+          },
+          {
+            title: "Luxações",
+            meta: "Validação interna de 1.731 casos de luxação",
+            body: "Sensibilidade de 91% e especificidade de 99% em todas as partes do corpo suportadas.",
+          },
+          {
+            title: "Derrame articular no cotovelo",
+            meta: "Validação interna de 298 casos de cotovelo",
+            body: "Especificidade de 93% e sensibilidade de 93% na detecção de derrames articulares.",
+          },
+          {
+            title: "Lipohemartrose",
+            meta: "Validação interna de 365 casos de joelho",
+            body: "Sensibilidade de 93% e especificidade de 98% na detecção de lipohemartrose.",
+          },
+        ],
+      },
+      {
+        id: "estudo",
+        title: "Estudo com leitores",
+        intro:
+          "Estudo multi-leitor de R. Bachmann et al., sobre a detecção de fraturas traumáticas em radiografias do esqueleto apendicular por clínicos de emergência com apoio de IA. Segundo a Radiobotics, a redução geral de fraturas não detectadas foi de 29%, e o maior ganho ocorreu nas fraturas não óbvias. A tabela traz a média de fraturas não detectadas por grupo, com o intervalo entre colchetes.",
+        specs: {
+          caption: "Fraturas não detectadas por grupo de leitores, sem e com o auxílio da IA (estudo multi-leitor)",
+          source: "R. Bachmann et al., estudo multi-leitor, conforme o folheto do RBfracture",
+          rows: [
+            ["Todos os leitores", "Sem auxílio: 53,1 [26;89] · Com auxílio: 37,8 [20;60] · Redução: 29%"],
+            ["Residentes em radiologia", "Sem auxílio: 31,3 [26;41] · Com auxílio: 24,7 [20;32] · Redução: 21%"],
+            ["Residentes em ortopedia", "Sem auxílio: 65,3 [61;70] · Com auxílio: 42,7 [41;43] · Redução: 35%"],
+            ["Estagiários de emergência", "Sem auxílio: 47,8 [42;57] · Com auxílio: 32,2 [30;39] · Redução: 33%"],
+            ["Laudadores radiográficos", "Sem auxílio: 52,3 [41;74] · Com auxílio: 41,0 [31;59] · Redução: 22%"],
+            ["Enfermeiros de trauma avançado", "Sem auxílio: 79,0 [69;89] · Com auxílio: 56,5 [53;60] · Redução: 29%"],
+          ],
+        },
+      },
+      {
+        id: "recursos",
+        title: "Recursos",
+        intro: "O RBfracture integra-se aos fluxos de trabalho clínicos que o serviço já tem.",
+        media: {
+          src: "/media/hexai/radiobotics-quadril.webp",
+          width: 842,
+          height: 864,
+          alt: "Radiografia de quadril com a fratura marcada pelo RBfracture",
+          screen: true,
+        },
+        points: [
+          "Ponto vermelho: mostra rapidamente os achados relacionados a trauma, para laudos mais rápidos",
+          "Resumo visual do relatório, com cada tipo de achado detectado ou não detectado",
+          "Apoio a pacientes pediátricos e adultos",
+          "Integração local ou em nuvem: raio-X, PACS e estação de trabalho",
+          SUPPORT_NOTE,
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha do RBfracture™",
+        intro: "Dados do fabricante. As instruções de uso estão disponíveis mediante solicitação.",
+        specs: {
+          caption: "Ficha do Radiobotics RBfracture™",
+          source: "folheto do RBfracture, da Radiobotics",
+          rows: [
+            ["Fabricante", "Radiobotics"],
+            ["Marcação CE", "Classe IIa (MDR)"],
+            ["Registro Anvisa", "81464750151"],
+            ["Exame", "Radiografia (raio-X) musculoesquelética"],
+            ["Pacientes", "Pediátricos e adultos"],
+            ["Integração", "Local ou em nuvem: raio-X, PACS e estação de trabalho"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "O RBfracture faz o laudo?",
+        a: "Não. É uma ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.",
+      },
+      {
+        q: "De onde vêm os números de sensibilidade e especificidade?",
+        a: "De validações internas da Radiobotics, fabricante do software, com o número de casos de cada uma na página. O estudo multi-leitor é de R. Bachmann et al.",
+      },
+      {
+        q: "Funciona para crianças?",
+        a: "Sim. O RBfracture oferece suporte a pacientes pediátricos e adultos.",
+      },
+      {
+        q: "A instalação é no serviço ou na nuvem?",
+        a: "A integração pode ser local ou em nuvem, no fluxo raio-X, PACS e estação de trabalho.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer o Radiobotics RBfracture para o raio-X do meu serviço.",
+    contactTitle: "Quero conhecer o RBfracture",
+  },
+
+  /**
+   * VUNO: folheto do VUNO Med-Chest X-Ray (2026-12-11) e os módulos DeepBrain e BoneAge que a HexAI já listava.
+   * Ficam de fora os números sem base informada no folheto (94-98% de exatidão, 13% e 33% no tempo de leitura,
+   * mais de 80% no tempo de análise) e a imagem de outro fabricante que o folheto traz.
+   */
+  vuno: {
+    slug: "vuno",
+    title: "VUNO",
+    crumb: "VUNO",
+    docTitle: "VUNO, inteligência artificial para raio-X de tórax, cérebro e idade óssea",
+    description:
+      "VUNO, na HexAI: o VUNO Med-Chest X-Ray apoia a leitura do raio-X de tórax com 8 achados anormais, localização e pontuação, e os módulos DeepBrain e BoneAge apoiam a análise de cérebro e de idade óssea.",
+    eyebrow: "HexAI · Tórax, cérebro e idade óssea",
+    lead: "Inteligência artificial de apoio ao diagnóstico por imagem. O VUNO Med-Chest X-Ray sinaliza suspeitas de anormalidades no raio-X de tórax, com a localização e a pontuação de cada achado, e os módulos DeepBrain e BoneAge apoiam a análise de cérebro e de idade óssea.",
+    hero: vunoHero,
+    secondary: { label: "Ver os achados", href: "/solucoes/vuno#chest-x-ray" },
+    sections: [
+      {
+        id: "chest-x-ray",
+        title: "VUNO Med-Chest X-Ray",
+        intro:
+          "Sistema de suporte ao diagnóstico, baseado em IA, para anormalidades no raio-X de tórax. Ele detecta e sinaliza suspeitas de anormalidades torácicas indicativas de grandes doenças pulmonares e informa a localização e a pontuação de cada achado.",
+        cards: [
+          { title: "Nódulo/massa", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Pneumotórax", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Consolidação", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Tuberculose", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Derrame pleural", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Opacidade intersticial", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Cardiomegalia", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Pneumonia", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+        ],
+      },
+      {
+        id: "recursos",
+        title: "Recursos e integração",
+        intro: "O resultado aparece no PACS, no fluxo de leitura que o serviço já usa.",
+        media: vunoPacs,
+        points: [
+          "Localização do achado, pontuação da anormalidade e relatório de IA",
+          "Detecção de anomalias em até 60 segundos",
+          "Integração com o PACS",
+          "Serviço em nuvem, sem instalação adicional de servidor, ou incorporado ao aparelho de raio-X, sem acesso à internet",
+          "Segundo a VUNO, a ferramenta melhorou o desempenho de leitura de radiologistas torácicos, radiologistas gerais e residentes",
+          SUPPORT_NOTE,
+        ],
+      },
+      {
+        id: "modulos",
+        title: "Outros módulos VUNO",
+        intro: "Módulos de apoio à análise de cérebro e de idade óssea.",
+        cards: [
+          { title: "DeepBrain", meta: "Cérebro", body: "Análise de volume e atrofia cerebral, como apoio na avaliação de demência e Alzheimer." },
+          { title: "BoneAge", meta: "Idade óssea", body: "Avaliação automatizada da idade óssea." },
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha do VUNO Med-Chest X-Ray",
+        intro: "Dados do fabricante.",
+        specs: {
+          caption: "Ficha do VUNO Med-Chest X-Ray",
+          source: "folheto do VUNO Med-Chest X-Ray, da VUNO",
+          rows: [
+            ["Fabricante", "VUNO"],
+            ["Registro Anvisa", "82764710001"],
+            ["Exame", "Raio-X de tórax"],
+            ["Achados", "8: nódulo/massa, pneumotórax, consolidação, tuberculose, derrame pleural, opacidade intersticial, cardiomegalia e pneumonia"],
+            ["Resultado", "Localização, pontuação da anormalidade e relatório de IA"],
+            ["Tempo de detecção", "Até 60 segundos"],
+            ["Integração", "PACS; em nuvem ou incorporado ao aparelho de raio-X"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "O VUNO faz o laudo?",
+        a: "Não. É uma ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.",
+      },
+      {
+        q: "Preciso de um servidor novo?",
+        a: "Não necessariamente. O VUNO Med-Chest X-Ray funciona como serviço em nuvem, sem instalação adicional de servidor, ou incorporado ao aparelho de raio-X, sem acesso à internet.",
+      },
+      {
+        q: "Quais achados o Chest X-ray sinaliza?",
+        a: "Oito: nódulo/massa, pneumotórax, consolidação, tuberculose, derrame pleural, opacidade intersticial, cardiomegalia e pneumonia.",
+      },
+      {
+        q: "O VUNO tem registro na Anvisa?",
+        a: "O VUNO Med-Chest X-Ray tem o registro Anvisa 82764710001.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer a VUNO para o meu serviço de imagem.",
+    contactTitle: "Quero conhecer a VUNO",
   },
 };

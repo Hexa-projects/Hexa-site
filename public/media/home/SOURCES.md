@@ -58,8 +58,42 @@ Arquivos oficiais tirados dos sites de cada fabricante. Nenhum foi redesenhado n
 | `wdm.svg` | wandong.com.cn, `logo_btn.svg` vermelho |
 | `careverse.webp` | logo do próprio Careverse (`careverse-site/assets/careverse.png`) |
 
-A lista junta as marcas que a Hexamedical já citava com as parceiras exibidas no site da FutureMed (LG, JLK, OsteoSys, Radiobotics), por indicação do Lucas em 2026-12-14. Future AI e FutureVet ficaram de fora por serem marcas próprias da FutureMed.
+A lista junta as marcas que a Hexamedical já citava com parceiras comuns do grupo (LG, JLK, OsteoSys, Radiobotics), por indicação do Lucas em 2026-12-14. Marcas próprias de outras empresas do grupo ficaram de fora.
 
 ## Equipamentos recortados para o topo das páginas (`showroom/*-recorte.webp`, `assets/hexa/magnifico-vet-2-recorte.webp`, 2026-12-15)
 
 Versões com fundo transparente das mesmas fotos oficiais de produto (nenhum pixel do equipamento foi redesenhado). O fundo branco ligado às bordas da foto virou transparente, com a borda suavizada; nos casos com sombra ou reflexo no piso (i_Space 1.5T-VET, TurboTom 1S-VET e O-scan SMART), a faixa do piso usou também a máscara do modelo ISNet (`isnet-general-use`, do projeto rembg) e o reflexo abaixo da base do TurboTom 1S-VET foi cortado. Pedido do Lucas em 2026-12-15: "deixar só o contorno do equipamento".
+
+## Páginas internas (2026-12-16)
+
+| Arquivo | Origem | Tratamento |
+|---|---|---|
+| `showroom/hexai-comparativo.webp` | `wp-content/uploads/2026/04/varredura-hexai.png` | Só os painéis "Varredura acelerada" e "Varredura acelerada + SwiftMR", sem os tempos de exame, lado a lado em fundo preto, 1049 × 580 |
+| `showroom/digieye-350-recorte.webp` | `public/assets/esaote/mindray-digieye-350.png` (acervo do site oficial) | Recorte da transparência, 960 px |
+| `../densitometria/primus-sala.webp`, `primus-console.webp` | Fotos do OsteoSys PRIMUS instalado num cliente (pasta de marketing `densitometria-marcos`), sem nada que identifique o cliente ou o local | Recorte da sala sem a cadeira em primeiro plano; WebP |
+| `../servicos/magnifico-equipe.webp` | `public/assets/hexa/Hexamedical-imagens-site-1-1.png` (acervo do site oficial) | Recorte 4:3, 1000 × 750 |
+
+## HexAI (2026-12-16)
+
+Imagens das páginas do SwiftMR, JLK, Radiobotics e VUNO, em `../hexai/`. Origem: folhetos de 2026-12-11 (PDF), com as capturas de tela do software extraídas das páginas e convertidas para WebP (largura máxima de 1400 px). Nenhuma imagem traz marca de terceiros.
+
+| Arquivo | O que é |
+|---|---|
+| `jlk-mamografia-normal.webp`, `jlk-mamografia-suspeito-baixo.webp`, `jlk-mamografia-suspeito-alto.webp` | Capturas do JLK JBD-01K (incidências CC e MLO) nos três cenários ilustrativos: sem lesão, baixa e alta probabilidade |
+| `radiobotics-relatorio-resumo.webp` | Captura do relatório visual ("Summary Report") do RBfracture, com três radiografias de joelho |
+| `radiobotics-quadril.webp` | Radiografia de quadril com a fratura marcada pelo RBfracture |
+| `vuno-interface.webp`, `vuno-pacs.webp` | Capturas do VUNO Med-Chest X-Ray (folheto de 2026-12-11): a interface com um nódulo marcado e o resultado aberto no PACS. A imagem de outro fabricante que o folheto traz ficou de fora |
+
+O hero do SwiftMR reaproveita `showroom/hexai-comparativo.webp` (ver acima) e o card do Careverse na HexAI usa `../careverse/coronary-cta.webp`.
+
+## Hexamedical Vet (2026-12-16)
+
+Imagens do site Hexamedical Vet, em `../vet/`. Origem: folhetos Hexamedical de 2026-12-11 (PDF dos modelos Magnifico Vet, O-scan Vet e Vet-MR Grande Elite), com as fotos extraídas das páginas e convertidas para WebP (largura máxima de 1400 px). As fotos de cena (animais e profissional na sala) vêm dos folhetos: confirmar o direito de uso antes de publicar fora do site.
+
+| Arquivo | O que é |
+|---|---|
+| `magnifico-vet-main.webp`, `magnifico-vet-uso.webp` | Magnifico Vet isolado; profissional posicionando o animal na mesa |
+| `oscan-vet-main.webp`, `oscan-vet-mesa.webp`, `oscan-vet-cavalo.webp` | O-scan Vet isolado, com a mesa opcional, e o cavalo como paciente |
+| `grande-elite-main.webp`, `grande-elite-mesa.webp`, `grande-elite-cao.webp` | Vet-MR Grande Elite de frente, com a mesa estendida, e com o cão ao lado |
+
+Não usadas: as fotos `magnifico-vet-uso-cao` e `oscan-vet-gato` foram descartadas; a `oscan-vet-uso` não entrou por decisão de escolha de imagens.

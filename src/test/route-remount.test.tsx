@@ -57,12 +57,10 @@ const renderAt = (url: string) =>
     </HelmetProvider>,
   );
 
-/** Abre o menu de tela cheia e clica no link da página (os filhos já vêm visíveis, sem sanfona). */
-const goViaMenu = async (label: string) => {
+/** Clica no link da página no rodapé: o menu de 4 itens não lista mais serviços nem Raio-X, e o rodapé lista. */
+const goViaFooter = async (label: string) => {
   const user = userEvent.setup();
-  await user.click(screen.getByRole("button", { name: "Abrir menu" }));
-  const menu = screen.getByRole("dialog", { name: "Menu" });
-  await user.click(within(menu).getByRole("link", { name: label }));
+  await user.click(within(screen.getByRole("contentinfo")).getByRole("link", { name: label }));
 };
 
 const openFirstFaq = async (container: HTMLElement) => {
@@ -91,24 +89,24 @@ const expectFreshPage = async (container: HTMLElement, before: HTMLElement) => {
 };
 
 describe("páginas do mesmo componente montam de novo a cada endereço", () => {
-  it("de /servicos/manutencao para /servicos/contratos pelo menu de tela cheia", async () => {
+  it("de /servicos/manutencao para /servicos/contratos pelo rodapé", async () => {
     withMotion();
     const { container } = renderAt("/servicos/manutencao");
     await screen.findByRole("heading", { level: 1, name: /manuten/i }, { timeout: 5000 });
     await openFirstFaq(container);
     const before = container.querySelector<HTMLElement>(".page")!;
-    await goViaMenu("Contratos de manutenção");
+    await goViaFooter("Contratos de manutenção");
     await screen.findByRole("heading", { level: 1, name: /contrato/i }, { timeout: 5000 });
     await expectFreshPage(container, before);
   }, 15000);
 
-  it("de /solucoes/bombas-injetoras para /solucoes/radiografia-digital pelo menu de tela cheia", async () => {
+  it("de /solucoes/bombas-injetoras para /solucoes/radiografia-digital pelo rodapé", async () => {
     withMotion();
     const { container } = renderAt("/solucoes/bombas-injetoras");
     await screen.findByRole("heading", { level: 1, name: /injetora/i }, { timeout: 5000 });
     await openFirstFaq(container);
     const before = container.querySelector<HTMLElement>(".page")!;
-    await goViaMenu("Raio-X digital");
+    await goViaFooter("Raio-X digital");
     await screen.findByRole("heading", { level: 1, name: /radiografia/i }, { timeout: 5000 });
     await expectFreshPage(container, before);
   }, 15000);
