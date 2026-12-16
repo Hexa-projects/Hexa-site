@@ -65,6 +65,7 @@ export const heroCutouts = {
   ispace: recorte(cutouts.ispace, 900, 720),
   turbotom: recorte(cutouts.turbotom, 844, 403),
   turbotomLite: recorte(cutouts.turbotomLite, 903, 580),
+  digieye: recorte(cutouts.digieye, 960, 612),
 };
 
 /** Caminhos de contato: o primeiro abre a conversa com a mensagem da página; manutenção e reparo seguem os da home. */
@@ -705,6 +706,8 @@ export type LineSection = {
   media?: MediaImage;
   cards?: PageCard[];
   points?: string[];
+  /** Ficha técnica do fabricante, sempre com a fonte. */
+  specs?: { caption: string; source: string; rows: [string, string][] };
 };
 
 export type LineContent = {
@@ -810,6 +813,7 @@ export const lines: Record<string, LineContent> = {
       "Radiografia digital DRGEM com detector de painel plano, geradores de 32, 40 ou 52 kW e opções móveis para o leito e a UTI; placas DR Rayence e a linha Mindray.",
     eyebrow: "DRGEM · Rayence · Mindray",
     lead: "Sistemas DRGEM de radiografia digital direta para a sala de raio-X, o leito e a UTI, placas DR Rayence e a linha Mindray. A indicação começa pelo uso: sala fixa, leito e UTI ou projeto completo.",
+    hero: heroCutouts.digieye,
     secondary: { label: "Ver os sistemas DRGEM", href: "/solucoes/radiografia-digital#drgem" },
     sections: [
       {
@@ -889,27 +893,105 @@ export const lines: Record<string, LineContent> = {
     contactTitle: "Quero um sistema de radiografia digital",
   },
 
-  /** Nota Densitometria: só a descrição geral confirmada, sem modelo, ficha ou número. */
+  /**
+   * OsteoSys PRIMUS: fatos da página oficial do fabricante (osteosys.com/product/primus/, versão coreana, mais completa que a
+   * inglesa), consultada em 2026-12-16. Fotos reais do equipamento instalado num cliente (sala e console, sem identificar o local).
+   * Composição corporal (gordura e massa magra) fica fora até o CEO confirmar o software vendido (nota Densitometria do cérebro).
+   */
   densitometria: {
     slug: "densitometria",
     title: "Densitometria óssea",
     crumb: "Densitometria",
-    docTitle: "Densitometria óssea DXA",
+    docTitle: "Densitometria óssea DXA OsteoSys PRIMUS",
     description:
-      "Sistemas DXA de densitometria óssea, que medem a densidade mineral óssea e são essenciais no diagnóstico de osteoporose. Configuração com a equipe da Hexamedical.",
-    eyebrow: "Densitometria óssea · DXA",
-    lead: "Sistemas DXA que medem a densidade mineral óssea, essenciais no diagnóstico de osteoporose. A configuração é definida com a nossa equipe.",
-    secondary: { label: "Ver todas as soluções", href: "/solucoes" },
+      "Densitômetro DXA OsteoSys PRIMUS, de feixe em leque com detector de 16 canais, para medir a densidade mineral óssea no diagnóstico de osteoporose: coluna, fêmur, antebraço e corpo inteiro, com instalação e manutenção pela Hexamedical.",
+    eyebrow: "OsteoSys PRIMUS · DXA de feixe em leque",
+    lead: "O OsteoSys PRIMUS mede a densidade mineral óssea por DXA, exame essencial no diagnóstico de osteoporose. Coluna em cerca de 30 segundos, com resultados em T-score e Z-score e envio ao PACS.",
+    hero: asset("/media/densitometria/primus-sala.webp", 1150, 862, "Densitômetro ósseo OsteoSys PRIMUS instalado numa sala de exames"),
+    secondary: { label: "Ver a ficha técnica", href: "/solucoes/densitometria#ficha" },
     sections: [
       {
-        id: "configuracao",
-        title: "Configuração com a equipe",
+        id: "primus",
+        title: "OsteoSys PRIMUS",
         intro:
-          "Modelo, dados técnicos e configuração do sistema DXA são definidos com a equipe da Hexamedical, a partir dos exames que a sua clínica quer oferecer. Conte a sua rotina pelo WhatsApp e peça a configuração.",
+          "Densitômetro DXA de feixe em leque estreito, com detector de 16 canais, que mede a densidade mineral óssea da coluna ao corpo inteiro. A mesa é baixa, o que facilita a subida de pacientes idosos e de baixa estatura.",
+        media: asset("/media/densitometria/primus-console.webp", 960, 1280, "Console de comandos do densitômetro OsteoSys PRIMUS sobre a mesa de exame"),
+        points: [
+          "Coluna AP em cerca de 30 segundos e fêmur em cerca de 25 segundos",
+          "Reprodutibilidade de até 1,0% (coeficiente de variação)",
+          "Resultados em T-score e Z-score, com FRAX e relatório de evolução do paciente",
+          "Envio das imagens e dos resultados em DICOM para o PACS",
+        ],
+      },
+      {
+        id: "exames",
+        title: "Exames",
+        intro: "Tempos do fabricante, com variação de 2 segundos. No corpo inteiro, o tempo depende da altura do paciente.",
+        cards: [
+          { title: "Coluna", meta: "AP em 30 s", body: "Coluna AP e lateral, com avaliação de fratura vertebral (VFA)." },
+          { title: "Fêmur", meta: "25 s", body: "Fêmur e fêmur duplo, com análise do quadril." },
+          { title: "Antebraço", meta: "23 s", body: "Densidade mineral óssea do antebraço." },
+          { title: "Corpo inteiro", meta: "7 a 11 min", body: "Densidade mineral óssea de corpo inteiro: 7 minutos no modo ergonômico e 11 no padrão." },
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha técnica",
+        intro: "Dados de referência do fabricante. A configuração final é confirmada com a nossa equipe.",
+        specs: {
+          caption: "Ficha técnica do OsteoSys PRIMUS",
+          source: "página do PRIMUS no site da OsteoSys (osteosys.com/product/primus), consultada em 16/12/2026",
+          rows: [
+            ["Método", "DXA de feixe em leque estreito (narrow fan beam)"],
+            ["Detector", "16 canais"],
+            ["Exames", "Corpo inteiro, coluna AP, fêmur e fêmur duplo, antebraço, coluna lateral e VFA"],
+            ["Tempo de exame", "Coluna AP 30 s, fêmur 25 s e antebraço 23 s (± 2 s); corpo inteiro 7 min (ergonômico) ou 11 min (padrão)"],
+            ["Reprodutibilidade", "≤ 1,0% C.V."],
+            ["Resultados", "DMO, CMO, IMC, T-score, Z-score, área e análise do quadril"],
+            ["Software", "Ortopedia, pediatria, FRAX, mapa de cores, exame ergonômico, relatório de evolução, DICOM e PACS"],
+            ["Opcional", "TBS iNsight™"],
+            ["Área de varredura", "2020 × 580 mm (opcional 2020 × 620 mm)"],
+            ["Dimensões", "2784 × 1045 × 1258 mm (padrão) ou 2284 × 1045 × 1258 mm (SB)"],
+            ["Peso", "210 kg"],
+            ["Alimentação", "110 ou 220 VAC (± 10%)"],
+          ],
+        },
+      },
+      {
+        id: "instalacao",
+        title: "Instalação e manutenção",
+        intro: "A Hexamedical acompanha o densitômetro da sala ao suporte.",
+        points: [
+          "Projeto da sala antes da compra: área, rede elétrica e requisitos de instalação, conforme o fabricante",
+          "Instalação pela equipe técnica da Hexamedical",
+          "Manutenção preventiva e corretiva em todo o território nacional, avulsa ou por contrato",
+        ],
       },
     ],
-    whatsappText: "Olá! Quero saber a configuração de densitometria óssea DXA para a minha clínica.",
-    contactTitle: "Quero a configuração de densitometria",
+    faq: [
+      {
+        q: "Qual densitômetro a Hexamedical oferece?",
+        a: "O OsteoSys PRIMUS, um densitômetro DXA de feixe em leque estreito com detector de 16 canais, para densidade mineral óssea da coluna, do fêmur, do antebraço e do corpo inteiro.",
+      },
+      {
+        q: "Quanto tempo leva o exame?",
+        a: "Pelo fabricante, a coluna AP leva cerca de 30 segundos, o fêmur 25 e o antebraço 23, com variação de 2 segundos. O corpo inteiro leva de 7 a 11 minutos, conforme o modo e a altura do paciente.",
+      },
+      {
+        q: "O PRIMUS calcula o FRAX?",
+        a: "Sim. O software traz T-score, Z-score e FRAX. A interpretação do exame e o laudo seguem com o médico.",
+      },
+      {
+        q: "O exame vai para o meu PACS?",
+        a: "Sim. O PRIMUS envia as imagens e os resultados em DICOM para o PACS do serviço.",
+      },
+      {
+        q: "Que espaço e energia o equipamento precisa?",
+        a: "O PRIMUS mede 2784 × 1045 × 1258 mm na versão padrão (a SB tem 2284 mm de largura), pesa 210 kg e funciona em 110 ou 220 VAC. O layout da sala é confirmado no projeto com a nossa equipe.",
+      },
+    ],
+    whatsappText: "Olá! Quero saber mais sobre o densitômetro OsteoSys PRIMUS para a minha clínica.",
+    contactTitle: "Quero o densitômetro OsteoSys PRIMUS",
   },
 
   /** Nota IA VUNO HexAI + SwiftMR do site atual (/hexai/), sem percentual de produtividade e sem prometer resultado clínico. */
@@ -922,7 +1004,14 @@ export const lines: Record<string, LineContent> = {
       "HexAI: SwiftMR, que acelera a aquisição dos exames de ressonância magnética em equipamentos de todas as marcas, e módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
     eyebrow: "SwiftMR · VUNO · Inteligência artificial",
     lead: "Inteligência artificial de apoio ao diagnóstico por imagem: o SwiftMR, que acelera a aquisição dos exames de ressonância magnética, e módulos VUNO de apoio à análise de cérebro, tórax e idade óssea.",
-    hero: cutouts.hexai,
+    /** Comparativo do site oficial (varredura-hexai.png) só com os dois cortes acelerados, sem os tempos: mostra a redução de ruído. */
+    hero: {
+      src: "/media/home/showroom/hexai-comparativo.webp",
+      width: 1049,
+      height: 580,
+      alt: "O mesmo corte axial de coluna lombar em varredura acelerada, sem e com o SwiftMR: à direita, a imagem com menos ruído",
+      screen: true,
+    },
     secondary: { label: "Ver a implantação", href: "/solucoes/hexai#implantacao" },
     sections: [
       {

@@ -106,16 +106,38 @@ describe("linhas: radiografia digital", () => {
 });
 
 describe("linhas: densitometria", () => {
-  it("só a descrição DXA confirmada, sem modelo, ficha nem número", () => {
+  it("apresenta o OsteoSys PRIMUS com foto real, exames, ficha do fabricante e perguntas", () => {
     const { container } = renderAt("/solucoes/densitometria");
     expect(screen.getByRole("heading", { level: 1, name: /Densitometria/i })).toBeInTheDocument();
     const text = ownText(container);
     expect(text).toMatch(/DXA/);
     expect(text).toMatch(/densidade mineral óssea/i);
     expect(text).toMatch(/osteoporose/i);
-    expect(text).not.toMatch(/\d/);
-    expect(screen.queryByRole("table")).toBeNull();
+    expect(text).toMatch(/OsteoSys PRIMUS/);
+    // Foto real do equipamento no topo, sem cartela branca.
+    const hero = page(container).querySelector(".page-hero__media img");
+    expect(hero?.getAttribute("src")).toMatch(/densitometria\/primus-sala/);
+    // Exames com o tempo do fabricante.
+    const exams = screen.getByRole("region", { name: /Exames/ });
+    expect(within(exams).getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    expect(exams.textContent).toMatch(/30 s/);
+    // Ficha técnica com a fonte declarada.
+    const table = screen.getByRole("table", { name: /OsteoSys PRIMUS/ });
+    expect(table.textContent).toMatch(/16 canais/);
+    expect(table.textContent).toMatch(/≤ 1,0%/);
+    expect(page(container).textContent).toMatch(/Fonte: .*osteosys\.com/);
+    // Composição corporal fica fora até o CEO confirmar.
+    expect(text).not.toMatch(/composição corporal|gordura|massa magra/i);
+    expect(screen.getByRole("region", { name: "Perguntas frequentes" })).toBeInTheDocument();
     expect(whatsappLinks()).toContain(whatsappHref(lines.densitometria.whatsappText));
+  });
+});
+
+describe("linhas: radiografia digital", () => {
+  it("mostra o equipamento recortado no topo", () => {
+    const { container } = renderAt("/solucoes/radiografia-digital");
+    const figure = page(container).querySelector(".page-hero__media");
+    expect(figure?.className).toMatch(/page-hero__media--cutout/);
   });
 });
 
@@ -136,6 +158,13 @@ describe("linhas: HexAI", () => {
     expect(document.body.textContent).not.toMatch(/garant/i);
     expect(text).not.toMatch(/%/);
     expect(text).not.toMatch(/40/);
+  });
+
+  it("o topo mostra o mesmo corte sem e com SwiftMR, inteiro e sem cartela branca", () => {
+    const { container } = renderAt("/solucoes/hexai");
+    const figure = page(container).querySelector(".page-hero__media");
+    expect(figure?.className).toMatch(/page-hero__media--screen/);
+    expect(figure?.querySelector("img")?.getAttribute("src")).toMatch(/hexai-comparativo/);
   });
 });
 

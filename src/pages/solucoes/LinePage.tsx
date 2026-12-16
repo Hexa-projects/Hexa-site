@@ -4,6 +4,7 @@ import PageSection from "@/components/page/PageSection";
 import CardGrid from "@/components/page/CardGrid";
 import PointList from "@/components/page/PointList";
 import Faq from "@/components/page/Faq";
+import SpecTable from "@/components/page/SpecTable";
 import PageContact from "@/components/page/PageContact";
 import NotFound from "@/pages/NotFound";
 import { whatsappHref } from "@/data/home";
@@ -11,7 +12,7 @@ import { contactPaths, lines } from "@/data/pages/solutions";
 
 /**
  * Página de linha (injetoras, radiografia, densitometria, HexAI, veterinária), montada só com o kit e com `lines[slug]`.
- * Cada seção traz cards, pontos ou só o texto. Slug desconhecido mostra a 404 do sistema no próprio endereço.
+ * Cada seção traz cards, pontos, ficha técnica ou só o texto. Slug desconhecido mostra a 404 do sistema no próprio endereço.
  */
 const LinePage = ({ slug }: { slug: string }) => {
   const line = Object.prototype.hasOwnProperty.call(lines, slug) ? lines[slug] : undefined;
@@ -35,6 +36,7 @@ const LinePage = ({ slug }: { slug: string }) => {
       {line.sections.map((section) => (
         <PageSection key={section.id} id={section.id} title={section.title} intro={section.intro} media={section.media}>
           {section.cards ? <CardGrid items={section.cards} /> : section.points ? <PointList items={section.points} /> : null}
+          {section.specs && <SpecTable caption={section.specs.caption} source={section.specs.source} rows={section.specs.rows} />}
         </PageSection>
       ))}
 
