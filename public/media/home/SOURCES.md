@@ -32,7 +32,7 @@ Cenas geradas com IA (Higgsfield, modelo Nano Banana 2, 2k, 21:9). Em cada uma, 
 | `rm-*.webp` | `public/assets/hexa/magnifico-open.jpg` | Recorte 21:9 em 2400 e 1200 px; `-m` é o recorte 4:3 do lado do equipamento, 960 × 720 |
 | `raiox-*.webp` | `public/assets/esaote/mindray-digieye-350.png` | Idem |
 | `injetora-*.webp` | `public/assets/esaote/bombas-accutron-mr.png` (a ressonância ao fundo é genérica, criada pela IA) | Idem |
-| `hexai-*.webp` | `media/home/showroom/hexai.webp` (imagem real do SwiftMR, exibida nos monitores) | Idem |
+| `careverse-*.webp` | A cena da sala de laudo do antigo banner `hexai-*` (gerada com IA a partir de `media/home/showroom/hexai.webp`). Em 2026-12-16 as telas dos monitores foram trocadas pelas capturas oficiais do Careverse `../careverse/coronary-cta.webp` (tela principal) e `../careverse/plaque.webp` (monitor cortado à direita); mesma ressalva de direitos de `../careverse/SOURCES.md` | Idem, com as telas coladas nas mesmas áreas dos monitores |
 | `vet-*.webp` | `public/assets/wdm/` (renderização oficial do i_Space 1.5T-VET) | Idem |
 | `lab-*.webp` | Bobina de ressonância do acervo do laboratório | Idem |
 
