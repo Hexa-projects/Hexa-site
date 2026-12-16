@@ -70,10 +70,10 @@ describe("cabeçalho compacto", () => {
 });
 
 describe("política de privacidade", () => {
-  it("cita as duas páginas do Careverse que têm o formulário", async () => {
+  it("cita a página oficial do Careverse, que tem o formulário, e não a landing antiga", async () => {
     const { legalPages } = await import("@/data/pages/company");
     const text = JSON.stringify(legalPages.privacidade);
     expect(text).toContain("/solucoes/careverse");
-    expect(text).toContain("/lp/careverse/");
+    expect(text).not.toContain("/lp/careverse");
   });
 });

@@ -24,6 +24,8 @@ export interface LegacyRedirect {
  * Landings que continuam no projeto próprio da Vercel e são servidas aqui por encaminhamento (rewrite),
  * como no site atual. /lp/careverse/ tem o formulário que cria o card no Funil Hexa IA BR do HexaOS;
  * /lp/careverse/en/ redireciona para hexaimaging.com/careverse/ dentro da própria landing.
+ * Desde 2026-12-16 a raiz /lp/careverse redireciona para /solucoes/careverse (legacyRedirects); o encaminhamento
+ * continua servindo o endpoint do formulário (/lp/careverse/api/lead), a versão em inglês e os arquivos.
  * O vercel.json repete cada uma em "rewrites", antes do fallback do app (teste em routes-redirects.test.ts).
  */
 export const externalLandings: { path: string; origin: string }[] = [
@@ -67,6 +69,9 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/solucoes/ispace-1-5t-vet", destination: "/vet/ressonancia-magnetica/ispace-1-5t-vet" },
   { source: "/solucoes/turbotom-1s-vet", destination: "/vet/tomografia/turbotom-1s-vet" },
   { source: "/solucoes/turbotom-1s-lite-vet", destination: "/vet/tomografia/turbotom-1s-lite-vet" },
+  // Endereço oficial do Careverse desde 2026-12-16 (decisão do Lucas): /solucoes/careverse. Só a raiz da landing
+  // redireciona; /lp/careverse/api/lead (formulário), /lp/careverse/en e os arquivos seguem encaminhados (externalLandings).
+  { source: "/lp/careverse", destination: "/solucoes/careverse" },
 ];
 
 /**

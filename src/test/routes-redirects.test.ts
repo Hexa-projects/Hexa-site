@@ -156,8 +156,19 @@ describe("landing do Careverse servida pelo próprio projeto", () => {
       expect(deep, `${base}/:path*`).toBeGreaterThanOrEqual(0);
       expect(root).toBeLessThan(fallback);
       expect(deep).toBeLessThan(fallback);
-      expect(vercel.redirects.some((r) => r.source.startsWith(base)), base).toBe(false);
-      expect(legacyRedirects.some((r) => r.source.startsWith(base)), base).toBe(false);
+      // Só a raiz da landing redireciona (próximo teste); o resto (api/lead, en, assets) segue encaminhado.
+      const deepRedirects = vercel.redirects.filter((r) => r.source.startsWith(`${base}/`) && r.source !== `${base}/`);
+      expect(deepRedirects, base).toEqual([]);
+    }
+  });
+
+  it("/solucoes/careverse é o endereço oficial: a raiz da landing redireciona para ela, permanente (decisão de 2026-12-16)", () => {
+    expect(legacyRedirects).toContainEqual({ source: "/lp/careverse", destination: "/solucoes/careverse" });
+    for (const source of ["/lp/careverse", "/lp/careverse/"]) {
+      const entry = allHostsRedirects.find((r) => r.source === source);
+      expect(entry, source).toBeDefined();
+      expect(entry!.destination).toBe("/solucoes/careverse");
+      expect(entry!.permanent).toBe(true);
     }
   });
 });
