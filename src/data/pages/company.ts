@@ -131,8 +131,7 @@ export type LegalContent = {
 const controllerName = LEGAL_ENTITY_CNPJ ? `${LEGAL_ENTITY_NAME}, CNPJ ${LEGAL_ENTITY_CNPJ}` : LEGAL_ENTITY_NAME;
 
 const SITE_URL = "https://www.hexamedical.com.br";
-const CAREVERSE_LP_URL = `${SITE_URL}/lp/careverse/`;
-/** A mesma landing, com o mesmo formulário, também abre dentro do site desde 2026-12-16. */
+/** Página oficial do Careverse, com o formulário, desde 2026-12-16 (o endereço antigo /lp/careverse/ redireciona para ela). */
 const CAREVERSE_SITE_URL = `${SITE_URL}/solucoes/careverse`;
 
 const contactSection: LegalSection = {
@@ -154,7 +153,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
       {
         title: "Resumo",
         paragraphs: [
-          `Esta política vale para o site ${SITE_URL}, incluindo as páginas do Careverse em ${CAREVERSE_SITE_URL} e ${CAREVERSE_LP_URL}. Em poucas linhas:`,
+          `Esta política vale para o site ${SITE_URL}, incluindo a página do Careverse em ${CAREVERSE_SITE_URL}. Em poucas linhas:`,
         ],
         list: [
           "O site não usa cookies de análise, cookies de publicidade nem rastreadores.",
@@ -200,7 +199,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
       {
         title: "Formulário do Careverse",
         paragraphs: [
-          `As páginas ${CAREVERSE_SITE_URL} e ${CAREVERSE_LP_URL} têm o mesmo formulário para quem quer conhecer o Careverse. Os dados vão para o sistema interno de relacionamento com clientes da Hexamedical (HexaOS) e servem para a equipe comercial entrar em contato sobre o Careverse.`,
+          `A página ${CAREVERSE_SITE_URL} tem um formulário para quem quer conhecer o Careverse. Os dados vão para o sistema interno de relacionamento com clientes da Hexamedical (HexaOS) e servem para a equipe comercial entrar em contato sobre o Careverse.`,
           "Base legal do contato comercial: o seu consentimento, pedido no próprio formulário (art. 7º, I). Você pode revogar a qualquer momento, pela Ouvidoria ou por e-mail.",
           "Para limitar envios abusivos, guardamos um código derivado do endereço IP (hash), e não o IP. Base legal: legítimo interesse na segurança do formulário (art. 7º, IX).",
           "Os parâmetros de campanha mostram de qual anúncio ou link você veio. Eles são lidos do endereço da página; o site não instala pixels nem rastreadores de anúncio. O formulário coleta:",
@@ -290,7 +289,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
       {
         title: "Sobre estes termos",
         paragraphs: [
-          `Estes termos valem para o site ${SITE_URL}, mantido por ${controllerName}, incluindo as páginas do Careverse em ${CAREVERSE_SITE_URL} e ${CAREVERSE_LP_URL}.`,
+          `Estes termos valem para o site ${SITE_URL}, mantido por ${controllerName}, incluindo a página do Careverse em ${CAREVERSE_SITE_URL}.`,
           "O tratamento de dados pessoais está descrito na Política de Privacidade, que faz parte destes termos.",
         ],
       },

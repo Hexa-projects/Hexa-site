@@ -395,6 +395,16 @@
       "source": "/solucoes/turbotom-1s-lite-vet/",
       "destination": "/vet/tomografia/turbotom-1s-lite-vet",
       "permanent": true
+    },
+    {
+      "source": "/lp/careverse",
+      "destination": "/solucoes/careverse",
+      "permanent": true
+    },
+    {
+      "source": "/lp/careverse/",
+      "destination": "/solucoes/careverse",
+      "permanent": true
     }
   ]
 }

@@ -461,7 +461,8 @@ describe("páginas legais", () => {
     expect(text).toContain("Vercel");
     expect(text).toMatch(/ouvidoria/i);
     expect(text).toContain("HexaOS");
-    expect(text).toContain("https://www.hexamedical.com.br/lp/careverse/");
+    expect(text).toContain("https://www.hexamedical.com.br/solucoes/careverse");
+    expect(text).not.toContain("/lp/careverse");
     expect(text).toMatch(/hash/);
     expect(text).toMatch(/UTM, gclid e fbclid/);
     expect(text).toMatch(/WhatsApp/);
