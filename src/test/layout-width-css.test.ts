@@ -11,11 +11,17 @@ const rule = (source: string, selector: string) => {
 };
 
 describe("largura e tipografia", () => {
-  it("o conteúdo usa a tela inteira com um respiro lateral, alinhado ao cabeçalho", () => {
+  it("a margem lateral fica no meio termo da Futuremed (~96 px em 1440) e o conteúdo centraliza nas telas largas", () => {
     const tokens = css("tokens.css");
-    expect(tokens).toMatch(/--content-max:\s*160rem;/);
-    expect(tokens).toMatch(/--gutter:\s*clamp\(1rem,\s*3\.2vw,\s*4\.5rem\);/);
-    expect(rule(css("chrome.css"), ".site-header")).toMatch(/--header-gutter:\s*var\(--gutter\);/);
+    expect(tokens).toMatch(/--content-max:\s*110rem;/);
+    expect(tokens).toMatch(/--gutter:\s*clamp\(1\.25rem,\s*6\.6vw,\s*6rem\);/);
+    const chrome = css("chrome.css");
+    expect(rule(chrome, ".site-header")).toMatch(/--header-gutter:\s*var\(--gutter\);/);
+    // Logo e menu na mesma coluna do conteúdo: as faixas do topo também param em --content-max.
+    for (const inner of [".site-header__top-inner", ".site-header__bar-inner"]) {
+      expect(rule(chrome, inner), inner).toMatch(/max-width:\s*var\(--content-max\)/);
+      expect(rule(chrome, inner), inner).toMatch(/margin-inline:\s*auto/);
+    }
   });
 
   it("o texto corrido cresce um pouco nas telas largas", () => {

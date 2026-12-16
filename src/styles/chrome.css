@@ -32,6 +32,9 @@
   gap: var(--space-4);
   height: 100%;
   padding-inline: var(--header-gutter);
+  box-sizing: border-box;
+  max-width: var(--content-max);
+  margin-inline: auto;
 }
 
 .site-header__brand {
@@ -140,6 +143,9 @@
   gap: clamp(8px, 1vw, 14px);
   height: 100%;
   padding-inline: var(--header-gutter);
+  box-sizing: border-box;
+  max-width: var(--content-max);
+  margin-inline: auto;
 }
 
 .site-nav-item {
