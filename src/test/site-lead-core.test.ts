@@ -93,7 +93,8 @@ describe("regras do formulário de contato do site", () => {
       mensagem: "Ressonância parada desde ontem.",
       form_name: "site-contato",
       page_url: "https://www.hexamedical.com.br/contato?utm_source=google",
-      consentimento_lgpd: { version: SITE_LEAD_CONSENT_VERSION, at: "2026-12-16T15:00:00.000Z" },
+      consentimento_lgpd_versao: SITE_LEAD_CONSENT_VERSION,
+      consentimento_lgpd_em: "2026-12-16T15:00:00.000Z",
       utm_source: "google",
       utm_medium: "cpc",
       created_at: "2026-12-16T15:00:12.000Z",
@@ -107,10 +108,10 @@ describe("regras do formulário de contato do site", () => {
     const result = validateSiteLead(valid);
     if (!result.ok) throw new Error("deveria ser válido");
     expect(whatsappText(result.value)).toBe(
-      "Olá! Sou Maria Souza, da Clínica Exemplo. Assunto: Preciso de manutenção. Ressonância parada desde ontem. (Enviei meus dados pelo site.)",
+      "Olá! Sou Maria Souza (Clínica Exemplo). Assunto: Preciso de manutenção. Ressonância parada desde ontem. (Enviei meus dados pelo site.)",
     );
     expect(whatsappText({ ...result.value, message: "" })).toBe(
-      "Olá! Sou Maria Souza, da Clínica Exemplo. Assunto: Preciso de manutenção. (Enviei meus dados pelo site.)",
+      "Olá! Sou Maria Souza (Clínica Exemplo). Assunto: Preciso de manutenção. (Enviei meus dados pelo site.)",
     );
   });
 
@@ -123,10 +124,10 @@ describe("regras do formulário de contato do site", () => {
       contexto: "Quero a Magnifico Open",
     });
     expect(whatsappText(result.value)).toBe(
-      "Olá! Sou Maria Souza, da Clínica Exemplo. Assunto: Quero a Magnifico Open. (Enviei meus dados pelo site.)",
+      "Olá! Sou Maria Souza (Clínica Exemplo). Assunto: Quero a Magnifico Open. (Enviei meus dados pelo site.)",
     );
     expect(whatsappText(result.value, "Olá! Quero saber mais sobre o Magnifico Open.")).toBe(
-      "Olá! Quero saber mais sobre o Magnifico Open. Sou Maria Souza, da Clínica Exemplo. (Enviei meus dados pelo site.)",
+      "Olá! Quero saber mais sobre o Magnifico Open. Sou Maria Souza (Clínica Exemplo). (Enviei meus dados pelo site.)",
     );
     const same = validateSiteLead({ ...valid, topic: "Preciso de manutenção" });
     if (!same.ok) throw new Error("deveria ser válido");

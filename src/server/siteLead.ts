@@ -145,7 +145,9 @@ export function buildWebhookBody(lead: SiteLead, { site, now }: { site: "hexamed
     contexto: lead.topic,
     form_name: form,
     page_url: lead.pageUrl,
-    consentimento_lgpd: { version: lead.consentVersion, at: lead.consentAt },
+    // Campos simples: a ingestão do HexaOS só guarda valores escalares nos campos personalizados do card.
+    consentimento_lgpd_versao: lead.consentVersion,
+    consentimento_lgpd_em: lead.consentAt,
     utm_source: lead.utm.source,
     utm_medium: lead.utm.medium,
     utm_campaign: lead.utm.campaign,
@@ -164,8 +166,8 @@ export function whatsappText(lead: Pick<SiteLead, "name" | "company" | "subject"
   const message = lead.message.replace(/\s+/g, " ").trim();
   const subject = (lead.topic || SUBJECTS[lead.subject]).replace(/[.!?]+$/, "");
   const intro = opening?.trim()
-    ? [opening.trim(), `Sou ${lead.name}, da ${lead.company}.`]
-    : [`Olá! Sou ${lead.name}, da ${lead.company}.`, `Assunto: ${subject}.`];
+    ? [opening.trim(), `Sou ${lead.name} (${lead.company}).`]
+    : [`Olá! Sou ${lead.name} (${lead.company}).`, `Assunto: ${subject}.`];
   return [...intro, message, "(Enviei meus dados pelo site.)"].filter(Boolean).join(" ");
 }
 

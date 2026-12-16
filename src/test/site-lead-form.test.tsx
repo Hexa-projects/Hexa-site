@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import ContactTriage from "@/components/home/ContactTriage";
 import { triage, whatsappHref } from "@/data/home";
 import { SITE_LEAD_CONSENT_VERSION } from "@/server/siteLead";
@@ -41,6 +41,8 @@ const complete = (dialog: HTMLElement) => {
 };
 
 describe("formulário de contato da triagem", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("cada assunto abre o formulário com o assunto marcado, sem link direto para o WhatsApp", () => {
     setup();
     for (const path of triage) {
@@ -99,7 +101,7 @@ describe("formulário de contato da triagem", () => {
     expect(body.idempotency_key).toMatch(/^[0-9a-f-]{36}$/);
     expect(typeof body.elapsed_ms).toBe("number");
     expect(go).toHaveBeenCalledWith(
-      whatsappHref(`${triage[1].whatsappText} Sou Maria Souza, da Clínica Exemplo. Ressonância parada desde ontem. (Enviei meus dados pelo site.)`),
+      whatsappHref(`${triage[1].whatsappText} Sou Maria Souza (Clínica Exemplo). Ressonância parada desde ontem. (Enviei meus dados pelo site.)`),
     );
   });
 
@@ -158,6 +160,79 @@ describe("formulário de contato da triagem", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: /Seguir pelo WhatsApp/ }));
     await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("depois de gravar, fecha e limpa o formulário; o próximo envio é outro lead", async () => {
+    const { send, go } = setup();
+    let dialog = openFor("Quero um equipamento");
+    complete(dialog);
+    fireEvent.click(within(dialog).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+    dialog = openFor("Quero um equipamento");
+    expect(within(dialog).getByLabelText(/^Nome/)).toHaveValue("");
+    complete(dialog);
+    fireEvent.click(within(dialog).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(2));
+    const keys = send.mock.calls.map((call) => JSON.parse(String((call as [string, RequestInit])[1].body)).idempotency_key);
+    expect(new Set(keys).size).toBe(2);
+  });
+
+  it("se não gravou, mantém os dados e a chave: reenviar ao voltar do WhatsApp não duplica", async () => {
+    const fetchImpl = vi.fn(async () => new Response("{}", { status: 502 }));
+    const { go } = setup({ fetchImpl: fetchImpl as unknown as typeof fetch });
+    let dialog = openFor("Quero um equipamento");
+    complete(dialog);
+    fireEvent.click(within(dialog).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    dialog = openFor("Quero um equipamento");
+    expect(within(dialog).getByLabelText(/^Nome/)).toHaveValue("Maria Souza");
+    expect(within(dialog).getByRole("checkbox")).toBeChecked();
+    fireEvent.click(within(dialog).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(2));
+    const keys = fetchImpl.mock.calls.map((call) => JSON.parse(String((call as unknown as [string, RequestInit])[1].body)).idempotency_key);
+    expect(keys[0]).toBe(keys[1]);
+  });
+
+  it("reabrir por outro cartão não zera o tempo de preenchimento", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
+    const { send, go } = setup();
+    let dialog = openFor("Quero um equipamento");
+    complete(dialog);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Fechar" }));
+    now.mockReturnValue(1_060_000);
+    dialog = openFor("Preciso de manutenção");
+    now.mockReturnValue(1_061_000);
+    fireEvent.click(within(dialog).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(String((send.mock.calls[0] as [string, RequestInit])[1].body)).elapsed_ms).toBe(61_000);
+  });
+
+  it("fechar durante o envio não abre o WhatsApp", async () => {
+    let release: (value: Response) => void = () => {};
+    const fetchImpl = vi.fn(() => new Promise<Response>((resolve) => (release = resolve)));
+    const { go } = setup({ fetchImpl: fetchImpl as unknown as typeof fetch });
+    const dialog = openFor("Quero um equipamento");
+    complete(dialog);
+    fireEvent.click(within(dialog).getByRole("button", { name: /Contatar/ }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Fechar" }));
+    release(new Response("{}", { status: 200 }));
+    await waitFor(() => expect(fetchImpl).toHaveBeenCalledTimes(1));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(go).not.toHaveBeenCalled();
+  });
+
+  it("a página volta a rolar se a triagem sair da tela com o formulário aberto", () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <ContactTriage items={triage} leadOptions={{ hostname: "www.hexamedical.com.br", go: vi.fn() }} />
+      </MemoryRouter>,
+    );
+    openFor("Quero um equipamento");
+    expect(document.body.style.overflow).toBe("hidden");
+    unmount();
+    expect(document.body.style.overflow).toBe("");
   });
 
   it("fechar e abrir com outro assunto troca o assunto e mantém o que já foi digitado", () => {

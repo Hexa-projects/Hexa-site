@@ -105,7 +105,10 @@ const SiteLeadDialog = ({
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const key = useRef(newKey());
+  /** Início deste preenchimento: reabrir por outro cartão não zera, para não descartar um contato real como robô. */
   const openedAt = useRef(0);
+  /** Diálogo aberto agora; se fechar durante o envio, o WhatsApp não abre. */
+  const active = useRef(false);
   const sending = useRef(false);
   const [subject, setSubject] = useState<SubjectId>("comprar");
   const [errors, setErrors] = useState<Errors>({});
@@ -117,7 +120,8 @@ const SiteLeadDialog = ({
     if (!node || !topic) return;
     setSubject(topic.subject);
     setErrors({});
-    openedAt.current = Date.now();
+    if (!openedAt.current) openedAt.current = Date.now();
+    active.current = true;
     if (!node.open) {
       if (typeof node.showModal === "function") node.showModal();
       else node.setAttribute("open", "");
@@ -126,14 +130,31 @@ const SiteLeadDialog = ({
     form.current?.querySelector<HTMLInputElement>("input[name='name']")?.focus();
   }, [topic]);
 
-  const close = () => {
-    const node = dialog.current;
-    if (node?.open) {
-      if (typeof node.close === "function") node.close();
-      else node.removeAttribute("open");
-    }
+  /** Fechou (Fechar, Esc, clique fora, Voltar do Android ou fim do envio): a página volta a rolar e o cartão é solto. */
+  const closed = useRef(() => {});
+  closed.current = () => {
+    if (!active.current) return;
+    active.current = false;
     document.body.style.overflow = "";
     onClose();
+  };
+
+  // O evento nativo "close" cobre todos os jeitos de fechar; ao sair da página com o diálogo aberto, a rolagem volta.
+  useEffect(() => {
+    const node = dialog.current;
+    const onNativeClose = () => closed.current();
+    node?.addEventListener("close", onNativeClose);
+    return () => {
+      node?.removeEventListener("close", onNativeClose);
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  const close = () => {
+    const node = dialog.current;
+    if (node?.open && typeof node.close === "function") node.close();
+    else node?.removeAttribute("open");
+    closed.current();
   };
 
   const onBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
@@ -175,6 +196,7 @@ const SiteLeadDialog = ({
 
     sending.current = true;
     setBusy(true);
+    let saved = false;
     if (enabled && fetchImpl) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
@@ -199,8 +221,7 @@ const SiteLeadDialog = ({
           }),
           signal: controller.signal,
         });
-        // Gravou: o próximo contato nesta página é outro lead.
-        if (response.ok) key.current = newKey();
+        saved = response.ok;
       } catch {
         // Sem rede ou HexaOS lento: o WhatsApp abaixo garante o contato.
       } finally {
@@ -209,11 +230,21 @@ const SiteLeadDialog = ({
     }
     sending.current = false;
     setBusy(false);
+    // Fechou enquanto enviava: a pessoa desistiu, então o WhatsApp não abre.
+    if (!active.current) return;
+    if (saved) {
+      // Gravou: limpa o formulário e o próximo contato nesta página é outro lead. Se não gravou, os dados e a
+      // chave ficam: voltar do WhatsApp e reenviar não duplica o card.
+      key.current = newKey();
+      openedAt.current = 0;
+      form.current?.reset();
+    }
+    close();
     go(href);
   };
 
   return (
-    <dialog ref={dialog} className="lead-dialog" aria-labelledby={id("title")} onCancel={close} onClick={onBackdrop}>
+    <dialog ref={dialog} className="lead-dialog" aria-labelledby={id("title")} onClick={onBackdrop}>
       <div className="lead-dialog__head">
         <h2 id={id("title")}>Fale com a equipe</h2>
         <button type="button" className="lead-dialog__close" onClick={close}>
