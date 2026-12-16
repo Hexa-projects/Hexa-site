@@ -591,6 +591,11 @@ const CareversePage = () => {
               <CareverseLeadForm ref={form} onPrivacy={showPrivacy} />
             </div>
           </div>
+          {/* Ressalva do rodapé da landing: o rodapé daqui é o do site, então ela fica no fim do conteúdo. */}
+          <p className="cv-container cv-section-note">
+            Material institucional e de apoio comercial. Uso clínico conforme IFUs e status regulatório aplicável. A tecnologia apoia a avaliação; a
+            interpretação e a decisão clínica são médicas.
+          </p>
         </section>
 
         <dialog id="cv-privacy-dialog" ref={privacyDialog} aria-labelledby="cv-privacy-title" onClick={closeOnBackdrop}>

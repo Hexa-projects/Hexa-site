@@ -14,11 +14,15 @@ export type PageCard = {
   fill?: boolean;
 };
 
-/** Colunas no desktop para a linha fechar sem card sobrando (6 vira 3 + 3, 8 vira 4 + 4). 1 e 2 seguem a grade automática. */
+/**
+ * Colunas no desktop para a linha fechar sem card sobrando: 3 a 5 cards numa linha só, 6 e 9 em 3 colunas, 8 e 12 em 4.
+ * Quantidades que não fecham (1, 2, 7, 10, 11...) seguem a grade automática.
+ */
 function evenColumns(count: number): number | undefined {
-  if (count < 3) return undefined;
-  if (count <= 5) return count;
-  return count % 3 === 0 ? 3 : 4;
+  if (count >= 3 && count <= 5) return count;
+  if (count > 5 && count % 4 === 0) return 4;
+  if (count > 5 && count % 3 === 0) return 3;
+  return undefined;
 }
 
 /**

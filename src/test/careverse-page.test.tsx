@@ -99,6 +99,13 @@ describe("Careverse: a landing dentro do site", () => {
     expect(pageHeadings.map(decode)).toEqual(landingHeadings);
   });
 
+  it("mantém a ressalva regulatória do rodapé da landing", () => {
+    const { container } = renderPage();
+    const footer = /<div class="footer-bottom">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(landingHtml())?.[1];
+    expect(footer).toBeTruthy();
+    expect(normalize(landingRoot(container).textContent ?? "")).toContain(normalize(decode(footer!)));
+  });
+
   it("cita os mesmos estudos, com os mesmos links e na mesma ordem", () => {
     const { container } = renderPage();
     const evidence = landingRoot(container).querySelector("#evidencias") as HTMLElement;

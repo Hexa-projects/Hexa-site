@@ -26,9 +26,10 @@ describe("grade de cards sem card sobrando", () => {
     expect(cols(n)).toBe(expected);
   });
 
-  it("1 e 2 cards seguem a grade automática", () => {
-    expect(cols(1)).toBe("");
-    expect(cols(2)).toBe("");
+  it("quantidades que não fecham a linha (1, 2, 7, 10, 11) seguem a grade automática", () => {
+    for (const n of [1, 2, 7, 10, 11]) expect(cols(n), String(n)).toBe("");
+    expect(cols(9)).toBe("3");
+    expect(cols(12)).toBe("4");
   });
 
   it("o CSS usa o número de colunas só a partir de 1100 px", () => {

@@ -61,3 +61,19 @@ describe("Careverse dentro do site", () => {
     expect(tail).toMatch(/@media \(min-width: 768px\)\s*\{\s*\.cv-landing\.cv-landing \.cv-hero-bottom\s*\{\s*padding-right:\s*max\(0px, calc\(100px - var\(--gutter\)\)\)/);
   });
 });
+
+describe("cabeçalho compacto", () => {
+  it("abaixo de 1100 px o logo segue a mesma margem do conteúdo", () => {
+    const inner = rule(css("mobile-chrome.css"), ".site-header--mobile .site-header__inner");
+    expect(inner).toMatch(/padding:\s*0 max\(12px, calc\(var\(--gutter\) - 4px\)\) 0 var\(--gutter\);/);
+  });
+});
+
+describe("política de privacidade", () => {
+  it("cita as duas páginas do Careverse que têm o formulário", async () => {
+    const { legalPages } = await import("@/data/pages/company");
+    const text = JSON.stringify(legalPages.privacidade);
+    expect(text).toContain("/solucoes/careverse");
+    expect(text).toContain("/lp/careverse/");
+  });
+});
