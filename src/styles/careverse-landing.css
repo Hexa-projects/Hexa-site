@@ -43,6 +43,13 @@
 .cv-landing.cv-landing .cv-brand-cross {font:20px/1 "CV Manrope",Arial,sans-serif;color:var(--on-dark-tertiary);opacity:.8}
 .cv-landing.cv-landing .cv-hero {height:100svh;min-height:720px;max-height:1150px;position:relative;overflow:hidden;isolation:isolate;background:#07090c}
 .cv-landing.cv-landing .cv-hero-art {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-3;transform-origin:72% 48%}
+/* Batida do coração (mesmos tempos da HexaImaging, hexaimaging.css): pulso duplo a cada 1,05 s e brilho cobre junto. */
+.cv-landing.cv-landing .cv-hero-beat {position:absolute;inset:0;z-index:-3;transform-origin:68% 46%;animation:cv-heart-beat 1.05s cubic-bezier(.3,0,.3,1) infinite;will-change:transform}
+.cv-landing.cv-landing .cv-hero-beat .cv-hero-art {z-index:auto}
+.cv-landing.cv-landing .cv-hero-beat::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(38% 42% at 66% 46%,rgba(241,133,53,.34),transparent 70%);mix-blend-mode:screen;opacity:0;animation:cv-heart-glow 1.05s ease-out infinite}
+@keyframes cv-heart-beat {0%{transform:scale(1)}8%{transform:scale(1.022)}16%{transform:scale(1.004)}24%{transform:scale(1.014)}36%,100%{transform:scale(1)}}
+@keyframes cv-heart-glow {0%{opacity:0}8%{opacity:.6}16%{opacity:.18}24%{opacity:.42}42%,100%{opacity:0}}
+@media (max-width:850px) {.cv-landing.cv-landing .cv-hero-beat {transform-origin:66% 42%}}
 .cv-landing.cv-landing .cv-hero-shade {position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#07090cbb,transparent 74%),linear-gradient(0deg,#07090cee,transparent 50%)}
 .cv-landing.cv-landing .cv-hero-inner {height:100%;padding-top:155px;display:flex;flex-direction:column;justify-content:space-between}
 .cv-landing.cv-landing .cv-hero-label {font-size:var(--label);color:var(--on-dark-secondary);margin-bottom:14px}
@@ -429,6 +436,7 @@
 .cv-landing.cv-landing .cv-contact-form-panel input:focus, .cv-landing.cv-landing .cv-contact-form-panel select:focus {border-bottom-color:var(--action-on-light);outline:2px solid var(--focus-light);outline-offset:3px}
 @media (prefers-reduced-motion:reduce) {
   .cv-landing.cv-landing *, .cv-landing.cv-landing *::before, .cv-landing.cv-landing *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .cv-landing.cv-landing .cv-hero-beat, .cv-landing.cv-landing .cv-hero-beat::after {animation:none!important}
   .cv-landing.cv-landing .cv-hero-art, .cv-landing.cv-landing .cv-hero-copy h1, .cv-landing.cv-landing .cv-statement, .cv-landing.cv-landing .cv-inline-visual {transform:none!important;clip-path:none!important}
 }
 @media (min-width:1001px) {

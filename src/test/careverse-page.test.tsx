@@ -350,3 +350,17 @@ describe("Careverse: rota no site", () => {
     window.history.pushState({}, "", "/");
   });
 });
+
+describe("batida do coração no hero (como na HexaImaging, 2026-12-16)", () => {
+  it("o coração fica dentro de .cv-hero-beat, que bate e brilha em loop e para com movimento reduzido", () => {
+    const { container } = renderPage();
+    const art = landingRoot(container).querySelector(".cv-hero-art")!;
+    expect(art.parentElement).toHaveClass("cv-hero-beat");
+    const css = fs.readFileSync(path.join(process.cwd(), "src/styles/careverse-landing.css"), "utf8");
+    expect(css).toMatch(/@keyframes cv-heart-beat\s*\{0%\{transform:scale\(1\)\}8%\{transform:scale\(1\.022\)\}16%\{transform:scale\(1\.004\)\}24%\{transform:scale\(1\.014\)\}36%,100%\{transform:scale\(1\)\}\}/);
+    expect(css).toMatch(/\.cv-hero-beat \{[^}]*animation:cv-heart-beat 1\.05s cubic-bezier\(\.3,0,\.3,1\) infinite/);
+    expect(css).toMatch(/\.cv-hero-beat::after \{[^}]*animation:cv-heart-glow 1\.05s ease-out infinite/);
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion:reduce)"));
+    expect(reduced).toMatch(/\.cv-hero-beat[^{]*\{[^}]*animation:none/);
+  });
+});
