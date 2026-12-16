@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import { searchSite, type SearchHit } from "@/data/searchIndex";
 import { whatsappHref } from "@/data/home";
-import { WHATSAPP_MESSAGE } from "./MobileDock";
+import { useSite } from "./SiteContext";
 
 type Props = {
   query: string;
@@ -16,6 +16,7 @@ type Props = {
 const groups: SearchHit["group"][] = ["Equipamentos", "Serviços", "Páginas"];
 
 const SiteSearch = forwardRef<HTMLInputElement, Props>(({ query, onQueryChange, children, onNavigate }, ref) => {
+  const site = useSite();
   const trimmed = query.trim();
   const hits = trimmed ? searchSite(trimmed) : [];
 
@@ -40,7 +41,7 @@ const SiteSearch = forwardRef<HTMLInputElement, Props>(({ query, onQueryChange, 
       {trimmed && hits.length === 0 && (
         <p className="site-search__empty" role="status">
           Nada encontrado para “{trimmed}”.{" "}
-          <a href={whatsappHref(WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer">
+          <a href={whatsappHref(site.whatsappMessage)} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
         </p>

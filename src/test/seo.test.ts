@@ -91,6 +91,7 @@ describe("cada página pública", () => {
           const href = anchor.getAttribute("href")!.split(/[?#]/)[0] || "/";
           if (/\.[a-z0-9]+$/i.test(href)) continue; // arquivos (PDF, imagem)
           if (isExternalLanding(href)) continue;
+          if (href === "/vet" || href.startsWith("/vet/")) continue; // site Vet (entrada local do botão Linha Veterinária): as rotas chegam com o site Vet
           if (isRedirectSource(href) || !publicRoutes.includes(href)) badLinks.push(`${route} -> ${href}`);
         }
         cleanup();

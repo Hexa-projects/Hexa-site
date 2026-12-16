@@ -4,7 +4,7 @@ import { publishedPosts } from "@/data/blog";
 export const SITE_URL = "https://www.hexamedical.com.br";
 
 /** Link canônico da rota: sem barra final, exceto a home. */
-export const canonicalUrl = (pathname: string) => `${SITE_URL}${pathname === "/" ? "/" : pathname.replace(/\/+$/, "")}`;
+export const canonicalUrl = (pathname: string, origin: string = SITE_URL) => `${origin}${pathname === "/" ? "/" : pathname.replace(/\/+$/, "")}`;
 
 export interface LegacyRedirect {
   source: string;

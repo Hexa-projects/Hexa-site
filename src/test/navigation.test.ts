@@ -1,67 +1,74 @@
 import { describe, expect, it } from "vitest";
-import { footerNav, navigation } from "@/data/navigation";
+import { mainSite } from "@/components/layout/SiteContext";
+import { rmCards } from "@/data/pages/solutions";
 import { publicRoutes } from "@/data/routes";
 
-describe("navegação por especialidade", () => {
-  it("tem as 8 entradas, na ordem, com A Hexamedical primeiro", () => {
-    expect(navigation.map((item) => item.label)).toEqual([
-      "A Hexamedical",
-      "Ressonância magnética",
-      "Raio-X digital",
-      "Bombas injetoras",
-      "Densitometria",
-      "Inteligência artificial",
-      "Veterinária",
-      "Serviços",
-    ]);
+const PROD = "www.hexamedical.com.br";
+const navigation = mainSite(PROD).navigation;
+const footerNav = mainSite(PROD).footerNav;
+/** Rotas que as Tasks 3 e 4 criam: o link pode existir antes da página. */
+const LATER = ["/solucoes/swiftmr", "/solucoes/jlk", "/solucoes/radiobotics"];
+
+describe("navegação de 4 itens", () => {
+  it("tem A Hexamedical, Ressonância Magnética, HexAI e Linha Veterinária, nessa ordem", () => {
+    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Linha Veterinária"]);
   });
 
-  it("nenhuma entrada tem mais de 5 filhos", () => {
+  it("nenhuma entrada tem mais de 5 filhos e a Linha Veterinária é um botão sem lista", () => {
     for (const item of navigation) expect((item.children ?? []).length, item.label).toBeLessThanOrEqual(5);
+    const vet = navigation.at(-1)!;
+    expect(vet).toMatchObject({ external: true, variant: "button" });
+    expect(vet.children).toBeUndefined();
   });
 
-  it("raio-X, injetoras e densitometria não têm lista", () => {
-    for (const label of ["Raio-X digital", "Bombas injetoras", "Densitometria"]) {
-      expect(navigation.find((item) => item.label === label)!.children).toBeUndefined();
-    }
-  });
-
-  it("filhos com descrição onde o plano fixa", () => {
-    // Sem "Linha Esaote": levava à mesma página do rótulo "Ressonância magnética" e, nela, parecia não fazer nada.
-    const rm = navigation.find((item) => item.label === "Ressonância magnética")!;
+  it("filhos, rótulos, links, descrições e miniaturas do desenho", () => {
+    const company = navigation[0];
+    expect(company.href).toBe("/empresa");
+    expect(company.children!.map((c) => [c.label, c.href])).toEqual([
+      ["Sobre nós", "/empresa"],
+      ["Blog", "/blog"],
+      ["Contato", "/contato"],
+    ]);
+    const rm = navigation[1];
     expect(rm.href).toBe("/solucoes/ressonancia-magnetica");
     expect(rm.children!.map((c) => [c.label, c.href, c.description])).toEqual([
-      ["Magnifico Open", "/solucoes/magnifico-open", "Corpo inteiro"],
-      ["S-scan Open", "/solucoes/s-scan-open", "Musculoesquelética e coluna"],
       ["O-scan SMART", "/solucoes/o-scan-smart", "Membros superiores e inferiores"],
+      ["S-scan Open", "/solucoes/s-scan-open", "Musculoesquelética e coluna"],
       ["G-scan Open", "/solucoes/g-scan", "Inclinável, com e sem carga"],
+      ["Magnifico Open", "/solucoes/magnifico-open", "Corpo inteiro"],
     ]);
-    const ia = navigation.find((item) => item.label === "Inteligência artificial")!;
-    expect(ia.href).toBe("/solucoes/hexai");
-    expect(ia.children!.map((c) => [c.label, c.href, c.description])).toEqual([
-      ["HexAI", "/solucoes/hexai", "VUNO e SwiftMR"],
+    expect(rm.children!.map((c) => c.image)).toEqual([
+      rmCards["o-scan-smart"].image!.src,
+      rmCards["s-scan-open"].image!.src,
+      rmCards["g-scan"].image!.src,
+      rmCards["magnifico-open"].image!.src,
+    ]);
+    const hexai = navigation[2];
+    expect(hexai.href).toBe("/solucoes/hexai");
+    expect(hexai.children!.map((c) => [c.label, c.href, c.description])).toEqual([
       ["Careverse", "/solucoes/careverse", "Análise coronariana"],
-    ]);
-    const vet = navigation.find((item) => item.label === "Veterinária")!;
-    expect(vet.href).toBe("/solucoes/veterinaria");
-    // Sem "Linha veterinária": levava à mesma página do rótulo "Veterinária".
-    expect(vet.children!.map((c) => c.href)).toEqual([
-      "/solucoes/ispace-1-5t-vet",
-      "/solucoes/turbotom-1s-vet",
-      "/solucoes/turbotom-1s-lite-vet",
+      ["SwiftMR", "/solucoes/swiftmr", "Ressonância mais rápida"],
+      ["JLK", "/solucoes/jlk", "Mamografia"],
+      ["Radiobotics", "/solucoes/radiobotics", "Fraturas em raio-X"],
     ]);
   });
 
-  it("Ressonância e Veterinária não repetem no submenu a página do próprio rótulo", () => {
-    for (const label of ["Ressonância magnética", "Veterinária"]) {
-      const item = navigation.find((i) => i.label === label)!;
-      expect(item.children!.map((c) => c.href)).not.toContain(item.href);
+  it("a Ressonância não repete no submenu a página do próprio rótulo", () => {
+    const rm = navigation[1];
+    expect(rm.children!.map((c) => c.href)).not.toContain(rm.href);
+  });
+
+  it("a Ouvidoria não está no menu do topo", () => {
+    const all = navigation.flatMap((item) => [item, ...(item.children ?? [])]);
+    expect(all.some((item) => item.href === "/ouvidoria")).toBe(false);
+  });
+
+  it("todo href interno existe nas rotas públicas (menos as das próximas tarefas)", () => {
+    const links = [...navigation, ...footerNav.flatMap((g) => g.links)].flatMap((item) => [item, ...(item.children ?? [])]);
+    for (const item of links) {
+      if (item.external || LATER.includes(item.href)) continue;
+      expect(publicRoutes, item.href).toContain(item.href);
     }
-  });
-
-  it("todo href existe nas rotas públicas", () => {
-    const links = [...navigation, ...footerNav.flatMap((g) => g.links)].flatMap((item) => [item.href, ...(item.children ?? []).map((c) => c.href)]);
-    for (const href of links) expect(publicRoutes, href).toContain(href);
   });
 });
 
@@ -70,17 +77,29 @@ describe("rodapé", () => {
     expect(footerNav.map((g) => g.label)).toEqual(["Soluções", "Serviços", "A Hexamedical"]);
   });
 
-  it("Soluções lista as 6 especialidades e todas as soluções", () => {
+  it("Soluções lista as especialidades, a Linha veterinária (externa) e todas as soluções", () => {
     const sol = footerNav[0].links;
     expect(sol.map((l) => l.label)).toEqual([
       "Ressonância magnética",
       "Raio-X digital",
       "Bombas injetoras",
       "Densitometria",
-      "Inteligência artificial",
-      "Veterinária",
+      "HexAI",
+      "Careverse",
+      "Linha veterinária",
       "Todas as soluções",
     ]);
+    expect(sol.find((l) => l.label === "Linha veterinária")).toMatchObject({ href: "https://vet.hexamedical.com.br/", external: true });
     expect(sol.at(-1)!.href).toBe("/solucoes");
+  });
+
+  it("Serviços lista os quatro serviços e A Hexamedical tem a Ouvidoria", () => {
+    expect(footerNav[1].links.map((l) => l.label)).toEqual(["Manutenção", "Contratos de manutenção", "Instalação e desinstalação", "Reparo e laboratório"]);
+    expect(footerNav[2].links.map((l) => [l.label, l.href])).toEqual([
+      ["Sobre nós", "/empresa"],
+      ["Blog", "/blog"],
+      ["Ouvidoria", "/ouvidoria"],
+      ["Contato", "/contato"],
+    ]);
   });
 });

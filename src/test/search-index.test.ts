@@ -15,7 +15,7 @@ describe("busca do site", () => {
 
   it("acha a página geral da ressonância pelo nome da especialidade", () => {
     expect(searchSite("ressonancia")).toContainEqual(
-      expect.objectContaining({ group: "Páginas", title: "Ressonância magnética", href: "/solucoes/ressonancia-magnetica" }),
+      expect.objectContaining({ group: "Páginas", title: "Ressonância Magnética", href: "/solucoes/ressonancia-magnetica" }),
     );
   });
 
@@ -23,7 +23,7 @@ describe("busca do site", () => {
     expect(searchSite("ouvidoria")).toContainEqual(expect.objectContaining({ group: "Páginas", href: "/ouvidoria" }));
   });
 
-  it("acha as especialidades de primeiro nível sem filhos, sem repetir resultado", () => {
+  it("acha as páginas que só o rodapé lista, como a Densitometria, sem repetir resultado", () => {
     expect(searchSite("densitometria")).toContainEqual(
       expect.objectContaining({ title: "Densitometria", href: "/solucoes/densitometria" }),
     );

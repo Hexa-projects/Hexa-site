@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, Search } from "lucide-react";
-import { navigation } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import { whatsappHref } from "@/data/home";
 import { useCompactHeader } from "@/hooks/useCompactHeader";
 import { COMMERCIAL_EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/data/pages/company";
 import { OPEN_MENU_EVENT, openMobileMenu, type OpenMenuDetail } from "@/lib/mobileMenu";
 import MobileMenu from "./MobileMenu";
-import { WHATSAPP_MESSAGE } from "./MobileDock";
+import NavAnchor from "./NavAnchor";
+import SiteBrand from "./SiteBrand";
+import { sitePath, useSite } from "./SiteContext";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const Header = () => {
@@ -20,8 +21,10 @@ const Header = () => {
   const [menu, setMenu] = useState<{ search: boolean } | null>(null);
   const closeMenu = useCallback(() => setMenu(null), []);
   const location = useLocation();
-  // A home já tem a seção de contato: o CTA desliza até ela em vez de trocar de página.
-  const contactHref = location.pathname === "/" ? "/#contato" : "/contato";
+  const site = useSite();
+  const { navigation } = site;
+  // A home do site principal já tem a seção de contato: o CTA desliza até ela em vez de trocar de página.
+  const contactHref = site.id === "main" && location.pathname === "/" ? "/#contato" : sitePath(site, site.contactHref);
 
   useEffect(() => {
     setOpenDropdown(null);
@@ -64,16 +67,14 @@ const Header = () => {
       <>
         <header ref={header} className={cn("site-header", "site-header--mobile", scrolled && "is-scrolled")}>
           <div className="site-header__inner">
-            <Link to="/" className="site-header__brand" aria-label="Hexamedical, página inicial">
-              <img src="/assets/brand/hexamedical-logo.webp" alt="Hexamedical" width={108} height={28} className="site-header__logo" />
-            </Link>
+            <SiteBrand width={108} height={28} />
             <button type="button" className="mobile-ico" aria-label="Buscar" onClick={() => openMobileMenu({ search: true })}>
               <Search aria-hidden="true" />
             </button>
             <a
               className="mobile-ico mobile-ico--wa"
               aria-label="WhatsApp"
-              href={whatsappHref(WHATSAPP_MESSAGE)}
+              href={whatsappHref(site.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -98,15 +99,7 @@ const Header = () => {
       >
         <div className="site-header__top">
           <div className="site-header__top-inner">
-            <Link to="/" className="site-header__brand" aria-label="Hexamedical, página inicial">
-              <img
-                src="/assets/brand/hexamedical-logo.webp"
-                alt="Hexamedical"
-                width={176}
-                height={45}
-                className="site-header__logo"
-              />
-            </Link>
+            <SiteBrand width={176} height={45} />
 
             <div className="site-header__contacts">
               <a href={PHONE_TEL} className="site-header__contact">
@@ -114,7 +107,7 @@ const Header = () => {
                 <span>{PHONE_DISPLAY}</span>
               </a>
               <a
-                href={whatsappHref(WHATSAPP_MESSAGE)}
+                href={whatsappHref(site.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="site-header__contact"
@@ -162,27 +155,31 @@ const Header = () => {
                   }
                 }}
               >
-                <Link
-                  to={item.href}
+                <NavAnchor
+                  item={item}
                   aria-haspopup={item.children ? "true" : undefined}
                   aria-expanded={item.children ? openDropdown === item.label : undefined}
                   className={cn(
                     "site-nav-link",
-                    location.pathname.startsWith(item.href) && "site-nav-link--active",
+                    item.variant === "button" && "site-nav-link--button",
+                    !item.external && location.pathname.startsWith(item.href) && "site-nav-link--active",
                     item.children && openDropdown === item.label && "is-open",
                   )}
                 >
                   {item.label}
                   {item.children && <ChevronDown aria-hidden="true" />}
-                </Link>
+                </NavAnchor>
 
                 {item.children && openDropdown === item.label && (
                   <div className="site-nav-panel">
                     {item.children.map((child) => (
-                      <Link key={child.href} to={child.href} className="site-nav-panel__link">
-                        <span>{child.label}</span>
-                        {child.description && <small>{child.description}</small>}
-                      </Link>
+                      <NavAnchor key={child.href} item={child} className={cn("site-nav-panel__link", child.image && "site-nav-panel__link--thumb")}>
+                        {child.image && <img src={child.image} alt="" width={64} height={48} loading="lazy" className="site-nav-panel__thumb" />}
+                        <span className="site-nav-panel__text">
+                          <span>{child.label}</span>
+                          {child.description && <small>{child.description}</small>}
+                        </span>
+                      </NavAnchor>
                     ))}
                   </div>
                 )}

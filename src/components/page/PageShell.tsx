@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import { useSite } from "@/components/layout/SiteContext";
 import { usePageReveal } from "@/motion/usePageReveal";
 import { canonicalUrl } from "@/data/routes";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
@@ -28,6 +29,9 @@ const PageShell = ({
 }) => {
   const root = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
+  const site = useSite();
+  // O canônico é o caminho do próprio site: no Vet fora do domínio dele, o /vet da frente sai.
+  const sitePathname = site.basePath && pathname.startsWith(site.basePath) ? pathname.slice(site.basePath.length) || "/" : pathname;
   usePageReveal(root);
   const mobile = useMobileLayout();
 
@@ -36,7 +40,7 @@ const PageShell = ({
       <Helmet>
         <title>{`${title} | Hexamedical`}</title>
         <meta name="description" content={description} />
-        {canonical && <link rel="canonical" href={canonicalUrl(pathname)} />}
+        {canonical && <link rel="canonical" href={canonicalUrl(sitePathname, site.canonicalOrigin)} />}
       </Helmet>
       {mobile && <SectionTabs root={root} />}
       <div ref={root} className="page">

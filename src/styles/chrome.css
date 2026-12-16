@@ -39,6 +39,7 @@
 
 .site-header__brand {
   display: inline-flex;
+  align-items: center;
   width: fit-content;
   margin-right: auto;
 }
@@ -139,8 +140,8 @@
 .site-header__bar-inner {
   display: flex;
   align-items: stretch;
-  justify-content: space-between;
-  gap: clamp(8px, 1vw, 14px);
+  justify-content: flex-start;
+  gap: clamp(24px, 3.2vw, 48px);
   height: 100%;
   padding-inline: var(--header-gutter);
   box-sizing: border-box;
@@ -151,6 +152,11 @@
 .site-nav-item {
   position: relative;
   display: flex;
+}
+
+/* A Linha Veterinária (último item) fica na ponta direita da barra. */
+.site-nav-item:last-child {
+  margin-left: auto;
 }
 
 .site-nav-link {
@@ -195,15 +201,15 @@
   top: 100%;
   left: -14px;
   z-index: 2;
-  width: 320px;
+  width: 340px;
   padding: var(--space-2);
   border-radius: var(--radius-md);
   background: var(--white);
   box-shadow: 0 18px 40px rgba(17, 20, 22, 0.16);
 }
 
-/* As últimas entradas abrem o painel para dentro da tela. */
-.site-nav-item:nth-last-child(-n + 2) .site-nav-panel {
+/* A última entrada abre o painel para dentro da tela. */
+.site-nav-item:last-child .site-nav-panel {
   right: 0;
   left: auto;
 }
@@ -222,6 +228,29 @@
   transition: background-color var(--dur-quick) var(--ease-out);
 }
 
+/* Miniatura do modelo antes do texto (painel da Ressonância Magnética). */
+.site-nav-panel__link--thumb {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.site-nav-panel__thumb {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--sand-100);
+  object-fit: contain;
+}
+
+.site-nav-panel__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .site-nav-panel__link small {
   color: var(--ink-2);
   font-size: 0.875rem;
@@ -231,6 +260,37 @@
 .site-nav-panel__link:hover,
 .site-nav-panel__link:focus-visible {
   background: var(--wash);
+}
+
+/* Linha Veterinária: botão de contorno laranja na barra, sem lista nem chevron. */
+.site-header .site-nav-item .site-nav-link.site-nav-link--button {
+  box-sizing: border-box;
+  align-self: center;
+  min-height: 40px;
+  padding-inline: var(--space-4);
+  border: 1.5px solid var(--orange);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+}
+
+.site-header .site-nav-item .site-nav-link.site-nav-link--button:hover,
+.site-header .site-nav-item .site-nav-link.site-nav-link--button:focus-visible {
+  background: var(--wash);
+}
+
+/* Etiqueta pequena ao lado do logo (site Vet). */
+.site-header__tag {
+  align-self: center;
+  margin-left: 10px;
+  padding: 3px 8px;
+  border: 1.5px solid var(--orange);
+  border-radius: var(--radius-sm);
+  color: var(--orange-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ---------- Rodapé ---------- */

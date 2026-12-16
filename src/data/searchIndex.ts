@@ -1,6 +1,6 @@
 import type { MediaImage } from "./homeMedia";
 import { showroom, showroomFilters } from "./home";
-import { navigation } from "./navigation";
+import { footerNav, navigation } from "./navigation";
 import { serviceOrder, services } from "./pages/services";
 
 export type SearchGroup = "Equipamentos" | "Serviços" | "Páginas";
@@ -43,7 +43,7 @@ const known = new Set([...equipment, ...serviceEntries].map((entry) => entry.hre
 
 /** Especialidades e A Hexamedical do menu que não são já um equipamento ou serviço do índice. */
 const navPages: Entry[] = navigation
-  .filter((group) => group.label !== "Serviços")
+  .filter((group) => group.label !== "Serviços" && !group.external)
   .flatMap((group) =>
     group.children?.length
       ? [
@@ -67,9 +67,16 @@ const navPages: Entry[] = navigation
         : [{ group: "Páginas" as const, title: group.label, meta: "Especialidades", href: group.href, text: group.label }],
   );
 
+/** Páginas que só o rodapé lista (Raio-X digital, Bombas injetoras, Densitometria, Ouvidoria...): o menu do topo tem só 4 itens. */
+const footerPages: Entry[] = footerNav.flatMap((group) =>
+  group.links
+    .filter((link) => !link.external && !known.has(link.href))
+    .map((link) => ({ group: "Páginas" as const, title: link.label, meta: group.label, href: link.href, text: link.label })),
+);
+
 /** Sem repetir o mesmo destino dentro do grupo. */
 const seen = new Set<string>();
-const pages = navPages.filter((entry) => !seen.has(entry.href) && !!seen.add(entry.href));
+const pages = [...navPages, ...footerPages].filter((entry) => !seen.has(entry.href) && !!seen.add(entry.href));
 
 const index = [...equipment, ...serviceEntries, ...pages].map((entry) => ({ ...entry, text: normalize(`${entry.title} ${entry.meta} ${entry.text}`) }));
 

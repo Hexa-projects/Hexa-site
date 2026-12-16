@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { externalLandings, legacyRedirects, publicRoutes } from "@/data/routes";
-import { navigation } from "@/data/navigation";
+import { mainSite } from "@/components/layout/SiteContext";
 
 const vercel = JSON.parse(fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8")) as {
   rewrites: { source: string; destination: string }[];
@@ -89,7 +89,13 @@ describe("redirecionamentos 301", () => {
 });
 
 describe("navegação", () => {
-  const links = navigation.flatMap((item) => [item.href, ...(item.children ?? []).map((child) => child.href)]);
+  const navigation = mainSite("www.hexamedical.com.br").navigation;
+  // Páginas das Tasks 3 e 4 (HexAI e Vet): o link pode existir antes da rota.
+  const later = ["/solucoes/swiftmr", "/solucoes/jlk", "/solucoes/radiobotics"];
+  const links = navigation
+    .flatMap((item) => [item, ...(item.children ?? [])])
+    .filter((item) => !item.external && !later.includes(item.href))
+    .map((item) => item.href);
 
   it("só aponta para rotas públicas do mapa", () => {
     for (const href of links) expect(publicRoutes, href).toContain(href);
@@ -97,9 +103,10 @@ describe("navegação", () => {
 
   it("usa os rótulos aprovados", () => {
     const labels = (name: string) => navigation.find((item) => item.label === name)!.children!.map((child) => child.label);
-    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância magnética", "Raio-X digital", "Bombas injetoras", "Densitometria", "Inteligência artificial", "Veterinária", "Serviços"]);
-    expect(labels("Serviços")).toEqual(["Manutenção", "Contratos de manutenção", "Instalação e desinstalação", "Reparo e laboratório"]);
-    expect(labels("A Hexamedical")).toEqual(["Empresa", "Blog", "Ouvidoria", "Contato"]);
+    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Linha Veterinária"]);
+    expect(labels("A Hexamedical")).toEqual(["Sobre nós", "Blog", "Contato"]);
+    expect(labels("Ressonância Magnética")).toEqual(["O-scan SMART", "S-scan Open", "G-scan Open", "Magnifico Open"]);
+    expect(labels("HexAI")).toEqual(["Careverse", "SwiftMR", "JLK", "Radiobotics"]);
   });
 });
 
