@@ -23,7 +23,11 @@ export const LEGAL_ENTITY_CNPJ = "";
 export const COMMERCIAL_EMAIL = "comercial@hexamedical.com.br";
 export const OPENING_HOURS = "segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado";
 
-export const LEGAL_NOTICE = "Atualizada em 11 de dezembro de 2026.";
+/** Data da última mudança de cada página legal (a política ganhou o formulário de contato em 2026-12-16). */
+export const LEGAL_NOTICE: Record<"privacidade" | "termos", string> = {
+  privacidade: "Atualizada em 16 de dezembro de 2026.",
+  termos: "Atualizada em 11 de dezembro de 2026.",
+};
 
 /* ---------- /empresa ---------- */
 
@@ -156,7 +160,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
         ],
         list: [
           "O site não usa cookies de análise, cookies de publicidade nem rastreadores.",
-          "Além dos registros técnicos de acesso da hospedagem, só coletamos dados em dois formulários: o da Ouvidoria e o do Careverse.",
+          "Além dos registros técnicos de acesso da hospedagem, só coletamos dados em três formulários: o de contato, o da Ouvidoria e o do Careverse.",
           "Os dados dos formulários vão para o sistema interno da Hexamedical e não são vendidos.",
           "Não envie dados de pacientes, exames ou informações clínicas pelos formulários.",
           "Você pode pedir acesso, correção, exclusão e outros direitos pela Ouvidoria.",
@@ -175,6 +179,20 @@ export const legalPages: Record<LegalKind, LegalContent> = {
           "O site não usa cookies de análise nem de publicidade. Também não usa Google Analytics, Meta Pixel ou outros rastreadores de navegação. Por isso não há banner de cookies; se isso mudar, esta política será atualizada antes.",
           "O site é hospedado na Vercel. Como em qualquer site, o provedor registra dados técnicos de cada acesso, como o endereço IP, a data e a hora.",
           "Esses registros servem para a segurança e a operação do site e para cumprir o Marco Civil da Internet (Lei 12.965/2014). Base legal: cumprimento de obrigação legal e legítimo interesse (art. 7º, II e IX, da LGPD).",
+        ],
+      },
+      {
+        title: "Formulário de contato",
+        paragraphs: [
+          "Os botões \"Falar com a equipe\" do bloco de contato abrem um formulário curto. Os dados vão para o sistema interno de relacionamento com clientes da Hexamedical (HexaOS) e servem para a equipe comercial ou técnica responder ao seu pedido, inclusive pelo WhatsApp.",
+          "Depois do envio, o WhatsApp abre com um resumo do que você preencheu. Esse resumo só chega à Hexamedical se você enviar a mensagem por lá.",
+          "Base legal: o seu consentimento, pedido no próprio formulário (art. 7º, I). Você pode revogar a qualquer momento, pela Ouvidoria ou por e-mail. Não escreva dados de pacientes na mensagem. O formulário coleta:",
+        ],
+        list: [
+          "Nome, WhatsApp, e-mail e empresa ou instituição",
+          "Assunto e mensagem, se você escrever",
+          "O registro do seu consentimento, com a data e a hora do aceite",
+          "A página de origem e os parâmetros de campanha do link que você usou (UTM)",
         ],
       },
       {
@@ -216,7 +234,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
       {
         title: "WhatsApp e e-mail",
         paragraphs: [
-          "Os botões de WhatsApp abrem o aplicativo ou o site do WhatsApp com uma mensagem pronta. Nada chega à Hexamedical até você enviar a mensagem por lá, e a conversa segue as regras desse serviço externo.",
+          "Os atalhos de WhatsApp do topo, do botão flutuante e dos canais de contato abrem o aplicativo ou o site do WhatsApp com uma mensagem pronta. Nada chega à Hexamedical até você enviar a mensagem por lá, e a conversa segue as regras desse serviço externo.",
           "O e-mail aparece como texto. O atalho de escrever abre o aplicativo de e-mail do seu aparelho.",
         ],
       },
@@ -229,7 +247,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
         ],
         list: [
           "Vercel: hospedagem do site e registros técnicos de acesso",
-          "Supabase: hospedagem do HexaOS, onde ficam as manifestações da Ouvidoria e os contatos do Careverse",
+          "Supabase: hospedagem do HexaOS, onde ficam as manifestações da Ouvidoria e os contatos do formulário de contato e do Careverse",
           "Serviço de e-mail usado para enviar o protocolo e as respostas",
           "Autoridades públicas, quando a lei ou uma ordem judicial exigir",
         ],
@@ -240,6 +258,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
         list: [
           "Registros técnicos de acesso: pelo prazo do provedor de hospedagem e pelo prazo exigido pelo Marco Civil da Internet (art. 15), quando aplicável.",
           "Manifestações da Ouvidoria: pelo tempo necessário para apurar e responder e, depois, pelo prazo exigido por obrigações legais ou para defesa em processos.",
+          "Contatos do formulário de contato: enquanto houver relação comercial ou interesse no contato, até você revogar o consentimento ou pedir a exclusão.",
           "Contatos do Careverse: enquanto houver relação comercial ou interesse no contato, até você revogar o consentimento ou pedir a exclusão.",
           "Código derivado do IP (hash) e dados do navegador: guardados junto com o registro do contato, pelo mesmo prazo, para a segurança do formulário.",
         ],

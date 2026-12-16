@@ -11,7 +11,7 @@ const LegalPage = ({ kind }: { kind: LegalKind }) => {
   const content = legalPages[kind];
   return (
     <PageShell title={content.docTitle} description={content.description}>
-      <PageHero tone="light" title={content.title} lead={content.lead} crumbs={[{ label: "Início", href: "/" }, { label: content.title }]} eyebrow={LEGAL_NOTICE} />
+      <PageHero tone="light" title={content.title} lead={content.lead} crumbs={[{ label: "Início", href: "/" }, { label: content.title }]} eyebrow={LEGAL_NOTICE[kind]} />
 
       {content.sections.map((section) => (
         <PageSection key={section.title} title={section.title}>
