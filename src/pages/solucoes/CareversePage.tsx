@@ -175,17 +175,20 @@ const CareversePage = () => {
     <PageShell title={careverse.title} description={careverse.description}>
       <div ref={root} className="cv-landing" onClick={onAnchor}>
         <section id="inicio" className="cv-hero" aria-labelledby="cv-hero-title">
-          <img
-            className="cv-hero-art"
-            src={media.heart1536}
-            srcSet={`${media.heart768} 768w, ${media.heart1536} 1536w`}
-            sizes="(max-width: 850px) 160vw, 100vw"
-            alt="Ilustração conceitual de um coração em azul e cobre"
-            width={1536}
-            height={1024}
-            // React 18 não conhece `fetchPriority`; o atributo vai em minúsculas.
-            {...({ fetchpriority: "high" } as Record<string, string>)}
-          />
+          {/* Batida do coração, como na HexaImaging: o invólucro pulsa e o GSAP segue mexendo só na imagem (rolagem). */}
+          <div className="cv-hero-beat">
+            <img
+              className="cv-hero-art"
+              src={media.heart1536}
+              srcSet={`${media.heart768} 768w, ${media.heart1536} 1536w`}
+              sizes="(max-width: 850px) 160vw, 100vw"
+              alt="Ilustração conceitual de um coração em azul e cobre"
+              width={1536}
+              height={1024}
+              // React 18 não conhece `fetchPriority`; o atributo vai em minúsculas.
+              {...({ fetchpriority: "high" } as Record<string, string>)}
+            />
+          </div>
           <div className="cv-hero-shade" aria-hidden="true" />
           <div className="cv-container cv-hero-inner">
             <div className="cv-hero-copy">
