@@ -264,3 +264,19 @@ describe("serviços: rotas e limpeza", () => {
     expect(ownText(container)).not.toMatch(/leva as peças/i);
   });
 });
+
+describe("serviços: fotos reais", () => {
+  it("nenhuma página de serviço usa as fotos de banco de imagens (capacete de obra e aperto de mãos)", async () => {
+    const { services, serviceHub } = await import("@/data/pages/services");
+    const stock = /Contrato-de-manutencoes|etapa-manutencao/;
+    for (const service of Object.values(services)) expect(service.hero.src, service.title).not.toMatch(stock);
+    expect(serviceHub.heroMedia.src).not.toMatch(stock);
+  });
+
+  it("o topo do hub usa foto com pelo menos 1000 px de largura e as quatro páginas têm fotos diferentes", async () => {
+    const { services, serviceHub } = await import("@/data/pages/services");
+    expect(serviceHub.heroMedia.width).toBeGreaterThanOrEqual(1000);
+    const srcs = Object.values(services).map((service) => service.hero.src);
+    expect(new Set([...srcs, serviceHub.heroMedia.src]).size).toBe(srcs.length + 1);
+  });
+});

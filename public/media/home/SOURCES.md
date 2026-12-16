@@ -63,3 +63,12 @@ A lista junta as marcas que a Hexamedical já citava com as parceiras exibidas n
 ## Equipamentos recortados para o topo das páginas (`showroom/*-recorte.webp`, `assets/hexa/magnifico-vet-2-recorte.webp`, 2026-12-15)
 
 Versões com fundo transparente das mesmas fotos oficiais de produto (nenhum pixel do equipamento foi redesenhado). O fundo branco ligado às bordas da foto virou transparente, com a borda suavizada; nos casos com sombra ou reflexo no piso (i_Space 1.5T-VET, TurboTom 1S-VET e O-scan SMART), a faixa do piso usou também a máscara do modelo ISNet (`isnet-general-use`, do projeto rembg) e o reflexo abaixo da base do TurboTom 1S-VET foi cortado. Pedido do Lucas em 2026-12-15: "deixar só o contorno do equipamento".
+
+## Páginas internas (2026-12-16)
+
+| Arquivo | Origem | Tratamento |
+|---|---|---|
+| `showroom/hexai-comparativo.webp` | `wp-content/uploads/2026/04/varredura-hexai.png` | Só os painéis "Varredura acelerada" e "Varredura acelerada + SwiftMR", sem os tempos de exame, lado a lado em fundo preto, 1049 × 580 |
+| `showroom/digieye-350-recorte.webp` | `public/assets/esaote/mindray-digieye-350.png` (acervo do site oficial) | Recorte da transparência, 960 px |
+| `../densitometria/primus-sala.webp`, `primus-console.webp` | Fotos do OsteoSys PRIMUS instalado num cliente (pasta de marketing `densitometria-marcos`), sem nada que identifique o cliente ou o local | Recorte da sala sem a cadeira em primeiro plano; WebP |
+| `../servicos/magnifico-equipe.webp` | `public/assets/hexa/Hexamedical-imagens-site-1-1.png` (acervo do site oficial) | Recorte 4:3, 1000 × 750 |
