@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import NavAnchor from "./NavAnchor";
 import { useSite } from "./SiteContext";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
@@ -47,7 +47,6 @@ const Footer = () => {
       </div>
       <div className="site-footer__meta">
         <div className="site-footer__details">
-          <a href="tel:+5511973140914"><Phone aria-hidden="true" /> +55 11 97314-0914</a>
           <a href="mailto:comercial@hexamedical.com.br"><Mail aria-hidden="true" /> comercial@hexamedical.com.br</a>
         </div>
         <div className="site-footer__legal">

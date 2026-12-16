@@ -1,5 +1,5 @@
 import { homeMedia } from "@/data/homeMedia";
-import { companyFacts } from "@/data/home";
+import { companyFacts, whatsappHref } from "@/data/home";
 import { OUVIDORIA_EMAIL } from "@/data/ouvidoria";
 import type { PageCard } from "@/components/page/CardGrid";
 import type { Channel } from "@/components/page/ChannelList";
@@ -21,8 +21,6 @@ export const LEGAL_ENTITY_NAME = "Hexamedical";
 export const LEGAL_ENTITY_CNPJ = "";
 
 export const COMMERCIAL_EMAIL = "comercial@hexamedical.com.br";
-export const PHONE_DISPLAY = "+55 11 97314-0914";
-export const PHONE_TEL = "tel:+5511973140914";
 export const OPENING_HOURS = "segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado";
 
 export const LEGAL_NOTICE = "Atualizada em 11 de dezembro de 2026.";
@@ -74,14 +72,15 @@ export const companyPage = {
 
 export const contactPage = {
   docTitle: "Contato",
-  description: `Fale com a Hexamedical pelo WhatsApp ou telefone ${PHONE_DISPLAY}, ou pelo e-mail ${COMMERCIAL_EMAIL}. Atendimento de segunda a sexta.`,
+  description: `Fale com a Hexamedical pelo WhatsApp, só por mensagem, ou pelo e-mail ${COMMERCIAL_EMAIL}. Atendimento de segunda a sexta.`,
   title: "Contato",
-  lead: "Fale com a Hexamedical pelo WhatsApp, por telefone ou por e-mail, de segunda a sexta.",
+  lead: "Fale com a Hexamedical por mensagem no WhatsApp ou por e-mail, de segunda a sexta.",
   triageTitle: "Escolha o assunto",
-  channelsTitle: "Telefone, e-mail e horário",
-  channelsIntro: "Para quem prefere ligar ou escrever.",
+  channelsTitle: "WhatsApp, e-mail e horário",
+  channelsIntro: "O atendimento é por mensagem: WhatsApp ou e-mail.",
   channels: [
-    { label: "Telefone e WhatsApp", value: PHONE_DISPLAY, action: { label: "Ligar", href: PHONE_TEL } },
+    // Sem telefone para ligar desde 2026-12-16: o atendimento é só por mensagem.
+    { label: "WhatsApp", value: "Somente mensagens", action: { label: "Abrir conversa", href: whatsappHref("Olá! Vim pelo site da Hexamedical.") } },
     { label: "E-mail comercial", value: COMMERCIAL_EMAIL, action: { label: "Escrever e-mail", href: `mailto:${COMMERCIAL_EMAIL}` } },
     { label: "Horário de atendimento", value: OPENING_HOURS },
   ] satisfies Channel[],
@@ -215,10 +214,10 @@ export const legalPages: Record<LegalKind, LegalContent> = {
         ],
       },
       {
-        title: "WhatsApp, telefone e e-mail",
+        title: "WhatsApp e e-mail",
         paragraphs: [
           "Os botões de WhatsApp abrem o aplicativo ou o site do WhatsApp com uma mensagem pronta. Nada chega à Hexamedical até você enviar a mensagem por lá, e a conversa segue as regras desse serviço externo.",
-          "Telefone e e-mail aparecem como texto. Os atalhos de ligar e escrever abrem o aplicativo do seu aparelho.",
+          "O e-mail aparece como texto. O atalho de escrever abre o aplicativo de e-mail do seu aparelho.",
         ],
       },
       {

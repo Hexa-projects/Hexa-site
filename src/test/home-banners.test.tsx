@@ -210,3 +210,19 @@ describe("HomeBanners", () => {
     expect(within(live() as HTMLElement).getByRole("heading", { name: "Bombas injetoras de contraste" })).toBeInTheDocument();
   });
 });
+
+describe("banner do Careverse (2026-12-16)", () => {
+  it("o banner de IA dá ênfase ao Careverse, com link para a página oficial e as três imagens", async () => {
+    const { homeBanners } = await import("@/data/banners");
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    expect(homeBanners.map((b) => b.id)).toEqual(["rm", "raiox", "injetora", "careverse", "vet", "lab"]);
+    const banner = homeBanners.find((b) => b.id === "careverse")!;
+    expect(banner).toMatchObject({ title: "Careverse Digital Heart™", href: "/solucoes/careverse", cta: "Conheça o Careverse" });
+    expect(banner.lead).toMatch(/análise coronariana/);
+    expect(banner.alt).toMatch(/Careverse/);
+    for (const size of ["1200", "2400", "m"]) {
+      expect(fs.existsSync(path.join(process.cwd(), "public/media/home/banners", `careverse-${size}.webp`)), size).toBe(true);
+    }
+  });
+});

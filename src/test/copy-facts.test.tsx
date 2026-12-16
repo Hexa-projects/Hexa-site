@@ -85,7 +85,7 @@ describe("fatos atribuídos à fonte certa", () => {
 
   it("privacidade e contato usam as frases revisadas", () => {
     expect(JSON.stringify(legalPages.privacidade)).toContain("Nada chega à Hexamedical até você enviar a mensagem por lá");
-    expect(contactPage.channelsIntro).toBe("Para quem prefere ligar ou escrever.");
+    expect(contactPage.channelsIntro).toBe("O atendimento é por mensagem: WhatsApp ou e-mail.");
   });
 
   // 2026-12-16: /solucoes/careverse passou a reproduzir a landing inteira (careverse-page.test.tsx compara com ela).

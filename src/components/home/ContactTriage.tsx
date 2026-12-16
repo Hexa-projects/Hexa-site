@@ -105,7 +105,7 @@ const ContactTriage = ({
 
       {channelsLink && (
         <p className="triage__channels">
-          Prefere e-mail ou telefone?{" "}
+          Prefere e-mail?{" "}
           <PageLink href={channelsHref}>
             Ver todos os canais <ArrowRight aria-hidden="true" />
           </PageLink>

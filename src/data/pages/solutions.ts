@@ -619,7 +619,7 @@ export const vetProducts: Record<string, ProductContent> = {
     faq: [
       {
         q: "Com quem eu falo sobre o i_Space 1.5T-VET?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone. A conversa começa pelas espécies atendidas, pelas indicações e pela sala disponível.",
+        a: "Com a equipe da Hexamedical, pelo WhatsApp ou por e-mail. A conversa começa pelas espécies atendidas, pelas indicações e pela sala disponível.",
       },
       {
         q: "Os dados técnicos valem para qualquer configuração?",
@@ -667,7 +667,7 @@ export const vetProducts: Record<string, ProductContent> = {
     faq: [
       {
         q: "Com quem eu falo sobre o TurboTom 1S-VET?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone. A conversa começa pelo perfil de exames, pelo espaço e pela equipe que vai operar o sistema.",
+        a: "Com a equipe da Hexamedical, pelo WhatsApp ou por e-mail. A conversa começa pelo perfil de exames, pelo espaço e pela equipe que vai operar o sistema.",
       },
       {
         q: "Os dados técnicos valem para qualquer configuração?",
@@ -707,7 +707,7 @@ export const vetProducts: Record<string, ProductContent> = {
     faq: [
       {
         q: "Com quem eu falo sobre o TurboTom 1S LITE VET?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone. A configuração parte da aplicação clínica e da rotina do serviço.",
+        a: "Com a equipe da Hexamedical, pelo WhatsApp ou por e-mail. A configuração parte da aplicação clínica e da rotina do serviço.",
       },
       {
         q: "Qual a diferença para o TurboTom 1S-VET?",
@@ -878,7 +878,7 @@ export const lines: Record<string, LineContent> = {
       },
       {
         q: "Como eu recebo a ficha técnica de um modelo?",
-        a: "Clique ou toque no modelo para abrir a conversa no WhatsApp com o nome dele, ou fale com a equipe por e-mail ou telefone.",
+        a: "Clique ou toque no modelo para abrir a conversa no WhatsApp com o nome dele, ou fale com a equipe por e-mail.",
       },
     ],
     whatsappText: "Olá! Quero ajuda para escolher uma bomba injetora de contraste.",

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { whatsappHref } from "@/data/home";
-import { PHONE_TEL } from "@/data/pages/company";
+import { COMMERCIAL_EMAIL } from "@/data/pages/company";
 import { useSite } from "./SiteContext";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -18,8 +18,8 @@ const MobileDock = () => {
       <a className="mobile-dock__btn mobile-dock__btn--wa" href={whatsappHref(site.whatsappMessage)} target="_blank" rel="noopener noreferrer">
         <WhatsAppIcon /> WhatsApp
       </a>
-      <a className="mobile-dock__btn" href={PHONE_TEL}>
-        <Phone aria-hidden="true" /> Ligar
+      <a className="mobile-dock__btn" href={`mailto:${COMMERCIAL_EMAIL}`}>
+        <Mail aria-hidden="true" /> E-mail
       </a>
     </nav>
   );

@@ -197,12 +197,12 @@ describe("prefixo /vet no domínio Vet", () => {
 });
 
 describe("contato Vet", () => {
-  it("tem WhatsApp, telefone e e-mail comercial, sem formulário", async () => {
+  it("tem WhatsApp e e-mail comercial, sem telefone para ligar e sem formulário", async () => {
     renderApp("/vet/contato", LOCAL);
     expect(await h1("Contato")).toBeInTheDocument();
     const links = hrefs(page());
     expect(links.some((href) => href.startsWith("https://wa.me/") && decodeURIComponent(href).includes("Hexamedical Vet"))).toBe(true);
-    expect(links.some((href) => href.startsWith("tel:"))).toBe(true);
+    expect(links.some((href) => href.startsWith("tel:"))).toBe(false);
     expect(links.some((href) => href.startsWith("mailto:comercial@"))).toBe(true);
     expect(document.querySelector("form")).toBeNull();
     // Manutenção e reparo são páginas do site principal.

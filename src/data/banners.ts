@@ -1,7 +1,7 @@
 import { vetEntryHref, currentHostname } from "@/lib/site";
 
 export type HomeBanner = {
-  id: "rm" | "raiox" | "injetora" | "hexai" | "vet" | "lab";
+  id: "rm" | "raiox" | "injetora" | "careverse" | "vet" | "lab";
   title: string;
   lead: string;
   cta: string;
@@ -35,13 +35,15 @@ export const homeBanners: HomeBanner[] = [
     href: "/solucoes/bombas-injetoras",
     alt: "Bomba injetora Accutron MR numa sala clara de exames (cena ilustrativa)",
   },
+  // O banner de IA destaca o Careverse, o principal produto de IA (pedido do Lucas em 2026-12-16); o texto vem da
+  // descrição da página oficial (careverse.ts).
   {
-    id: "hexai",
-    title: "Inteligência artificial na imagem",
-    lead: "O SwiftMR acelera a aquisição na ressonância, e os módulos VUNO apoiam a análise de cérebro, tórax e idade óssea.",
-    cta: "Conheça o HexAI",
-    href: "/solucoes/hexai",
-    alt: "Sala de laudo com imagem de ressonância acelerada pelo SwiftMR numa sala clara de exames (cena ilustrativa)",
+    id: "careverse",
+    title: "Careverse Digital Heart™",
+    lead: "Inteligência artificial para apoiar a análise coronariana, da anatomia à função, com revisão médica em um fluxo integrado.",
+    cta: "Conheça o Careverse",
+    href: "/solucoes/careverse",
+    alt: "Sala de laudo com o Careverse nos monitores: a análise Coronary CTA na tela principal e a análise de placa ao lado (cena ilustrativa)",
   },
   {
     id: "vet",

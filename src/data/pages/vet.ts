@@ -498,7 +498,7 @@ export const vetHome = (base: VetBase) => {
       },
       {
         q: "Com quem eu falo sobre o i_Space e os TurboTom?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone, como para os sistemas Esaote.",
+        a: "Com a equipe da Hexamedical, pelo WhatsApp ou por e-mail, como para os sistemas Esaote.",
       },
       {
         q: "A Hexamedical faz a manutenção dos equipamentos veterinários?",
@@ -575,7 +575,7 @@ export const vetTcPage = (base: VetBase) => {
       vetProducts["turbotom-1s-lite-vet"].faq[1],
       {
         q: "Com quem eu falo sobre a tomografia?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone. A conversa começa pelo perfil de exames, pelo espaço e pela equipe que vai operar o sistema.",
+        a: "Com a equipe da Hexamedical, pelo WhatsApp ou por e-mail. A conversa começa pelo perfil de exames, pelo espaço e pela equipe que vai operar o sistema.",
       },
       first.faq[1],
     ],
@@ -588,9 +588,9 @@ export const vetContact = (base: VetBase) => {
   const pages = vetPages(base);
   return {
     docTitle: "Contato",
-    description: "Fale com a equipe da Hexamedical Vet pelo WhatsApp, por telefone ou por e-mail, de segunda a sexta.",
+    description: "Fale com a equipe da Hexamedical Vet por mensagem no WhatsApp ou por e-mail, de segunda a sexta.",
     title: "Contato",
-    lead: "Fale com a equipe da Hexamedical Vet pelo WhatsApp, por telefone ou por e-mail, de segunda a sexta.",
+    lead: "Fale com a equipe da Hexamedical Vet por mensagem no WhatsApp ou por e-mail, de segunda a sexta.",
     triageTitle: "Escolha o assunto",
     paths: pages.contactPaths({
       title: "Quero um equipamento veterinário",
@@ -620,7 +620,7 @@ export const vetSearchEntries = (base: VetBase): VetSearchEntry[] => {
   const sections: VetSearchEntry[] = [
     { group: "Páginas", title: "Ressonância magnética veterinária", meta: "Hexamedical Vet", href: at(base, "/ressonancia-magnetica"), text: "ressonância magnética veterinária esaote wdm folheto" },
     { group: "Páginas", title: "Tomografia veterinária", meta: "Hexamedical Vet", href: at(base, "/tomografia"), text: "tomografia computadorizada veterinária turbotom wdm" },
-    { group: "Páginas", title: "Contato", meta: "Hexamedical Vet", href: at(base, "/contato"), text: "contato whatsapp telefone e-mail" },
+    { group: "Páginas", title: "Contato", meta: "Hexamedical Vet", href: at(base, "/contato"), text: "contato whatsapp mensagem e-mail" },
   ];
   return [...models, ...sections];
 };
