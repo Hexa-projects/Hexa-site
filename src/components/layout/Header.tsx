@@ -162,7 +162,7 @@ const Header = () => {
                   className={cn(
                     "site-nav-link",
                     item.variant === "button" && "site-nav-link--button",
-                    !item.external && location.pathname.startsWith(item.href) && "site-nav-link--active",
+                    !item.external && item.variant !== "button" && location.pathname.startsWith(item.href) && "site-nav-link--active",
                     item.children && openDropdown === item.label && "is-open",
                   )}
                 >

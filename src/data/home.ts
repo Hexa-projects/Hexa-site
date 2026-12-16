@@ -164,7 +164,7 @@ export const showroom: ShowroomItem[] = [
     name: "Vet-MR Grande Elite",
     line: "Ressonância dedicada à medicina veterinária",
     filters: ["rm", "veterinaria"],
-    image: shot("vet-mr-grande", 960, 641, "Ressonância veterinária Esaote Vet-MR Grande com um tigre posicionado"),
+    image: { src: "/media/vet/grande-elite-main.webp", width: 1400, height: 1108, alt: "Ressonância veterinária Esaote Vet-MR Grande Elite" },
     href: vetHref("/ressonancia-magnetica/vet-mr-grande-elite", currentHostname()),
     fill: true,
   },

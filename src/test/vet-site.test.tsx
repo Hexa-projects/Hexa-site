@@ -182,6 +182,20 @@ describe("páginas do i_Space e da tomografia", () => {
   });
 });
 
+describe("prefixo /vet no domínio Vet", () => {
+  it("/vet/tomografia no host Vet abre a tomografia na raiz", async () => {
+    renderApp("/vet/tomografia", VET);
+    expect(await h1(/tomografia/i)).toBeInTheDocument();
+  });
+
+  it("o botão Linha humana não fica ativo em /vet", async () => {
+    renderApp("/vet", LOCAL);
+    await h1();
+    const humana = screen.getAllByRole("link", { name: "Linha humana" })[0];
+    expect(humana.className).not.toMatch(/site-nav-link--active/);
+  });
+});
+
 describe("contato Vet", () => {
   it("tem WhatsApp, telefone e e-mail comercial, sem formulário", async () => {
     renderApp("/vet/contato", LOCAL);

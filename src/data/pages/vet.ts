@@ -177,7 +177,7 @@ const esaoteModels: Record<string, EsaoteModel> = {
       },
       {
         q: "A mesa vem com o equipamento?",
-        a: "Sim. A mesa é opcional.",
+        a: "A mesa é opcional. A configuração de cada projeto é definida com a equipe da Hexamedical.",
       },
       {
         q: "Quais são os dados de instalação?",
@@ -204,7 +204,7 @@ const esaoteModels: Record<string, EsaoteModel> = {
     fit: {
       title: "Onde o Vet-MR Grande Elite faz sentido",
       intro:
-        "Em serviços que atendem pequenos e médios animais. A Esaote o apresenta como a ressonância de mais alta entrega, com a condição econômica ideal para viabilizar o negócio.",
+        "Em serviços que atendem pequenos e médios animais: é a ressonância da linha com a mais alta entrega, numa condição econômica pensada para viabilizar o negócio.",
       media: vetMedia.grandeMesa,
     },
     points: [

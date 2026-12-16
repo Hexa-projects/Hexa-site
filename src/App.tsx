@@ -40,6 +40,12 @@ const lineSlugs = ["bombas-injetoras", "radiografia-digital", "densitometria", "
  * (/servicos/:slug, /solucoes/:slug, as linhas, as páginas legais, /blog/:slug) começam do zero,
  * com entradas e gatilhos de rolagem novos e o FAQ fechado. Só o pathname: /#contato não remonta a home.
  */
+/** No domínio Vet, /vet/x vira /x (mesma busca e âncora). */
+const StripVetPrefix = () => {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`${pathname.replace(/^\/vet/, "") || "/"}${search}${hash}`} replace />;
+};
+
 export const AppRoutes = ({ hostname = currentHostname() }: { hostname?: string }) => {
   const location = useLocation();
   const vetOnRoot = useMemo(() => vetSite(""), []);
@@ -50,6 +56,8 @@ export const AppRoutes = ({ hostname = currentHostname() }: { hostname?: string 
     return (
       <SiteProvider value={vetOnRoot}>
         <Routes location={location} key={location.pathname}>
+          {/* Links copiados da prévia (/vet/...) e URLs antigas que redirecionam para /vet: no domínio Vet, sem o prefixo. */}
+          <Route path="/vet/*" element={<StripVetPrefix />} />
           <Route path="/*" element={<VetRoutes />} />
         </Routes>
       </SiteProvider>

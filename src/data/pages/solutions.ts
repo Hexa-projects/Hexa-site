@@ -1182,10 +1182,10 @@ export const lines: Record<string, LineContent> = {
       {
         id: "integracao",
         title: "Como se integra ao fluxo de trabalho",
-        intro: "Um gateway (PC) fica entre a ressonância e o PACS. O radiologista continua no fluxo de sempre.",
+        intro: "Um gateway (PC) fica entre a ressonância e o PACS. As imagens DICOM anonimizadas vão para o processamento na nuvem do SwiftMR e voltam para o PACS. O radiologista continua no fluxo de sempre.",
         points: [
           "A imagem é processada e devolvida em menos de 2 minutos",
-          "Os dados do paciente não saem do serviço: só os dados de pixel são usados no processamento",
+          "A anonimização acontece no serviço: os dados do paciente não saem dele, e só os dados de pixel da imagem vão para o processamento",
           "Limpeza automática dos dados após 24 horas",
           "Compatível com GDPR e HIPAA",
         ],
@@ -1207,8 +1207,8 @@ export const lines: Record<string, LineContent> = {
         a: "Não. A proposta do SwiftMR é reduzir o tempo de digitalização e melhorar a qualidade da imagem sem trocar o hardware.",
       },
       {
-        q: "Os dados do paciente saem do serviço?",
-        a: "Não. Os dados do paciente não saem do serviço. Só os dados de pixel são usados no processamento, e há limpeza automática dos dados após 24 horas.",
+        q: "As imagens vão para a nuvem?",
+        a: "Sim, anonimizadas. O gateway retira os dados do paciente antes do envio, só os dados de pixel são processados na nuvem do SwiftMR e há limpeza automática após 24 horas. A imagem volta ao PACS em menos de 2 minutos.",
       },
       {
         q: "Como é o licenciamento?",

@@ -58,7 +58,7 @@ Arquivos oficiais tirados dos sites de cada fabricante. Nenhum foi redesenhado n
 | `wdm.svg` | wandong.com.cn, `logo_btn.svg` vermelho |
 | `careverse.webp` | logo do próprio Careverse (`careverse-site/assets/careverse.png`) |
 
-A lista junta as marcas que a Hexamedical já citava com as parceiras exibidas no site da FutureMed (LG, JLK, OsteoSys, Radiobotics), por indicação do Lucas em 2026-12-14. Future AI e FutureVet ficaram de fora por serem marcas próprias da FutureMed.
+A lista junta as marcas que a Hexamedical já citava com parceiras comuns do grupo (LG, JLK, OsteoSys, Radiobotics), por indicação do Lucas em 2026-12-14. Marcas próprias de outras empresas do grupo ficaram de fora.
 
 ## Equipamentos recortados para o topo das páginas (`showroom/*-recorte.webp`, `assets/hexa/magnifico-vet-2-recorte.webp`, 2026-12-15)
 
