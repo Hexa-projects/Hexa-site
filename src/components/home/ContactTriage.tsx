@@ -9,7 +9,7 @@ const DEFAULT_INTRO =
   "Escolha o assunto. A conversa abre no WhatsApp com a mensagem pronta e chega direto à equipe comercial ou técnica.";
 
 /**
- * Um ícone por assunto, numa placa laranja clara (viewBox 48, traço 1,9): a ressonância de lado com a mesa entrando
+ * Um ícone por assunto, numa placa laranja clara (viewBox 48, traço 2,4): a ressonância de lado com a mesa entrando
  * no túnel (comprar), a chave de manutenção (manter) e a bobina, com o fio enrolado no núcleo (reparar no laboratório).
  * Cada traço tem pathLength 1 para se desenhar quando o cartão entra na tela.
  */
@@ -21,7 +21,7 @@ const ICONS: Record<TriagePath["id"], { name: string; shapes: JSX.Element }> = {
         <circle pathLength={1} cx="18" cy="21" r="14" />
         <circle pathLength={1} cx="18" cy="21" r="6" />
         <path pathLength={1} d="M14 24.5h29.5v4H14" />
-        <path pathLength={1} d="M37 28.5V39M30 39h14M11 35l-2.5 4h19L25 35" />
+        <path pathLength={1} d="M37 28.5V40M18 35v5M6 40h38" />
       </>
     ),
   },

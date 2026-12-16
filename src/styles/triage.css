@@ -30,7 +30,7 @@
 
 .triage__row {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
   gap: var(--space-6);
   align-items: center;
   padding: var(--space-6);
@@ -49,18 +49,18 @@
 .triage__badge {
   display: grid;
   place-items: center;
-  width: 4rem;
-  height: 4rem;
+  width: 4.5rem;
+  height: 4.5rem;
   border-radius: var(--radius-md);
   background: #fdeee2;
 }
 
 .triage__icon {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   fill: none;
   stroke: var(--orange);
-  stroke-width: 1.9;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -153,8 +153,9 @@
   }
 
   .triage__icon {
-    width: 1.875rem;
-    height: 1.875rem;
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 2.6;
   }
 
   .triage__actions {
