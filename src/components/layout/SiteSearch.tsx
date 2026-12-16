@@ -1,7 +1,7 @@
 import { forwardRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
-import { searchSite, type SearchHit } from "@/data/searchIndex";
+import { searchSite, searchVetSite, type SearchHit } from "@/data/searchIndex";
 import { whatsappHref } from "@/data/home";
 import { useSite } from "./SiteContext";
 
@@ -18,7 +18,7 @@ const groups: SearchHit["group"][] = ["Equipamentos", "Serviços", "Páginas"];
 const SiteSearch = forwardRef<HTMLInputElement, Props>(({ query, onQueryChange, children, onNavigate }, ref) => {
   const site = useSite();
   const trimmed = query.trim();
-  const hits = trimmed ? searchSite(trimmed) : [];
+  const hits = trimmed ? (site.id === "vet" ? searchVetSite(site.basePath, trimmed) : searchSite(trimmed)) : [];
 
   return (
     <div className="site-search">

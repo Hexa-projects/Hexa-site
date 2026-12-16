@@ -1,6 +1,7 @@
 import { homeMedia, type MediaImage } from "@/data/homeMedia";
 import { triage, whatsappHref, type CompanyFact, type TriagePath } from "@/data/home";
 import type { PageCard } from "@/components/page/CardGrid";
+import { currentHostname, vetEntryHref } from "@/lib/site";
 
 /**
  * Conteúdo das páginas de Soluções (hub, linha de RM e produtos de RM).
@@ -23,7 +24,6 @@ import type { PageCard } from "@/components/page/CardGrid";
  */
 
 const RM_ROUTE = "/solucoes/ressonancia-magnetica";
-const VET_ROUTE = "/solucoes/veterinaria";
 
 const shot = (id: string, width: number, height: number, alt: string): MediaImage => ({
   src: `/media/home/showroom/${id}.webp`,
@@ -110,7 +110,7 @@ export const hub = {
       title: "Veterinária",
       meta: "Esaote e WDM",
       body: "Ressonância e tomografia para clínicas, hospitais e universidades veterinárias.",
-      href: "/solucoes/veterinaria",
+      href: vetEntryHref(currentHostname()),
       image: cutouts.vet,
       fill: true,
     },
@@ -538,40 +538,44 @@ export const rmServicesMedia = homeMedia.stages.escolha;
 
 const asset = (src: string, width: number, height: number, alt: string): MediaImage => ({ src, width, height, alt });
 
-/** Cards dos três sistemas WDM: usados na linha veterinária e nos relacionados das páginas de produto. */
+/**
+ * Os três sistemas WDM do site Hexamedical Vet. Os endereços são relativos ao Vet ("/tomografia/..."):
+ * src/data/pages/vet.ts põe o prefixo do site (vazio no domínio Vet, /vet nos demais hosts).
+ */
 export const vetCards: Record<string, PageCard> = {
   "ispace-1-5t-vet": {
     title: "i_Space 1.5T-VET",
     meta: "Ressonância magnética · 1,5 T",
     body: "Ressonância veterinária para estudos de crânio, abdômen e sistema musculoesquelético.",
-    href: "/solucoes/ispace-1-5t-vet",
+    href: "/ressonancia-magnetica/ispace-1-5t-vet",
     image: cutouts.ispace,
   },
   "turbotom-1s-vet": {
     title: "TurboTom 1S-VET",
     meta: "Tomografia computadorizada",
     body: "Tomografia veterinária com aquisição rápida e recursos de reconstrução descritos pela WDM.",
-    href: "/solucoes/turbotom-1s-vet",
+    href: "/tomografia/turbotom-1s-vet",
     image: cutouts.turbotom,
   },
   "turbotom-1s-lite-vet": {
     title: "TurboTom 1S LITE VET",
     meta: "Tomografia computadorizada",
     body: "Tomografia veterinária com a configuração técnica definida por projeto.",
-    href: "/solucoes/turbotom-1s-lite-vet",
+    href: "/tomografia/turbotom-1s-lite-vet",
     image: cutouts.turbotomLite,
   },
 };
 
+/** Família de referência dos WDM (endereços relativos ao Vet); vet.ts a troca pela família de cada modalidade, com o prefixo do site. */
 const vetFamily: ProductFamily = {
-  label: "Veterinária",
-  href: VET_ROUTE,
-  compare: { label: "Ver a linha veterinária", href: VET_ROUTE },
+  label: "Ressonância Magnética",
+  href: "/ressonancia-magnetica",
+  compare: { label: "Ver as ressonâncias", href: "/ressonancia-magnetica" },
   relatedId: "outros-sistemas",
-  relatedTitle: "Outros sistemas WDM",
-  relatedIntro: "A linha veterinária reúne também a ressonância Esaote, com o O-scan Vet, o Magnifico Vet e o Vet-MR Grande.",
-  relatedLink: "Ver a linha veterinária",
-  contactLink: "Ver a linha veterinária",
+  relatedTitle: "Outros sistemas",
+  relatedIntro: "A Hexamedical Vet reúne ressonância Esaote e WDM e tomografia WDM.",
+  relatedLink: "Ver as ressonâncias",
+  contactLink: "Ver as ressonâncias",
   cards: vetCards,
 };
 
@@ -715,8 +719,8 @@ export const vetProducts: Record<string, ProductContent> = {
   },
 };
 
-/** Todas as páginas de produto, por slug: RM Esaote e modelos veterinários WDM. */
-export const productPages: Record<string, ProductContent> = { ...products, ...vetProducts };
+/** Páginas de produto de /solucoes/:slug: só as ressonâncias humanas. Os modelos veterinários vivem no site Vet (src/data/pages/vet.ts). */
+export const productPages: Record<string, ProductContent> = { ...products };
 
 /* ---------- Demais linhas ---------- */
 
@@ -1453,83 +1457,5 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer o Radiobotics RBfracture para o raio-X do meu serviço.",
     contactTitle: "Quero conhecer o RBfracture",
-  },
-
-  /** Site atual (/area-veterinaria-hexamedical/), nota Linha Veterinária (fatos do Magnifico Vet e do O-Scan Vet) e src/data/wdm.ts. */
-  veterinaria: {
-    slug: "veterinaria",
-    title: "Ressonância e tomografia veterinária",
-    crumb: "Veterinária",
-    docTitle: "Ressonância e tomografia veterinária",
-    description:
-      "Ressonância magnética veterinária Esaote (Magnifico Vet, O-scan Vet e Equine, Vet-MR Grande) e ressonância e tomografia WDM para clínicas, hospitais e universidades veterinárias, com contato pela Hexamedical.",
-    eyebrow: "Esaote e WDM · Diagnóstico por imagem veterinário",
-    lead: "Ressonância magnética Esaote e ressonância e tomografia WDM para clínicas, hospitais e universidades veterinárias. O contato e a manutenção são com a Hexamedical.",
-    hero: { ...asset("/assets/hexa/magnifico-vet-2-recorte.webp", 1130, 829, "Ressonância veterinária Esaote Magnifico Vet"), cutout: true },
-    secondary: { label: "Ver os sistemas", href: "/solucoes/veterinaria#esaote" },
-    sections: [
-      {
-        id: "esaote",
-        title: "Ressonância veterinária Esaote",
-        intro: "Sistemas para pequenos animais, equinos e animais de grande porte.",
-        cards: [
-          {
-            title: "Magnifico Vet",
-            meta: "RM aberta · cerca de 20 m²",
-            body: "Sistema aberto e sem criogenia, com protocolos e bobinas dedicados a animais de diferentes portes, MAR para artefatos de metal e microchips e instalação em cerca de 20 m².",
-            image: asset("/assets/hexa/magnifico-vet.webp", 941, 660, "Profissional prepara o paciente na mesa da ressonância Esaote Magnifico Vet"),
-            fill: true,
-          },
-          {
-            title: "O-scan Vet e Equine",
-            meta: "RM dedicada · 0,31 T",
-            body: "O O-scan Vet tem ímã permanente de 0,31 T, alimentação monofásica 220 V, cerca de 1 kVA e funciona sem líquidos criogênicos nem hélio. Atende gatos e cães de pequeno porte, exóticos como aves e extremidades de equinos, como casco, boleto e carpo.",
-            image: asset("/assets/hexa/oscan.webp", 600, 500, "Ressonância veterinária Esaote O-scan Equine"),
-          },
-          {
-            title: "Vet-MR Grande",
-            meta: "RM veterinária",
-            body: "Projetada com médicos veterinários, para animais de grande e pequeno porte. Configuração sob consulta com a nossa equipe.",
-            image: cutouts.vet,
-            fill: true,
-          },
-        ],
-      },
-      {
-        id: "wdm",
-        title: "Ressonância e tomografia WDM",
-        intro: "Sistemas WDM para medicina veterinária, com contato pela Hexamedical.",
-        cards: Object.values(vetCards),
-      },
-      {
-        id: "manutencao",
-        title: "Manutenção e laboratório",
-        intro: "A Hexamedical também cuida da manutenção dos equipamentos veterinários.",
-        points: [
-          "Manutenção em todo o território nacional, avulsa ou por contrato, com ou sem peças",
-          "Laboratório de eletrônica para bobinas, fontes, placas e periféricos",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "O O-scan Vet usa hélio?",
-        a: "Não. O O-scan Vet, de ímã permanente de 0,31 T, funciona sem líquidos criogênicos nem hélio, com alimentação monofásica 220 V e cerca de 1 kVA.",
-      },
-      {
-        q: "Quanto espaço o Magnifico Vet precisa?",
-        a: "A instalação fica em cerca de 20 m². Layout e rede elétrica são confirmados no projeto da sala.",
-      },
-      {
-        q: "Com quem eu falo sobre os sistemas WDM?",
-        a: "Com a equipe da Hexamedical, pelo WhatsApp, e-mail ou telefone, como para os sistemas Esaote.",
-      },
-      {
-        q: "A Hexamedical faz a manutenção dos equipamentos veterinários?",
-        a: "Sim. Fazemos manutenção em todo o território nacional, avulsa ou por contrato, com ou sem peças, e temos laboratório de eletrônica para bobinas, fontes, placas e periféricos.",
-      },
-    ],
-    whatsappText: "Olá! Quero conhecer a linha veterinária da Hexamedical.",
-    contactTitle: "Quero um equipamento veterinário",
   },
 };

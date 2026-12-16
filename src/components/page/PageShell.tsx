@@ -11,7 +11,7 @@ import "@/styles/page.css";
 import "@/styles/page-mobile.css";
 
 /**
- * Casca de toda página interna: cabeçalho claro, rodapé, título "<página> | Hexamedical", descrição e link canônico.
+ * Casca de toda página interna: cabeçalho claro, rodapé, título "<página> | Hexamedical" (ou "| Hexamedical Vet" no site Vet), descrição e link canônico.
  * Os movimentos do kit (usePageReveal) rodam aqui, uma vez para a página inteira:
  * as páginas só marcam `data-reveal` e não chamam o hook de novo.
  */
@@ -38,7 +38,7 @@ const PageShell = ({
   return (
     <Layout>
       <Helmet>
-        <title>{`${title} | Hexamedical`}</title>
+        <title>{`${title} | ${site.brand.label}`}</title>
         <meta name="description" content={description} />
         {canonical && <link rel="canonical" href={canonicalUrl(sitePathname, site.canonicalOrigin)} />}
       </Helmet>

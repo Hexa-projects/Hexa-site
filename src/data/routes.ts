@@ -39,8 +39,8 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/bombas-injetoras", destination: "/solucoes/bombas-injetoras" },
   { source: "/mindray", destination: "/solucoes/radiografia-digital" },
   { source: "/hexai", destination: "/solucoes/hexai" },
-  { source: "/area-veterinaria", destination: "/solucoes/veterinaria" },
-  { source: "/area-veterinaria-hexamedical", destination: "/solucoes/veterinaria" },
+  { source: "/area-veterinaria", destination: "/vet" },
+  { source: "/area-veterinaria-hexamedical", destination: "/vet" },
   { source: "/manutencao-de-equipamentos", destination: "/servicos/manutencao" },
   { source: "/contratos-de-manutencao", destination: "/servicos/contratos" },
   { source: "/desinstalacao-e-instalacao-de-equipamentos", destination: "/servicos/instalacao" },
@@ -60,10 +60,25 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/solucoes/rm-g-scan", destination: "/solucoes/g-scan" },
   { source: "/solucoes/rm-magnifico-open", destination: "/solucoes/magnifico-open" },
   { source: "/solucoes/mindray", destination: "/solucoes/radiografia-digital" },
-  { source: "/solucoes/veterinario", destination: "/solucoes/veterinaria" },
-  // Vet-MR Grande: sem dados de fonte para uma página própria; a família veterinária fica em /solucoes/veterinaria.
-  { source: "/solucoes/vet-mr-grande", destination: "/solucoes/veterinaria" },
+  { source: "/solucoes/veterinario", destination: "/vet" },
+  { source: "/solucoes/vet-mr-grande", destination: "/vet" },
+  // A linha veterinária saiu de /solucoes e virou o site Hexamedical Vet (vet.hexamedical.com.br; fora do domínio, /vet).
+  { source: "/solucoes/veterinaria", destination: "/vet" },
+  { source: "/solucoes/ispace-1-5t-vet", destination: "/vet/ressonancia-magnetica/ispace-1-5t-vet" },
+  { source: "/solucoes/turbotom-1s-vet", destination: "/vet/tomografia/turbotom-1s-vet" },
+  { source: "/solucoes/turbotom-1s-lite-vet", destination: "/vet/tomografia/turbotom-1s-lite-vet" },
 ];
+
+/**
+ * Redirecionamentos por host, só no vercel.json (não valem para o app): no www, /vet e /vet/* vão para o domínio Vet.
+ * Não são permanentes até o domínio ser ligado e validado; depois de validado, viram permanentes.
+ * Duas entradas por host (www e sem www). O teste routes-redirects.test.ts confere o vercel.json contra esta lista.
+ */
+export const vetHostRedirects: { source: string; destination: string }[] = [
+  { source: "/vet", destination: "https://vet.hexamedical.com.br/" },
+  { source: "/vet/:path*", destination: "https://vet.hexamedical.com.br/:path*" },
+];
+export const vetRedirectHosts = ["www.hexamedical.com.br", "hexamedical.com.br"];
 
 /** Rotas públicas (sem barra final). O public/sitemap.xml lista exatamente estas rotas (src/test/seo.test.ts confere). */
 export const publicRoutes: string[] = [
@@ -82,10 +97,6 @@ export const publicRoutes: string[] = [
   "/solucoes/jlk",
   "/solucoes/radiobotics",
   "/solucoes/careverse",
-  "/solucoes/veterinaria",
-  "/solucoes/ispace-1-5t-vet",
-  "/solucoes/turbotom-1s-vet",
-  "/solucoes/turbotom-1s-lite-vet",
   "/servicos",
   "/servicos/manutencao",
   "/servicos/contratos",

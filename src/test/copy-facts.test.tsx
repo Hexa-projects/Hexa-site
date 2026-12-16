@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import ServicosHub from "@/pages/servicos/ServicosHub";
 import RmLinePage from "@/pages/solucoes/RmLinePage";
 import { hub, lines, products } from "@/data/pages/solutions";
+import { vetHome, vetPages, vetRmPage } from "@/data/pages/vet";
 import { magnifico } from "@/data/pages/magnifico";
 import { serviceHub, services } from "@/data/pages/services";
 import { contactPage, legalPages } from "@/data/pages/company";
@@ -51,11 +52,14 @@ describe("fatos atribuídos à fonte certa", () => {
     expect(card.body).not.toMatch(/leito/);
   });
 
-  it("a FAQ veterinária pergunta pelo O-scan Vet, sem sugerir que os outros modelos usam hélio", () => {
-    const vetFaq = lines.veterinaria.faq ?? [];
-    expect(vetFaq.map((item) => item.q)).toContain("O O-scan Vet usa hélio?");
-    expect(faq(vetFaq)).not.toMatch(/Qual ressonância veterinária funciona sem hélio/);
-    expect(faq(vetFaq)).not.toMatch(/\bpiso\b/);
+  it("a FAQ do Vet só afirma hélio para o Magnifico Vet, o único cujo folheto traz a informação", () => {
+    const pages = vetPages("");
+    const all = [vetHome("").faq, vetRmPage("").faq, ...Object.values(pages.products).map((product) => product.faq)].map(faq).join("\n");
+    for (const sentence of all.split("\n").filter((line) => /hélio/i.test(line))) {
+      expect(sentence, sentence).toMatch(/Magnifico Vet|requisito é confirmado/);
+    }
+    expect(pages.products["o-scan-vet"].faq.map((item) => item.q)).not.toContain("O O-scan Vet usa hélio?");
+    expect(all).not.toMatch(/\bpiso\b/);
   });
 
   it("nitidez e redução de ruído aparecem como etapa da implantação do SwiftMR, não como recurso do produto", () => {

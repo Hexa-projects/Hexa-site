@@ -1,3 +1,5 @@
+import { vetEntryHref, currentHostname } from "@/lib/site";
+
 export type HomeBanner = {
   id: "rm" | "raiox" | "injetora" | "hexai" | "vet" | "lab";
   title: string;
@@ -46,7 +48,7 @@ export const homeBanners: HomeBanner[] = [
     title: "Ressonância e tomografia veterinária",
     lead: "Para clínicas, hospitais e universidades veterinárias.",
     cta: "Conheça a linha veterinária",
-    href: "/solucoes/veterinaria",
+    href: vetEntryHref(currentHostname()),
     alt: "Ressonância veterinária WDM i_Space 1.5T-VET com um cachorro numa sala clara de exames (cena ilustrativa)",
   },
   {

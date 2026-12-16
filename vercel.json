@@ -23,6 +23,50 @@
   ],
   "redirects": [
     {
+      "source": "/vet",
+      "destination": "https://vet.hexamedical.com.br/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hexamedical.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/vet/:path*",
+      "destination": "https://vet.hexamedical.com.br/:path*",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hexamedical.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/vet",
+      "destination": "https://vet.hexamedical.com.br/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "hexamedical.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/vet/:path*",
+      "destination": "https://vet.hexamedical.com.br/:path*",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "hexamedical.com.br"
+        }
+      ]
+    },
+    {
       "source": "/produtos",
       "destination": "/solucoes",
       "permanent": true
@@ -104,22 +148,22 @@
     },
     {
       "source": "/area-veterinaria",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
       "source": "/area-veterinaria/",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
       "source": "/area-veterinaria-hexamedical",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
       "source": "/area-veterinaria-hexamedical/",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
@@ -294,22 +338,62 @@
     },
     {
       "source": "/solucoes/veterinario",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
       "source": "/solucoes/veterinario/",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
       "source": "/solucoes/vet-mr-grande",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
       "permanent": true
     },
     {
       "source": "/solucoes/vet-mr-grande/",
-      "destination": "/solucoes/veterinaria",
+      "destination": "/vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/veterinaria",
+      "destination": "/vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/veterinaria/",
+      "destination": "/vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/ispace-1-5t-vet",
+      "destination": "/vet/ressonancia-magnetica/ispace-1-5t-vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/ispace-1-5t-vet/",
+      "destination": "/vet/ressonancia-magnetica/ispace-1-5t-vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/turbotom-1s-vet",
+      "destination": "/vet/tomografia/turbotom-1s-vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/turbotom-1s-vet/",
+      "destination": "/vet/tomografia/turbotom-1s-vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/turbotom-1s-lite-vet",
+      "destination": "/vet/tomografia/turbotom-1s-lite-vet",
+      "permanent": true
+    },
+    {
+      "source": "/solucoes/turbotom-1s-lite-vet/",
+      "destination": "/vet/tomografia/turbotom-1s-lite-vet",
       "permanent": true
     }
   ]

@@ -123,19 +123,21 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
             ‹ {parent.label}
           </Link>
         )}
-        <nav className="page-crumbs" aria-label="Você está em">
-          <ol>
-            {crumbs.map((crumb, index) => (
-              <li key={`${crumb.label}-${index}`}>
-                {index === last || !crumb.href ? (
-                  <span aria-current={index === last ? "page" : undefined}>{crumb.label}</span>
-                ) : (
-                  <Link to={crumb.href}>{crumb.label}</Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {crumbs.length > 0 && (
+          <nav className="page-crumbs" aria-label="Você está em">
+            <ol>
+              {crumbs.map((crumb, index) => (
+                <li key={`${crumb.label}-${index}`}>
+                  {index === last || !crumb.href ? (
+                    <span aria-current={index === last ? "page" : undefined}>{crumb.label}</span>
+                  ) : (
+                    <Link to={crumb.href}>{crumb.label}</Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         <div className="page-hero__copy">
           <h1 id={titleId} className="page-hero__title" data-reveal="title">

@@ -2,6 +2,7 @@ import type { MediaImage } from "./homeMedia";
 import { showroom, showroomFilters } from "./home";
 import { footerNav, navigation } from "./navigation";
 import { serviceOrder, services } from "./pages/services";
+import { vetSearchEntries, type VetBase } from "./pages/vet";
 
 export type SearchGroup = "Equipamentos" | "Serviços" | "Páginas";
 
@@ -85,4 +86,16 @@ export function searchSite(query: string): SearchHit[] {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   return index.filter((entry) => words.every((word) => entry.text.includes(word))).map(({ text: _text, ...hit }) => hit);
+}
+
+/** Busca do menu no site Vet: só os modelos e as páginas do Vet, com os endereços do modo do site (`base`). */
+export function searchVetSite(base: VetBase, query: string): SearchHit[] {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return vetSearchEntries(base)
+    .filter((entry) => {
+      const text = normalize(`${entry.title} ${entry.meta} ${entry.text}`);
+      return words.every((word) => text.includes(word));
+    })
+    .map(({ text: _text, ...hit }) => hit);
 }

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import NavAnchor from "@/components/layout/NavAnchor";
 import { homeBanners } from "@/data/banners";
+import { isAbsoluteHref } from "@/lib/site";
 import "@/styles/banners.css";
 
 /** Intervalo da troca automática, em ms. */
@@ -124,10 +125,10 @@ const HomeBanners = () => {
               <div className="banners__copy">
                 <h2 className="banners__title">{banner.title}</h2>
                 <p className="banners__lead">{banner.lead}</p>
-                <Link className="button button--primary" to={banner.href} tabIndex={active ? undefined : -1}>
+                <NavAnchor className="button button--primary" item={{ href: banner.href, external: isAbsoluteHref(banner.href) }} tabIndex={active ? undefined : -1}>
                   {banner.cta}
                   <ArrowRight aria-hidden="true" />
-                </Link>
+                </NavAnchor>
               </div>
             </div>
           );

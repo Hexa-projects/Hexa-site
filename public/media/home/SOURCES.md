@@ -84,3 +84,15 @@ Imagens das páginas do SwiftMR, JLK e Radiobotics, em `../hexai/`. Origem: folh
 | `radiobotics-quadril.webp` | Radiografia de quadril com a fratura marcada pelo RBfracture |
 
 O hero do SwiftMR reaproveita `showroom/hexai-comparativo.webp` (ver acima) e o card do Careverse na HexAI usa `../careverse/coronary-cta.webp`.
+
+## Hexamedical Vet (2026-12-16)
+
+Imagens do site Hexamedical Vet, em `../vet/`. Origem: folhetos Hexamedical de 2026-12-11 (PDF dos modelos Magnifico Vet, O-scan Vet e Vet-MR Grande Elite), com as fotos extraídas das páginas e convertidas para WebP (largura máxima de 1400 px). As fotos de cena (animais e profissional na sala) vêm dos folhetos: confirmar o direito de uso antes de publicar fora do site.
+
+| Arquivo | O que é |
+|---|---|
+| `magnifico-vet-main.webp`, `magnifico-vet-uso.webp` | Magnifico Vet isolado; profissional posicionando o animal na mesa |
+| `oscan-vet-main.webp`, `oscan-vet-mesa.webp`, `oscan-vet-cavalo.webp` | O-scan Vet isolado, com a mesa opcional, e o cavalo como paciente |
+| `grande-elite-main.webp`, `grande-elite-mesa.webp`, `grande-elite-cao.webp` | Vet-MR Grande Elite de frente, com a mesa estendida, e com o cão ao lado |
+
+Não usadas: as fotos `magnifico-vet-uso-cao` e `oscan-vet-gato` foram descartadas; a `oscan-vet-uso` não entrou por decisão de escolha de imagens.

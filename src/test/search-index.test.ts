@@ -6,7 +6,7 @@ const titles = (query: string) => searchSite(query).map((hit) => hit.title);
 describe("busca do site", () => {
   it("ignora acentos e maiúsculas", () => {
     expect(titles("ressonancia")).toContain("Magnifico Open");
-    expect(titles("VETERINÁRIA")).toContain("Vet-MR Grande");
+    expect(titles("VETERINÁRIA")).toContain("Vet-MR Grande Elite");
   });
 
   it("acha serviços pelo escopo", () => {

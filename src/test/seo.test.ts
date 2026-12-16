@@ -5,10 +5,12 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { externalLandings, legacyRedirects, publicRoutes } from "@/data/routes";
+import { vetRoutes } from "@/data/pages/vet";
 
 const SITE = "https://www.hexamedical.com.br";
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf8");
 const matches = (source: string, pathname: string) => new RegExp(`^${source.replace(/:[a-z]+/gi, "[^/]+")}$`).test(pathname);
+const vetPaths = vetRoutes.map((route) => (route === "/" ? "/vet" : `/vet${route}`));
 const isRedirectSource = (pathname: string) => legacyRedirects.some((r) => matches(r.source, pathname));
 // Landings servidas por encaminhamento (vercel.json "rewrites"), como /lp/careverse/: link válido.
 const isExternalLanding = (pathname: string) => externalLandings.some(({ path }) => pathname === path || pathname.startsWith(path + "/"));
@@ -91,7 +93,7 @@ describe("cada página pública", () => {
           const href = anchor.getAttribute("href")!.split(/[?#]/)[0] || "/";
           if (/\.[a-z0-9]+$/i.test(href)) continue; // arquivos (PDF, imagem)
           if (isExternalLanding(href)) continue;
-          if (href === "/vet" || href.startsWith("/vet/")) continue; // site Vet (entrada local do botão Linha Veterinária): as rotas chegam com o site Vet
+          if (vetPaths.includes(href)) continue; // site Vet sob /vet (entrada local do botão Linha Veterinária e dos modelos)
           if (isRedirectSource(href) || !publicRoutes.includes(href)) badLinks.push(`${route} -> ${href}`);
         }
         cleanup();

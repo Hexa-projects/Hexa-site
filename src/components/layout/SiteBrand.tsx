@@ -5,11 +5,13 @@ import { sitePath, useSite } from "./SiteContext";
 const SiteBrand = ({ width, height, onClick }: { width: number; height: number; onClick?: () => void }) => {
   const site = useSite();
   const { label, tag } = site.brand;
+  // "Hexamedical Vet" já traz a etiqueta no nome: o leitor de tela não repete "Vet".
+  const name = tag && !label.endsWith(tag) ? `${label} ${tag}` : label;
   return (
     <Link
       to={sitePath(site, "/")}
       className="site-header__brand"
-      aria-label={`${label}${tag ? ` ${tag}` : ""}, página inicial`}
+      aria-label={`${name}, página inicial`}
       onClick={onClick}
     >
       <img src="/assets/brand/hexamedical-logo.webp" alt={label} width={width} height={height} className="site-header__logo" />

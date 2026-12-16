@@ -1,13 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { externalLandings, legacyRedirects, publicRoutes } from "@/data/routes";
+import { externalLandings, legacyRedirects, publicRoutes, vetHostRedirects, vetRedirectHosts } from "@/data/routes";
+import { vetRoutes } from "@/data/pages/vet";
 import { mainSite } from "@/components/layout/SiteContext";
 
 const vercel = JSON.parse(fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8")) as {
   rewrites: { source: string; destination: string }[];
-  redirects: { source: string; destination: string; permanent: boolean }[];
+  redirects: { source: string; destination: string; permanent: boolean; has?: { type: string; value: string }[] }[];
 };
+
+/** Redirecionamentos do vercel.json que valem para todos os hosts (os por host são conferidos à parte). */
+const allHostsRedirects = vercel.redirects.filter((r) => !r.has);
+/** Destinos que são páginas do site Vet servidas sob /vet. */
+const vetPaths = vetRoutes.map((route) => (route === "/" ? "/vet" : `/vet${route}`));
 
 const matches = (source: string, pathname: string) => new RegExp(`^${source.replace(/:[a-z]+/gi, "[^/]+")}$`).test(pathname);
 
@@ -21,8 +27,8 @@ describe("redirecionamentos 301", () => {
     ["/bombas-injetoras", "/solucoes/bombas-injetoras"],
     ["/mindray", "/solucoes/radiografia-digital"],
     ["/hexai", "/solucoes/hexai"],
-    ["/area-veterinaria", "/solucoes/veterinaria"],
-    ["/area-veterinaria-hexamedical", "/solucoes/veterinaria"],
+    ["/area-veterinaria", "/vet"],
+    ["/area-veterinaria-hexamedical", "/vet"],
     ["/manutencao-de-equipamentos", "/servicos/manutencao"],
     ["/contratos-de-manutencao", "/servicos/contratos"],
     ["/desinstalacao-e-instalacao-de-equipamentos", "/servicos/instalacao"],
@@ -40,8 +46,12 @@ describe("redirecionamentos 301", () => {
     ["/solucoes/rm-g-scan", "/solucoes/g-scan"],
     ["/solucoes/rm-magnifico-open", "/solucoes/magnifico-open"],
     ["/solucoes/mindray", "/solucoes/radiografia-digital"],
-    ["/solucoes/veterinario", "/solucoes/veterinaria"],
-    ["/solucoes/vet-mr-grande", "/solucoes/veterinaria"],
+    ["/solucoes/veterinario", "/vet"],
+    ["/solucoes/vet-mr-grande", "/vet"],
+    ["/solucoes/veterinaria", "/vet"],
+    ["/solucoes/ispace-1-5t-vet", "/vet/ressonancia-magnetica/ispace-1-5t-vet"],
+    ["/solucoes/turbotom-1s-vet", "/vet/tomografia/turbotom-1s-vet"],
+    ["/solucoes/turbotom-1s-lite-vet", "/vet/tomografia/turbotom-1s-lite-vet"],
   ];
 
   it("cobre cada URL antiga do mapa de rotas e os slugs internos antigos", () => {
@@ -57,18 +67,34 @@ describe("redirecionamentos 301", () => {
   it("o vercel.json repete cada redirecionamento, permanente, com e sem barra final", () => {
     for (const r of legacyRedirects) {
       for (const source of [r.source, `${r.source}/`]) {
-        const entry = vercel.redirects.find((item) => item.source === source);
+        const entry = allHostsRedirects.find((item) => item.source === source);
         expect(entry, source).toBeDefined();
         expect(entry!.destination).toBe(r.destination);
         expect(entry!.permanent).toBe(true);
       }
     }
-    expect(vercel.redirects.length).toBe(legacyRedirects.length * 2);
+    // Sobra só o que é declarado: os redirecionamentos por host do site Vet (próximo teste).
+    expect(allHostsRedirects.length).toBe(legacyRedirects.length * 2);
+    expect(vercel.redirects.length).toBe(legacyRedirects.length * 2 + vetHostRedirects.length * vetRedirectHosts.length);
     expect(vercel.rewrites).toContainEqual({ source: "/(.*)", destination: "/index.html" });
   });
 
+  it("o www e o domínio sem www mandam /vet e /vet/* para o domínio Vet, sem ser permanentes até o domínio ser validado", () => {
+    expect(vetRedirectHosts).toEqual(["www.hexamedical.com.br", "hexamedical.com.br"]);
+    for (const host of vetRedirectHosts) {
+      const entries = vercel.redirects.filter((r) => r.has?.some((cond) => cond.type === "host" && cond.value === host));
+      expect(entries.map(({ source, destination, permanent }) => ({ source, destination, permanent }))).toEqual(
+        vetHostRedirects.map((r) => ({ ...r, permanent: false })),
+      );
+    }
+    // Os redirecionamentos por host vêm antes dos gerais.
+    const firstGeneral = vercel.redirects.findIndex((r) => !r.has);
+    expect(vercel.redirects.slice(0, firstGeneral).every((r) => r.has)).toBe(true);
+    expect(vercel.redirects.slice(firstGeneral).every((r) => !r.has)).toBe(true);
+  });
+
   it("cada fonte casa com e sem barra final", () => {
-    for (const entry of vercel.redirects) {
+    for (const entry of allHostsRedirects) {
       const bare = entry.source.replace(/\/$/, "");
       const concrete = bare.replace(/:[a-z]+/gi, "exemplo");
       expect(matches(bare, concrete), bare).toBe(true);
@@ -83,8 +109,8 @@ describe("redirecionamentos 301", () => {
     }
   });
 
-  it("todo destino é uma rota pública", () => {
-    for (const r of legacyRedirects) expect(publicRoutes, r.destination).toContain(r.destination);
+  it("todo destino é uma rota pública ou uma página do site Vet sob /vet", () => {
+    for (const r of legacyRedirects) expect([...publicRoutes, ...vetPaths], r.destination).toContain(r.destination);
   });
 });
 

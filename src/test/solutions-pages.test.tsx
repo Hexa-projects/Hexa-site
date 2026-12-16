@@ -41,7 +41,7 @@ describe("soluções: hub", () => {
       ["Densitometria", "/solucoes/densitometria"],
       ["HexAI", "/solucoes/hexai"],
       ["Careverse", "/solucoes/careverse"],
-      ["Veterinária", "/solucoes/veterinaria"],
+      ["Veterinária", "/vet"],
     ];
     for (const [title, href] of lines) {
       expect(cardLink(page(container), title), title).toHaveAttribute("href", href);

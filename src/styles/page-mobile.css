@@ -275,6 +275,18 @@
     transform: none;
   }
 
+  .page .page-cards .page-card--actions {
+    display: block;
+  }
+
+  /* Atalhos do card: alinhados ao texto, depois da miniatura de 60 px. */
+  .page .page-cards .page-card__actions {
+    margin: 0;
+    padding: 0 12px 6px 72px;
+    gap: 0 14px;
+    font-size: 13px;
+  }
+
   .page .page-cards .page-card__meta,
   .page .page-cards .page-card__body,
   .page .page-cards--media .page-card__body {

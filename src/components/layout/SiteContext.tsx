@@ -11,7 +11,10 @@ export type SiteConfig = {
   brand: { label: string; tag?: string };
   navigation: NavItem[];
   footerNav: FooterGroup[];
+  /** Contato do próprio site, já com o basePath. */
   contactHref: string;
+  /** Política de Privacidade e Termos, no fim do rodapé (no domínio Vet, são as páginas do site principal). */
+  legalLinks: NavItem[];
   whatsappMessage: string;
 };
 
@@ -24,6 +27,10 @@ export const mainSite = (hostname: string): SiteConfig => ({
   navigation: mainNavigation(hostname),
   footerNav: mainFooterNav(hostname),
   contactHref: "/contato",
+  legalLinks: [
+    { label: "Política de Privacidade", href: "/politica-de-privacidade" },
+    { label: "Termos de Uso", href: "/termos" },
+  ],
   whatsappMessage: "Olá! Vim pelo site da Hexamedical.",
 });
 

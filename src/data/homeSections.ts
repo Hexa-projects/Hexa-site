@@ -1,5 +1,6 @@
 import type { PageCard } from "@/components/page/CardGrid";
 import { cutouts } from "@/data/pages/solutions";
+import { currentHostname, vetEntryHref } from "@/lib/site";
 
 /** Cartelas da seção "Especialidades" da home: uma por linha de produto do menu. A densitometria não tem foto própria. */
 export const specialties: PageCard[] = [
@@ -8,7 +9,7 @@ export const specialties: PageCard[] = [
   { title: "Bombas injetoras", meta: "Medtron · Accutron", href: "/solucoes/bombas-injetoras", image: cutouts.accutron },
   { title: "Densitometria", meta: "DXA · densidade mineral óssea", href: "/solucoes/densitometria" },
   { title: "Inteligência artificial", meta: "VUNO, SwiftMR e Careverse", href: "/solucoes/hexai", image: cutouts.hexai },
-  { title: "Veterinária", meta: "Esaote e WDM", href: "/solucoes/veterinaria", image: cutouts.ispace },
+  { title: "Veterinária", meta: "Esaote e WDM", href: vetEntryHref(currentHostname()), image: cutouts.ispace },
 ];
 
 export type PartnerBrand = { name: string; logo: string; width: number; height: number };

@@ -9,7 +9,7 @@ import { OPEN_MENU_EVENT, openMobileMenu, type OpenMenuDetail } from "@/lib/mobi
 import MobileMenu from "./MobileMenu";
 import NavAnchor from "./NavAnchor";
 import SiteBrand from "./SiteBrand";
-import { sitePath, useSite } from "./SiteContext";
+import { useSite } from "./SiteContext";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const Header = () => {
@@ -24,7 +24,7 @@ const Header = () => {
   const site = useSite();
   const { navigation } = site;
   // A home do site principal já tem a seção de contato: o CTA desliza até ela em vez de trocar de página.
-  const contactHref = site.id === "main" && location.pathname === "/" ? "/#contato" : sitePath(site, site.contactHref);
+  const contactHref = site.id === "main" && location.pathname === "/" ? "/#contato" : site.contactHref;
 
   useEffect(() => {
     setOpenDropdown(null);

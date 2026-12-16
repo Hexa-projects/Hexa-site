@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { showroom, showroomFilters, type ShowroomFilter } from "@/data/home";
 import { serviceOrder, services } from "@/data/pages/services";
+import NavAnchor from "@/components/layout/NavAnchor";
+import { isAbsoluteHref } from "@/lib/site";
 
 const LIMIT = 5;
 type Segment = "equipamentos" | "servicos";
@@ -37,14 +39,14 @@ const MobileCatalog = () => {
           </div>
           <div className="home-m__list">
             {items.map((item) => (
-              <Link key={item.id} to={item.href}>
+              <NavAnchor key={item.id} item={{ href: item.href, external: isAbsoluteHref(item.href) }}>
                 <img className={item.fill ? "is-cover" : undefined} src={item.image.src} width={item.image.width} height={item.image.height} alt="" loading="lazy" />
                 <span>
                   <b>{item.name}</b>
                   <span>{item.line}</span>
                 </span>
                 <ChevronRight aria-hidden="true" />
-              </Link>
+              </NavAnchor>
             ))}
           </div>
           <Link className="home-m__more" to="/solucoes">

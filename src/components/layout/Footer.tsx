@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import NavAnchor from "./NavAnchor";
-import { sitePath, useSite } from "./SiteContext";
+import { useSite } from "./SiteContext";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
 
 const Footer = () => {
@@ -13,7 +13,7 @@ const Footer = () => {
         <div className="site-footer__brand">
           <img src="/assets/brand/hexamedical-logo.webp" alt="Hexamedical" width={240} height={62} loading="lazy" />
           <p>Tecnologia médica, implementação e suporte para serviços de diagnóstico que não podem parar.</p>
-          <Link to={sitePath(site, site.contactHref)} className="site-footer__contact-link">
+          <Link to={site.contactHref} className="site-footer__contact-link">
             Falar com um especialista <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>
@@ -53,8 +53,11 @@ const Footer = () => {
         <div className="site-footer__legal">
           <p>© {new Date().getFullYear()} Hexamedical. Todos os direitos reservados.</p>
           <div className="flex gap-4">
-            <Link to="/politica-de-privacidade">Política de Privacidade</Link>
-            <Link to="/termos">Termos de Uso</Link>
+            {site.legalLinks.map((link) => (
+              <NavAnchor key={link.href} item={link}>
+                {link.label}
+              </NavAnchor>
+            ))}
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { lifecycle, whatsappHref, type TriagePath } from "@/data/home";
+import PageLink from "@/components/page/PageLink";
 import "@/styles/triage.css";
 
 const DEFAULT_TITLE = "Fale com a equipe certa";
@@ -36,12 +36,15 @@ const ContactTriage = ({
   title = DEFAULT_TITLE,
   intro = DEFAULT_INTRO,
   channelsLink = true,
+  channelsHref = "/contato",
 }: {
   items: TriagePath[];
   title?: string;
   intro?: string;
   /** Link "Ver todos os canais" (para /contato). Desligado na própria página de contato. */
   channelsLink?: boolean;
+  /** Página de contato do site em que a triagem está (a do Vet no site Vet). */
+  channelsHref?: string;
 }) => {
   const root = useRef<HTMLElement>(null);
   const [ringed, setRinged] = useState<ReadonlySet<string>>(new Set());
@@ -92,9 +95,9 @@ const ContactTriage = ({
               <a className="button button--primary" href={whatsappHref(item.whatsappText)} target="_blank" rel="noopener noreferrer">
                 <span className="sr-only">{item.title}: </span>Conversar pelo WhatsApp <ArrowUpRight aria-hidden="true" />
               </a>
-              <Link className="text-link" to={item.href}>
+              <PageLink className="text-link" href={item.href}>
                 {item.linkLabel} <ArrowRight aria-hidden="true" />
-              </Link>
+              </PageLink>
             </div>
           </li>
         ))}
@@ -103,9 +106,9 @@ const ContactTriage = ({
       {channelsLink && (
         <p className="triage__channels">
           Prefere e-mail ou telefone?{" "}
-          <Link to="/contato">
+          <PageLink href={channelsHref}>
             Ver todos os canais <ArrowRight aria-hidden="true" />
-          </Link>
+          </PageLink>
         </p>
       )}
     </section>

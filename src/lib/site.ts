@@ -9,3 +9,17 @@ export const isVetHost = (hostname: string): boolean => hostname === VET_HOST;
 export const vetEntryHref = (hostname: string): string => (MAIN_HOSTS.includes(hostname) ? `${VET_ORIGIN}/` : "/vet");
 
 export const currentHostname = (): string => (typeof window === "undefined" ? "" : window.location.hostname);
+
+/**
+ * Endereço de uma página do site Vet, vista de onde o link está.
+ * No domínio Vet é o próprio caminho; nos hosts do site principal, o endereço absoluto do domínio Vet;
+ * em local e prévia, o caminho sob /vet. `path` começa com "/" e é relativo ao Vet ("/" é a home).
+ */
+export const vetHref = (path: string, hostname: string): string => {
+  if (isVetHost(hostname)) return path;
+  if (MAIN_HOSTS.includes(hostname)) return `${VET_ORIGIN}${path}`;
+  return path === "/" ? "/vet" : `/vet${path}`;
+};
+
+/** Endereço com protocolo: sai do roteador (vira <a href>). */
+export const isAbsoluteHref = (href: string): boolean => /^https?:/.test(href);

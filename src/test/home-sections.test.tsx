@@ -73,7 +73,7 @@ describe("home larga: seções por especialidade", () => {
     for (const item of specialties) {
       const link = within(region).getByRole("link", { name: new RegExp(item.title) });
       expect(link).toHaveAttribute("href", item.href);
-      expect(publicRoutes, item.href).toContain(item.href);
+      expect(item.href === "/vet" || publicRoutes.includes(item.href), item.href).toBe(true);
     }
     expect(within(region).getByRole("link", { name: /Densitometria/ })).toHaveAttribute("href", "/solucoes/densitometria");
   });

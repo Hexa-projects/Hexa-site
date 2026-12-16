@@ -12,6 +12,8 @@ export type PageCard = {
   meta?: string;
   /** Foto de cena (não recorte): cobre a base inteira, como a variante fill da vitrine. */
   fill?: boolean;
+  /** Atalhos abaixo do card (ver detalhes, baixar o folheto): links próprios, fora do link do card. */
+  actions?: { label: string; href: string; download?: boolean }[];
 };
 
 /**
@@ -56,7 +58,7 @@ const CardGrid = ({ items }: { items: PageCard[] }) => {
             </div>
           </>
         );
-        const className = ["page-card", item.image ? "page-card--media" : "page-card--text", item.fill ? "page-card--fill" : ""].filter(Boolean).join(" ");
+        const className = ["page-card", item.image ? "page-card--media" : "page-card--text", item.fill ? "page-card--fill" : "", item.actions ? "page-card--actions" : ""].filter(Boolean).join(" ");
         return (
           <li key={item.title} className={className} data-reveal="item">
             {item.href ? (
@@ -65,6 +67,15 @@ const CardGrid = ({ items }: { items: PageCard[] }) => {
               </PageLink>
             ) : (
               <div className="page-card__link">{body}</div>
+            )}
+            {item.actions && (
+              <div className="page-card__actions">
+                {item.actions.map((action) => (
+                  <PageLink key={action.label} href={action.href} download={action.download} className="text-link">
+                    {action.label}
+                  </PageLink>
+                ))}
+              </div>
             )}
           </li>
         );

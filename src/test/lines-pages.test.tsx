@@ -10,7 +10,7 @@ import ProductPage from "@/pages/solucoes/ProductPage";
 import { brochures, lines, vetProducts } from "@/data/pages/solutions";
 import { whatsappHref } from "@/data/home";
 
-const LINE_SLUGS = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "veterinaria", "swiftmr", "jlk", "radiobotics"] as const;
+const LINE_SLUGS = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "swiftmr", "jlk", "radiobotics"] as const;
 
 const renderAt = (url: string) =>
   render(
@@ -168,40 +168,6 @@ describe("linhas: HexAI", () => {
   });
 });
 
-describe("linhas: veterinária", () => {
-  it("Esaote veterinária e WDM, com contato pela Hexamedical", () => {
-    const { container } = renderAt("/solucoes/veterinaria");
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    const esaote = screen.getByRole("region", { name: /Esaote/ });
-    for (const model of ["Magnifico Vet", "O-scan Vet e Equine", "Vet-MR Grande"]) {
-      expect(within(esaote).getByRole("heading", { level: 3, name: model })).toBeInTheDocument();
-    }
-    const wdm = screen.getByRole("region", { name: /WDM/ });
-    for (const [model, href] of [
-      ["i_Space 1.5T-VET", "/solucoes/ispace-1-5t-vet"],
-      ["TurboTom 1S-VET", "/solucoes/turbotom-1s-vet"],
-      ["TurboTom 1S LITE VET", "/solucoes/turbotom-1s-lite-vet"],
-    ]) {
-      expect(cardLink(wdm, model), model).toHaveAttribute("href", href);
-    }
-    const text = ownText(container);
-    expect(text).toMatch(/0,31 T/);
-    expect(text).toMatch(/20 m²/);
-    expect(text).toMatch(/microchips/i);
-    expect(text).toMatch(/Hexamedical/);
-    expect(document.body.textContent).not.toMatch(/Futuremed/i);
-    expect(whatsappLinks()).toContain(whatsappHref(lines.veterinaria.whatsappText));
-  });
-
-  it("hélio só aparece junto do O-scan Vet, o único modelo veterinário com hélio confirmado", () => {
-    const { container } = renderAt("/solucoes/veterinaria");
-    const blocks = Array.from(page(container).querySelectorAll("p, li, dd, td"));
-    const withHelium = blocks.filter((el) => /h[ée]lio/i.test(el.textContent ?? "") && el.querySelectorAll("p, li").length === 0);
-    expect(withHelium.length).toBeGreaterThan(0);
-    for (const el of withHelium) expect(el.textContent, el.textContent ?? "").toMatch(/O-scan Vet/);
-  });
-});
-
 describe("linhas: todas", () => {
   it("cada linha tem título, mensagem própria de WhatsApp e fecha com a triagem", () => {
     const texts = new Set<string>();
@@ -240,34 +206,7 @@ describe("linhas: todas", () => {
   });
 });
 
-describe("modelos veterinários WDM na página de produto", () => {
-  it("i_Space 1.5T-VET: dados do folder da WDM e migalha da linha veterinária", () => {
-    const { container } = renderAt("/solucoes/ispace-1-5t-vet");
-    expect(screen.getByRole("heading", { level: 1, name: "i_Space 1.5T-VET" })).toBeInTheDocument();
-    expect(page(container).textContent).toMatch(/1,5 T/);
-    const crumbs = screen.getByRole("navigation", { name: "Você está em" });
-    expect(within(crumbs).getByRole("link", { name: "Veterinária" })).toHaveAttribute("href", "/solucoes/veterinaria");
-    expect(within(crumbs).queryByRole("link", { name: "Ressonância magnética" })).toBeNull();
-    const spec = screen.getByRole("table", { name: /ficha técnica/i });
-    expect(spec.parentElement?.textContent).toMatch(/WDM/);
-    // Hero e ficha falam só da WDM (a linha veterinária cita a Esaote apenas nos relacionados).
-    expect(page(container).querySelector(".page-hero")?.textContent).not.toMatch(/Esaote/);
-    expect(spec.textContent).not.toMatch(/Esaote/);
-  });
-
-  it("TurboTom 1S-VET e 1S LITE VET abrem com a mensagem própria e relacionados da linha", () => {
-    const { unmount } = renderAt("/solucoes/turbotom-1s-vet");
-    expect(screen.getByRole("heading", { level: 1, name: "TurboTom 1S-VET" })).toBeInTheDocument();
-    expect(document.body.textContent).toMatch(/4 MHU/);
-    expect(whatsappLinks()).toContain(whatsappHref(vetProducts["turbotom-1s-vet"].whatsappText));
-    const related = screen.getByRole("region", { name: /Outros sistemas/i });
-    expect(cardLink(related, "i_Space 1.5T-VET")).toHaveAttribute("href", "/solucoes/ispace-1-5t-vet");
-    unmount();
-
-    renderAt("/solucoes/turbotom-1s-lite-vet");
-    expect(screen.getByRole("heading", { level: 1, name: "TurboTom 1S LITE VET" })).toBeInTheDocument();
-  });
-
+describe("modelos veterinários WDM (conteúdo reaproveitado pelo site Vet)", () => {
   it("cada modelo WDM traz ficha com fonte, imagem existente e mensagem com o nome", () => {
     expect(Object.keys(vetProducts).sort()).toEqual(["ispace-1-5t-vet", "turbotom-1s-lite-vet", "turbotom-1s-vet"]);
     for (const product of Object.values(vetProducts)) {
@@ -284,13 +223,6 @@ describe("linhas: rotas e limpeza", () => {
     window.history.pushState({}, "", `/solucoes/${slug}`);
     render(<App />);
     expect(await screen.findByRole("heading", { level: 1, name: lines[slug].title }, { timeout: 5000 })).toBeInTheDocument();
-  });
-
-  it("o modelo WDM abre pela rota pública na página de produto", async () => {
-    window.history.pushState({}, "", "/solucoes/ispace-1-5t-vet");
-    render(<App />);
-    expect(await screen.findByRole("heading", { level: 1, name: "i_Space 1.5T-VET" }, { timeout: 5000 })).toBeInTheDocument();
-    expect(document.querySelector(".page")).not.toBeNull();
   });
 
   it("as páginas antigas substituídas saíram do repositório", () => {
