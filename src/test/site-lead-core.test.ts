@@ -62,7 +62,7 @@ describe("regras do formulário de contato do site", () => {
       idempotency_key: "abc",
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
+    if ("fields" in result) {
       expect(result.fields.sort()).toEqual(["company", "consent", "email", "idempotency_key", "message", "name", "phone", "subject"]);
     }
   });
@@ -112,6 +112,26 @@ describe("regras do formulário de contato do site", () => {
     expect(whatsappText({ ...result.value, message: "" })).toBe(
       "Olá! Sou Maria Souza, da Clínica Exemplo. Assunto: Preciso de manutenção. (Enviei meus dados pelo site.)",
     );
+  });
+
+  it("o título próprio do cartão (ex.: o produto da página) vai como contexto e no WhatsApp", () => {
+    const result = validateSiteLead({ ...valid, subject: "comprar", topic: "Quero a Magnifico Open", message: "" });
+    if (!result.ok) throw new Error("deveria ser válido");
+    expect(result.value.topic).toBe("Quero a Magnifico Open");
+    expect(buildWebhookBody(result.value, { site: "hexamedical", now: "x" })).toMatchObject({
+      objetivo: "Quero um equipamento",
+      contexto: "Quero a Magnifico Open",
+    });
+    expect(whatsappText(result.value)).toBe(
+      "Olá! Sou Maria Souza, da Clínica Exemplo. Assunto: Quero a Magnifico Open. (Enviei meus dados pelo site.)",
+    );
+    expect(whatsappText(result.value, "Olá! Quero saber mais sobre o Magnifico Open.")).toBe(
+      "Olá! Quero saber mais sobre o Magnifico Open. Sou Maria Souza, da Clínica Exemplo. (Enviei meus dados pelo site.)",
+    );
+    const same = validateSiteLead({ ...valid, topic: "Preciso de manutenção" });
+    if (!same.ok) throw new Error("deveria ser válido");
+    expect(same.value.topic).toBe("");
+    expect(buildWebhookBody(same.value, { site: "hexamedical", now: "x" })).not.toHaveProperty("contexto");
   });
 
   it("só aceita as origens do site; local só fora de produção", () => {

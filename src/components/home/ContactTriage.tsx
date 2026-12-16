@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { lifecycle, whatsappHref, type TriagePath } from "@/data/home";
+import { ArrowRight } from "lucide-react";
+import { lifecycle, type TriagePath } from "@/data/home";
 import PageLink from "@/components/page/PageLink";
+import SiteLeadDialog, { type LeadTopic, type SiteLeadOptions } from "@/components/home/SiteLeadDialog";
 import "@/styles/triage.css";
 
 const DEFAULT_TITLE = "Fale com a equipe certa";
 const DEFAULT_INTRO =
-  "Escolha o assunto. A conversa abre no WhatsApp com a mensagem pronta e chega direto à equipe comercial ou técnica.";
+  "Escolha o assunto e deixe seus dados. Em seguida a conversa abre no WhatsApp com o resumo pronto e chega direto à equipe comercial ou técnica.";
 
 /**
  * Um ícone por assunto, numa placa laranja clara (viewBox 48, traço 2,4): a ressonância de lado com a mesa entrando
@@ -51,7 +52,8 @@ const ICONS: Record<TriagePath["id"], { name: string; shapes: JSX.Element }> = {
 const stageTitle = (stage: TriagePath["stage"]) => lifecycle.find((item) => item.id === stage)?.title ?? "";
 
 /**
- * H4: contato como triagem. Cada caminho já abre a conversa com o assunto certo.
+ * H4: contato como triagem. Cada caminho abre o formulário curto com o assunto certo (SiteLeadDialog), que grava o
+ * contato no HexaOS e segue para o WhatsApp com o resumo.
  * As páginas internas reaproveitam a mesma triagem (PageContact) com título e introdução próprios.
  */
 const ContactTriage = ({
@@ -60,6 +62,7 @@ const ContactTriage = ({
   intro = DEFAULT_INTRO,
   channelsLink = true,
   channelsHref = "/contato",
+  leadOptions,
 }: {
   items: TriagePath[];
   title?: string;
@@ -68,8 +71,11 @@ const ContactTriage = ({
   channelsLink?: boolean;
   /** Página de contato do site em que a triagem está (a do Vet no site Vet). */
   channelsHref?: string;
+  /** Endereço, envio e abertura do WhatsApp do formulário; existe para os testes. */
+  leadOptions?: SiteLeadOptions;
 }) => {
   const root = useRef<HTMLElement>(null);
+  const [topic, setTopic] = useState<LeadTopic | null>(null);
   const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
 
   // O ícone de cada linha se desenha uma vez, ao entrar na tela; sem IntersectionObserver, já nasce pronto.
@@ -116,9 +122,15 @@ const ContactTriage = ({
               <p className="triage__stage">Etapa: {stageTitle(item.stage)}</p>
             </div>
             <div className="triage__actions">
-              <a className="button button--primary" href={whatsappHref(item.whatsappText)} target="_blank" rel="noopener noreferrer">
-                <span className="sr-only">{item.title}: </span>Conversar pelo WhatsApp <ArrowUpRight aria-hidden="true" />
-              </a>
+              <button
+                type="button"
+                className="button button--primary"
+                aria-haspopup="dialog"
+                data-message={item.whatsappText}
+                onClick={() => setTopic({ subject: item.id, title: item.title, whatsappText: item.whatsappText })}
+              >
+                <span className="sr-only">{item.title}: </span>Falar com a equipe <ArrowRight aria-hidden="true" />
+              </button>
               <PageLink className="text-link" href={item.href}>
                 {item.linkLabel} <ArrowRight aria-hidden="true" />
               </PageLink>
@@ -135,6 +147,8 @@ const ContactTriage = ({
           </PageLink>
         </p>
       )}
+
+      <SiteLeadDialog topic={topic} onClose={() => setTopic(null)} {...leadOptions} />
     </section>
   );
 };

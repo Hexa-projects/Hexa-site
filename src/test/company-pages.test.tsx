@@ -97,10 +97,10 @@ describe("empresa", () => {
 });
 
 describe("contato", () => {
-  it("tem os três caminhos de WhatsApp da triagem", () => {
-    renderAt("/contato");
-    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    for (const path of triage) expect(hrefs).toContain(whatsappHref(path.whatsappText));
+  it("tem os três caminhos da triagem, cada um com a sua mensagem de WhatsApp", () => {
+    const { container } = renderAt("/contato");
+    const messages = Array.from(container.querySelectorAll("[data-message]")).map((node) => node.getAttribute("data-message"));
+    for (const path of triage) expect(messages).toContain(path.whatsappText);
   });
 
   it("mostra WhatsApp (só mensagens), e-mail e horário, sem telefone para ligar", () => {
@@ -118,13 +118,15 @@ describe("contato", () => {
     expect(hrefs).toContain("mailto:comercial@hexamedical.com.br");
   });
 
-  it("leva à ouvidoria, sem formulário e sem link para a própria página", () => {
+  it("leva à ouvidoria, só com o formulário curto da triagem e sem link para a própria página", () => {
     const { container } = renderAt("/contato");
     const hrefs = Array.from(page(container).querySelectorAll("a")).map((link) => link.getAttribute("href"));
     expect(hrefs).toContain("/ouvidoria");
     expect(hrefs).not.toContain("/contato");
     expect(screen.queryByText(/ver todos os canais/i)).toBeNull();
-    expect(container.querySelector("form")).toBeNull();
+    const forms = Array.from(container.querySelectorAll("form"));
+    expect(forms).toHaveLength(1);
+    expect(forms[0].closest(".lead-dialog")).not.toBeNull();
   });
 
   it("a triagem da home continua com o link para todos os canais", () => {

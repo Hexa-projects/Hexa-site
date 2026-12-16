@@ -176,13 +176,14 @@ describe("kit das páginas internas", () => {
     expect(screen.getByText("Legenda do vídeo.")).toBeInTheDocument();
   });
 
-  it("PageContact gera o link do WhatsApp com acentos e interrogação codificados", () => {
+  it("PageContact leva a mensagem da página ao formulário, e o link do WhatsApp codifica acentos e interrogação", () => {
     renderPage(fullPage());
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
-    const link = within(region).getByRole("link", { name: /Tenho uma peça com defeito: Conversar pelo WhatsApp/ });
-    expect(link).toHaveAttribute("href", whatsappHref(paths[0].whatsappText));
-    expect(link.getAttribute("href")).toContain("%3F");
-    expect(link.getAttribute("href")).not.toMatch(/[?].*[?]/);
+    const button = within(region).getByRole("button", { name: /Tenho uma peça com defeito: Falar com a equipe/ });
+    expect(button).toHaveAttribute("data-message", paths[0].whatsappText);
+    const href = whatsappHref(paths[0].whatsappText);
+    expect(href).toContain("%3F");
+    expect(href).not.toMatch(/[?].*[?]/);
   });
 
   it("PageContact aceita título e introdução da página", () => {

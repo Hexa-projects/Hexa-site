@@ -80,7 +80,8 @@ export async function handleSiteLead(
 
   if (isSilentDrop(body)) return res.status(200).json({ ok: true, status: "accepted" });
   const result = validateSiteLead(body);
-  if (!result.ok) return res.status(422).json({ ok: false, error: "invalid", fields: result.fields });
+  // "in" e não "!result.ok": o projeto roda sem strictNullChecks, e aí o TypeScript não estreita pelo booleano.
+  if ("fields" in result) return res.status(422).json({ ok: false, error: "invalid", fields: result.fields });
 
   const forward = buildWebhookBody(result.value, { site: siteFromOrigin(origin), now: now() });
   const timeout = timeoutSignal(UPSTREAM_TIMEOUT_MS);

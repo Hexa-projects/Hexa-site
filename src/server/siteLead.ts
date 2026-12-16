@@ -32,6 +32,8 @@ export type SiteLeadInput = {
   email: string;
   company: string;
   message?: string;
+  /** Título do cartão da triagem quando a página tem um próprio (ex.: o produto da página). */
+  topic?: string;
   consent: { accepted: boolean; version: string; at: string };
   page_url?: string;
   utm?: Partial<Utm>;
@@ -47,6 +49,7 @@ export type SiteLead = {
   email: string;
   company: string;
   message: string;
+  topic: string;
   consentVersion: string;
   consentAt: string;
   pageUrl: string;
@@ -62,6 +65,12 @@ const text = (value: unknown) => (typeof value === "string" ? value.replace(/\s+
 const optional = (value: unknown, max: number) => {
   const clean = text(value).slice(0, max);
   return clean || null;
+};
+
+/** O título do cartão só vale quando acrescenta algo ao rótulo do assunto. */
+const subjectTopic = (subject: SubjectId, topic: unknown) => {
+  const clean = text(topic).slice(0, 160);
+  return clean && clean !== SUBJECTS[subject] ? clean : "";
 };
 
 export const phoneDigits = (value: unknown) => String(value ?? "").replace(/\D/g, "");
@@ -100,6 +109,7 @@ export function validateSiteLead(input: unknown): { ok: true; value: SiteLead } 
       email,
       company,
       message,
+      topic: subjectTopic(subject as SubjectId, input.topic),
       consentVersion: SITE_LEAD_CONSENT_VERSION,
       consentAt: optional(consent.at, 40) ?? "",
       pageUrl: optional(input.page_url, 2000) ?? "",
@@ -132,6 +142,7 @@ export function buildWebhookBody(lead: SiteLead, { site, now }: { site: "hexamed
     empresa: lead.company,
     objetivo: SUBJECTS[lead.subject],
     mensagem: lead.message,
+    contexto: lead.topic,
     form_name: form,
     page_url: lead.pageUrl,
     consentimento_lgpd: { version: lead.consentVersion, at: lead.consentAt },
@@ -145,12 +156,17 @@ export function buildWebhookBody(lead: SiteLead, { site, now }: { site: "hexamed
   return Object.fromEntries(Object.entries(body).filter(([, value]) => value !== null && value !== ""));
 }
 
-/** Primeira mensagem no WhatsApp: a Melissa lê o contexto mesmo sem a integração CRM → SDR. */
-export function whatsappText(lead: Pick<SiteLead, "name" | "company" | "subject" | "message">): string {
+/**
+ * Primeira mensagem no WhatsApp: a Melissa lê o contexto mesmo sem a integração CRM → SDR.
+ * `opening` é a frase pronta da página (ex.: "Olá! Quero saber mais sobre o Magnifico Open."); sem ela, o assunto.
+ */
+export function whatsappText(lead: Pick<SiteLead, "name" | "company" | "subject" | "message" | "topic">, opening?: string): string {
   const message = lead.message.replace(/\s+/g, " ").trim();
-  return [`Olá! Sou ${lead.name}, da ${lead.company}.`, `Assunto: ${SUBJECTS[lead.subject]}.`, message, "(Enviei meus dados pelo site.)"]
-    .filter(Boolean)
-    .join(" ");
+  const subject = (lead.topic || SUBJECTS[lead.subject]).replace(/[.!?]+$/, "");
+  const intro = opening?.trim()
+    ? [opening.trim(), `Sou ${lead.name}, da ${lead.company}.`]
+    : [`Olá! Sou ${lead.name}, da ${lead.company}.`, `Assunto: ${subject}.`];
+  return [...intro, message, "(Enviei meus dados pelo site.)"].filter(Boolean).join(" ");
 }
 
 export const SITE_LEAD_HOSTS = ["www.hexamedical.com.br", "hexamedical.com.br", "vet.hexamedical.com.br"];

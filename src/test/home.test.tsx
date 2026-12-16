@@ -41,13 +41,13 @@ describe("home", () => {
     ]);
   });
 
-  it("leva cada caminho de contato ao WhatsApp com a mensagem certa", () => {
+  it("cada caminho de contato abre o formulário com a mensagem certa para o WhatsApp", () => {
     renderHome();
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
     for (const path of triage) {
-      const link = within(region).getByRole("link", { name: new RegExp(`${path.title}.*WhatsApp`, "i") });
-      expect(link).toHaveAttribute("href", whatsappHref(path.whatsappText));
-      expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+      const button = within(region).getByRole("button", { name: new RegExp(`${path.title}.*Falar com a equipe`, "i") });
+      expect(button).toHaveAttribute("aria-haspopup", "dialog");
+      expect(button).toHaveAttribute("data-message", path.whatsappText);
     }
   });
 
