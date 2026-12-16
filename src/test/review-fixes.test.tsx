@@ -101,7 +101,11 @@ describe("home: ajustes da revisão", () => {
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
     const icons = Array.from(region.querySelectorAll(".triage__icon")).map((icon) => icon.getAttribute("data-icon"));
     expect(icons).toEqual(["equipamento", "manutencao", "bobina"]);
-    for (const icon of region.querySelectorAll(".triage__icon")) expect(icon).toHaveAttribute("aria-hidden", "true");
+    for (const icon of region.querySelectorAll(".triage__icon")) {
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      // O ícone fica numa placa de fundo laranja claro, não solto no cartão (2026-12-16, "pode ser melhor").
+      expect(icon.parentElement).toHaveClass("triage__badge");
+    }
     expect(region.querySelector(".triage__shape, .triage__node")).toBeNull();
     expect(within(region).getByText("Etapa: Escolha", { exact: false })).toBeInTheDocument();
   });

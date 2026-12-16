@@ -614,9 +614,15 @@
     border-radius: 18px;
   }
 
-  .page .triage__shape {
+  .page .triage__badge {
     width: 44px;
     height: 44px;
+    border-radius: 12px;
+  }
+
+  .page .triage__icon {
+    width: 26px;
+    height: 26px;
   }
 
   .page .triage__copy h3 {
