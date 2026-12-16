@@ -284,6 +284,23 @@ export type ProductFamily = {
   cards: Record<string, PageCard>;
 };
 
+/** Folheto PDF da Hexamedical (comprimido por scripts/comprimir-folhetos.py), baixado pelo botão do hero. */
+export type Brochure = { href: string; sizeLabel: string };
+
+const brochure = (file: string, sizeLabel: string): Brochure => ({ href: `/media/folhetos/${file}.pdf`, sizeLabel });
+
+/** Tamanhos dos arquivos finais em public/media/folhetos (o teste folhetos.test.tsx confere). Os veterinários e o SwiftMR entram nas páginas Vet e HexAI. */
+export const brochures = {
+  "o-scan-smart": brochure("o-scan-smart", "1,5 MB"),
+  "s-scan-open": brochure("s-scan-open", "1,4 MB"),
+  "g-scan": brochure("g-scan-open", "1,7 MB"),
+  "magnifico-open": brochure("magnifico-open", "1,7 MB"),
+  "magnifico-vet": brochure("magnifico-vet", "2,5 MB"),
+  "o-scan-vet": brochure("o-scan-vet", "2,1 MB"),
+  "vet-mr-grande-elite": brochure("vet-mr-grande-elite", "1,7 MB"),
+  swiftmr: brochure("swiftmr", "0,7 MB"),
+} satisfies Record<string, Brochure>;
+
 export type ProductContent = {
   slug: string;
   name: string;
@@ -303,6 +320,8 @@ export type ProductContent = {
   specSource: string;
   faq: { q: string; a: string }[];
   whatsappText: string;
+  /** Folheto PDF do fabricante; sem ele o hero não mostra o botão. */
+  brochure?: Brochure;
   /** Slugs de `family.cards`. */
   related: string[];
 };
@@ -322,6 +341,7 @@ const rmFamily: ProductFamily = {
 export const products: Record<string, ProductContent> = {
   "o-scan-smart": {
     slug: "o-scan-smart",
+    brochure: brochures["o-scan-smart"],
     kind: "ressonância magnética Esaote",
     family: rmFamily,
     name: "O-scan SMART",
@@ -383,6 +403,7 @@ export const products: Record<string, ProductContent> = {
   },
   "s-scan-open": {
     slug: "s-scan-open",
+    brochure: brochures["s-scan-open"],
     kind: "ressonância magnética Esaote",
     family: rmFamily,
     name: "S-scan Open",
@@ -450,6 +471,7 @@ export const products: Record<string, ProductContent> = {
   },
   "g-scan": {
     slug: "g-scan",
+    brochure: brochures["g-scan"],
     kind: "ressonância magnética Esaote",
     family: rmFamily,
     name: "G-scan Open",

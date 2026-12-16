@@ -6,7 +6,8 @@ import { useMobileLayout } from "@/hooks/useMobileLayout";
 import PageLink from "./PageLink";
 
 export type PageCrumb = { label: string; href?: string };
-export type PageAction = { label: string; href: string; kind: "primary" | "quiet" };
+/** `download`: arquivo do próprio site (PDF) baixado pelo navegador, sem passar pelo roteador. */
+export type PageAction = { label: string; href: string; kind: "primary" | "quiet"; download?: boolean };
 
 type PageHeroProps = {
   tone: "accent" | "light";
@@ -146,7 +147,7 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
               {actions.map((action) => {
                 const external = !action.href.startsWith("/");
                 return (
-                  <PageLink key={action.label} href={action.href} className={`button button--${action.kind}`}>
+                  <PageLink key={action.label} href={action.href} download={action.download} className={`button button--${action.kind}`}>
                     {action.label}
                     {action.kind === "primary" && (external ? <ArrowUpRight aria-hidden="true" /> : <ArrowRight aria-hidden="true" />)}
                   </PageLink>

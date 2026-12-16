@@ -12,13 +12,13 @@ const isExternalLanding = (href: string) => {
  * Link do kit: rota interna vai pelo roteador; landing encaminhada vai por navegação normal, na mesma aba;
  * endereço externo (WhatsApp, fabricante) abre em nova aba.
  */
-const PageLink = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) =>
-  href.startsWith("/") && !isExternalLanding(href) ? (
+const PageLink = ({ href, className, download, children }: { href: string; className?: string; download?: boolean; children: ReactNode }) =>
+  !download && href.startsWith("/") && !isExternalLanding(href) ? (
     <Link to={href} className={className}>
       {children}
     </Link>
   ) : (
-    <a href={href} className={className} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <a href={href} className={className} {...(download ? { download: "" } : {})} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {children}
     </a>
   );

@@ -317,6 +317,7 @@ const MagnificoPage = () => {
         actions={[
           { label: "Conversar pelo WhatsApp", href: whatsappHref(magnifico.whatsappText), kind: "primary" },
           { label: magnifico.compare.label, href: magnifico.compare.href, kind: "quiet" },
+          { label: `Baixar folheto (PDF, ${magnifico.brochure.sizeLabel})`, href: magnifico.brochure.href, kind: "quiet", download: true },
         ]}
         eyebrow={magnifico.line}
       />

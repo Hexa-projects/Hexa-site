@@ -40,6 +40,9 @@ const ProductPage = () => {
         actions={[
           { label: "Conversar pelo WhatsApp", href: whatsappHref(product.whatsappText), kind: "primary" },
           { label: family.compare.label, href: family.compare.href, kind: "quiet" },
+          ...(product.brochure
+            ? [{ label: `Baixar folheto (PDF, ${product.brochure.sizeLabel})`, href: product.brochure.href, kind: "quiet" as const, download: true }]
+            : []),
         ]}
         eyebrow={product.line}
       />
