@@ -3,6 +3,8 @@
  * rodapé do site, com o mesmo desenho, os mesmos textos e o mesmo formulário. O texto da página vive no JSX
  * (CareversePage e CareverseLeadForm), copiado da landing; aqui ficam o SEO, o contato e o contrato do envio.
  * Fonte: careverse-site/index.html, app.js e config.js (cópia do HTML em src/test/fixtures/careverse-landing.html).
+ * CT-FFR, estudos de prognóstico e as frases sobre manejo e etapas manuais ficam, como na landing publicada: decisão do
+ * Lucas em 2026-12-16, que substitui o bloqueio da revisão de claims (careverse-review) para esta página.
  */
 
 export const careverse = {
