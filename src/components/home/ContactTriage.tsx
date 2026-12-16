@@ -9,23 +9,44 @@ const DEFAULT_INTRO =
   "Escolha o assunto. A conversa abre no WhatsApp com a mensagem pronta e chega direto à equipe comercial ou técnica.";
 
 /**
- * O hexágono do logo vira o anel do túnel quando cada caminho entra na tela (transição CSS de `d`).
- * Os dois caminhos têm seis curvas, então o navegador interpola um no outro.
+ * Um ícone por assunto, no traço laranja do site (viewBox 48, traço 2): a ressonância de frente com a mesa
+ * (comprar), a chave de manutenção (manter) e a bobina com o fio enrolado no núcleo (reparar no laboratório).
+ * Cada traço tem pathLength 1 para se desenhar quando o cartão entra na tela.
  */
-const HEXAGON = "M24 5 C29.48 8.17 34.97 11.33 40.45 14.5 C40.45 20.83 40.45 27.17 40.45 33.5 C34.97 36.67 29.48 39.83 24 43 C18.52 39.83 13.03 36.67 7.55 33.5 C7.55 27.17 7.55 20.83 7.55 14.5 C13.03 11.33 18.52 8.17 24 5 Z";
-
-/** Posição da etapa no anel (mesmos vértices de hexágono da linha do tempo), no viewBox 48. */
-const stageNode = (stage: TriagePath["stage"]) => {
-  const index = lifecycle.findIndex((item) => item.id === stage);
-  const angle = (-90 + index * 60) * (Math.PI / 180);
-  const x = 24 + 19 * Math.cos(angle);
-  const y = 24 + 19 * Math.sin(angle);
-  const points = Array.from({ length: 6 }, (_, k) => {
-    const a = (k * 60 - 90) * (Math.PI / 180);
-    return `${(x + 3.4 * Math.cos(a)).toFixed(2)},${(y + 3.4 * Math.sin(a)).toFixed(2)}`;
-  }).join(" ");
-  return { points, title: lifecycle[index]?.title ?? "" };
+const ICONS: Record<TriagePath["id"], { name: string; shapes: JSX.Element }> = {
+  comprar: {
+    name: "equipamento",
+    shapes: (
+      <>
+        <rect pathLength={1} x="4" y="7" width="40" height="29" rx="9" />
+        <circle pathLength={1} cx="24" cy="21.5" r="10.5" />
+        <path pathLength={1} d="M15.5 26h17" />
+        <path pathLength={1} d="M13 36v4.5M35 36v4.5M8 40.5h32" />
+      </>
+    ),
+  },
+  manter: {
+    name: "manutencao",
+    shapes: (
+      <path
+        pathLength={1}
+        d="M29.4 12.6a2 2 0 0 0 0 2.8l3.2 3.2a2 2 0 0 0 2.8 0l7.54-7.54a12 12 0 0 1-15.88 15.88l-13.82 13.82a4.24 4.24 0 0 1-6-6l13.82-13.82a12 12 0 0 1 15.88-15.88z"
+      />
+    ),
+  },
+  reparar: {
+    name: "bobina",
+    shapes: (
+      <>
+        <rect pathLength={1} x="9" y="15" width="30" height="18" rx="4" />
+        <path pathLength={1} d="M14 12.5l4 23M21 12.5l4 23M28 12.5l4 23" />
+        <path pathLength={1} d="M9 24H3M39 24h6" />
+      </>
+    ),
+  },
 };
+
+const stageTitle = (stage: TriagePath["stage"]) => lifecycle.find((item) => item.id === stage)?.title ?? "";
 
 /**
  * H4: contato como triagem. Cada caminho já abre a conversa com o assunto certo.
@@ -47,14 +68,14 @@ const ContactTriage = ({
   channelsHref?: string;
 }) => {
   const root = useRef<HTMLElement>(null);
-  const [ringed, setRinged] = useState<ReadonlySet<string>>(new Set());
+  const [shown, setShown] = useState<ReadonlySet<string>>(new Set());
 
-  // Cada linha vira anel uma vez, ao entrar na tela; sem IntersectionObserver, já nasce anel.
+  // O ícone de cada linha se desenha uma vez, ao entrar na tela; sem IntersectionObserver, já nasce pronto.
   useEffect(() => {
     const rows = Array.from(root.current?.querySelectorAll<HTMLElement>(".triage__row") ?? []);
     const ids = rows.map((row) => row.dataset.path ?? "");
     if (typeof IntersectionObserver === "undefined") {
-      setRinged(new Set(ids));
+      setShown(new Set(ids));
       return;
     }
     const observer = new IntersectionObserver(
@@ -62,7 +83,7 @@ const ContactTriage = ({
         const entered = entries.filter((entry) => entry.isIntersecting).map((entry) => (entry.target as HTMLElement).dataset.path ?? "");
         if (!entered.length) return;
         entries.filter((entry) => entry.isIntersecting).forEach((entry) => observer.unobserve(entry.target));
-        setRinged((current) => new Set([...current, ...entered]));
+        setShown((current) => new Set([...current, ...entered]));
       },
       { threshold: 0.6 },
     );
@@ -81,15 +102,14 @@ const ContactTriage = ({
 
       <ul className="triage__list">
         {items.map((item) => (
-          <li key={item.id} className={ringed.has(item.id) ? "triage__row is-ring" : "triage__row"} data-path={item.id}>
-            <svg className="triage__shape" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <path d={HEXAGON} />
-              <polygon className="triage__node" data-stage={item.stage} points={stageNode(item.stage).points} />
+          <li key={item.id} className={shown.has(item.id) ? "triage__row is-in" : "triage__row"} data-path={item.id}>
+            <svg className="triage__icon" data-icon={ICONS[item.id].name} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              {ICONS[item.id].shapes}
             </svg>
             <div className="triage__copy">
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <p className="triage__stage">Etapa: {stageNode(item.stage).title}</p>
+              <p className="triage__stage">Etapa: {stageTitle(item.stage)}</p>
             </div>
             <div className="triage__actions">
               <a className="button button--primary" href={whatsappHref(item.whatsappText)} target="_blank" rel="noopener noreferrer">

@@ -45,38 +45,39 @@
   background: var(--sand-100);
 }
 
-.triage__shape {
+/* Ícone do assunto: traço laranja que se desenha quando o cartão entra na tela. */
+.triage__icon {
   width: 3.5rem;
   height: 3.5rem;
-}
-
-.triage__shape path {
   fill: none;
   stroke: var(--orange);
   stroke-width: 2;
-  transition: d var(--dur-focal) var(--ease-out);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* O nó da etapa aparece quando o hexágono já virou anel: o caminho aponta para a linha do tempo. */
-.triage__node {
-  fill: var(--orange);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out) 600ms;
+.triage__icon > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-focal) var(--ease-out);
 }
 
-.triage__row.is-ring .triage__node {
-  opacity: 1;
+.triage__row.is-in .triage__icon > * {
+  stroke-dashoffset: 0;
+}
+
+.triage__row.is-in .triage__icon > :nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.triage__row.is-in .triage__icon > :nth-child(n + 3) {
+  transition-delay: 240ms;
 }
 
 .triage__stage {
   margin-top: var(--space-2);
   color: var(--ink-2);
   font-size: var(--step--1);
-}
-
-/* O hexágono do logo vira o anel do túnel quando o caminho entra na tela. */
-.triage__row.is-ring .triage__shape path {
-  d: path("M24 5 C30.79 5 37.06 8.62 40.45 14.5 C43.85 20.38 43.85 27.62 40.45 33.5 C37.06 39.38 30.79 43 24 43 C17.21 43 10.94 39.38 7.55 33.5 C4.15 27.62 4.15 20.38 7.55 14.5 C10.94 8.62 17.21 5 24 5 Z");
 }
 
 .triage__copy h3 {
@@ -136,7 +137,7 @@
     padding: var(--space-5);
   }
 
-  .triage__shape {
+  .triage__icon {
     width: 2.75rem;
     height: 2.75rem;
   }
@@ -148,8 +149,8 @@
 }
 
 @media (max-width: 639px) {
-  /* Contato no celular: o anel fica em cima, e texto e botão usam a largura toda do cartão
-     (com o anel numa coluna própria, o texto ficava espremido em ~230 px). */
+  /* Contato no celular: o ícone fica em cima, e texto e botão usam a largura toda do cartão
+     (com o ícone numa coluna própria, o texto ficava espremido em ~230 px). */
   .triage__row {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
@@ -166,18 +167,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .triage__row,
-  .triage__shape path,
+  .triage__icon > *,
   .triage__channels a {
     transition: none;
   }
 
-  .triage__node {
-    opacity: 1;
-    transition: none;
-  }
-
-  /* Sem animação: o anel já aparece pronto. */
-  .triage__shape path {
-    d: path("M24 5 C30.79 5 37.06 8.62 40.45 14.5 C43.85 20.38 43.85 27.62 40.45 33.5 C37.06 39.38 30.79 43 24 43 C17.21 43 10.94 39.38 7.55 33.5 C4.15 27.62 4.15 20.38 7.55 14.5 C10.94 8.62 17.21 5 24 5 Z");
+  /* Sem animação: o ícone já aparece pronto. */
+  .triage__icon > * {
+    stroke-dashoffset: 0;
   }
 }
