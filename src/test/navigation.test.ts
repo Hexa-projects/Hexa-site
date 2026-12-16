@@ -9,9 +9,9 @@ const footerNav = mainSite(PROD).footerNav;
 /** Rotas que ainda não existem: o link pode existir antes da página. */
 const LATER: string[] = [];
 
-describe("navegação de 4 itens", () => {
-  it("tem A Hexamedical, Ressonância Magnética, HexAI e Linha Veterinária, nessa ordem", () => {
-    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Linha Veterinária"]);
+describe("navegação de 5 itens", () => {
+  it("tem A Hexamedical, Ressonância Magnética, HexAI, Ouvidoria e Linha Veterinária, nessa ordem", () => {
+    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Ouvidoria", "Linha Veterinária"]);
   });
 
   it("nenhuma entrada tem mais de 5 filhos e a Linha Veterinária é um botão sem lista", () => {
@@ -59,9 +59,10 @@ describe("navegação de 4 itens", () => {
     expect(rm.children!.map((c) => c.href)).not.toContain(rm.href);
   });
 
-  it("a Ouvidoria não está no menu do topo", () => {
+  it("a Ouvidoria aparece uma vez no topo, como entrada própria sem lista (pedido de 2026-12-16)", () => {
     const all = navigation.flatMap((item) => [item, ...(item.children ?? [])]);
-    expect(all.some((item) => item.href === "/ouvidoria")).toBe(false);
+    expect(all.filter((item) => item.href === "/ouvidoria")).toEqual([{ label: "Ouvidoria", href: "/ouvidoria" }]);
+    expect(navigation.find((item) => item.label === "Ouvidoria")?.children).toBeUndefined();
   });
 
   it("todo href interno existe nas rotas públicas (menos as das próximas tarefas)", () => {
