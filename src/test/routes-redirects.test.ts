@@ -27,7 +27,8 @@ describe("redirecionamentos 301", () => {
     ["/contratos-de-manutencao", "/servicos/contratos"],
     ["/desinstalacao-e-instalacao-de-equipamentos", "/servicos/instalacao"],
     ["/reparo-de-pecas-e-perifericos", "/servicos/reparo"],
-    ["/apoio", "/materiais"],
+    ["/apoio", "/contato"],
+    ["/materiais", "/contato"],
     ["/sobre", "/empresa"],
     ["/estrutura", "/empresa"],
     ["/conteudo", "/blog"],
@@ -98,7 +99,7 @@ describe("navegação", () => {
     const labels = (name: string) => navigation.find((item) => item.label === name)!.children!.map((child) => child.label);
     expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância magnética", "Raio-X digital", "Bombas injetoras", "Densitometria", "Inteligência artificial", "Veterinária", "Serviços"]);
     expect(labels("Serviços")).toEqual(["Manutenção", "Contratos de manutenção", "Instalação e desinstalação", "Reparo e laboratório"]);
-    expect(labels("A Hexamedical")).toEqual(["Empresa", "Materiais de apoio", "Blog", "Ouvidoria", "Contato"]);
+    expect(labels("A Hexamedical")).toEqual(["Empresa", "Blog", "Ouvidoria", "Contato"]);
   });
 });
 

@@ -9,7 +9,7 @@ import RmLinePage from "@/pages/solucoes/RmLinePage";
 import { hub, lines, products } from "@/data/pages/solutions";
 import { magnifico } from "@/data/pages/magnifico";
 import { services } from "@/data/pages/services";
-import { contactPage, legalPages, materialsPage } from "@/data/pages/company";
+import { contactPage, legalPages } from "@/data/pages/company";
 import { careverse } from "@/data/pages/careverse";
 import { showroom } from "@/data/home";
 import { homeMedia } from "@/data/homeMedia";
@@ -110,8 +110,6 @@ describe("revisão final: fatos com fonte", () => {
   const all = (value: unknown) => JSON.stringify(value);
 
   it("radiografia: DRGEM é a linha principal, com placas Rayence; Mindray só como 'também'", () => {
-    const radiografia = materialsPage.byLine.find((item) => item.title === "Radiografia digital");
-    expect(radiografia?.body).toBe("Sistemas DRGEM e placas DR Rayence. Também a linha Mindray.");
     expect(showroom.find((item) => item.id === "digieye-350")?.line).toBe("Radiografia digital Mindray, além da linha DRGEM");
   });
 

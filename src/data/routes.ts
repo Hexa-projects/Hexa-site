@@ -45,7 +45,9 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/contratos-de-manutencao", destination: "/servicos/contratos" },
   { source: "/desinstalacao-e-instalacao-de-equipamentos", destination: "/servicos/instalacao" },
   { source: "/reparo-de-pecas-e-perifericos", destination: "/servicos/reparo" },
-  { source: "/apoio", destination: "/materiais" },
+  // Materiais de apoio saiu do site em 2026-12-16 (pedido do Lucas): os pedidos de material vão para o contato.
+  { source: "/apoio", destination: "/contato" },
+  { source: "/materiais", destination: "/contato" },
   { source: "/sobre", destination: "/empresa" },
   { source: "/estrutura", destination: "/empresa" },
   { source: "/conteudo", destination: "/blog" },
@@ -89,7 +91,6 @@ export const publicRoutes: string[] = [
   "/empresa",
   "/contato",
   "/ouvidoria",
-  "/materiais",
   "/blog",
   ...publishedPosts.map((post) => `/blog/${post.slug}`),
   "/politica-de-privacidade",

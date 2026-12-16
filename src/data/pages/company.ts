@@ -1,11 +1,11 @@
 import { homeMedia } from "@/data/homeMedia";
-import { companyFacts, whatsappHref } from "@/data/home";
+import { companyFacts } from "@/data/home";
 import { OUVIDORIA_EMAIL } from "@/data/ouvidoria";
 import type { PageCard } from "@/components/page/CardGrid";
 import type { Channel } from "@/components/page/ChannelList";
 
 /**
- * Conteúdo institucional: empresa, contato, ouvidoria, materiais de apoio e páginas legais.
+ * Conteúdo institucional: empresa, contato, ouvidoria e páginas legais.
  * Fontes, nesta ordem: nota do segundo cérebro "Público atendido Hexamedical"; texto do site atual
  * (/estrutura/, /contato/, /apoio/, /ouvidoria/ e os fatos repetidos nas páginas de serviço);
  * copy aprovada da home (src/data/home.ts e o bloco "Quem vende também instala e conserta").
@@ -66,7 +66,7 @@ export const companyPage = {
   next: [
     { title: "Soluções", body: "Ressonância magnética Esaote, linha veterinária, radiografia digital, bombas injetoras e software.", href: "/solucoes" },
     { title: "Serviços", body: "Manutenção, contratos, instalação e reparo de peças no laboratório próprio.", href: "/servicos" },
-    { title: "Materiais de apoio", body: "Fichas técnicas, guias e vídeos de uso, enviados sob pedido.", href: "/materiais" },
+    { title: "Blog", body: "Artigos sobre ressonância magnética, manutenção e diagnóstico por imagem.", href: "/blog" },
   ] satisfies PageCard[],
 };
 
@@ -111,34 +111,6 @@ export const ouvidoriaPage = {
   formTitle: "Registrar manifestação",
   formIntro: "Você receberá a confirmação e o protocolo por e-mail.",
   emailNote: `Se preferir, escreva para ${OUVIDORIA_EMAIL}.`,
-};
-
-/* ---------- /materiais ---------- */
-
-const ask = (topic: string) => whatsappHref(`Olá! Quero receber material de apoio sobre ${topic}.`);
-
-export const materialsPage = {
-  docTitle: "Materiais de apoio",
-  description: "Fichas técnicas, guias e vídeos de uso dos equipamentos da Hexamedical, enviados sob pedido pela equipe.",
-  title: "Materiais de apoio",
-  lead: "Fichas técnicas, guias práticos e vídeos de uso dos equipamentos. A equipe envia o material sob pedido, conforme o modelo e a configuração.",
-  whatsappText: "Olá! Quero receber material de apoio sobre um equipamento da Hexamedical.",
-  kindsTitle: "O que você pode pedir",
-  kindsIntro: "O material disponível varia de um equipamento para outro. A equipe informa o que existe para o seu modelo.",
-  kinds: [
-    { title: "Fichas técnicas", body: "Dados do fabricante sobre o equipamento, para comparar modelos e planejar a sala." },
-    { title: "Guias práticos", body: "Orientações para a rotina de uso do equipamento pela equipe da clínica." },
-    { title: "Vídeos de uso", body: "Demonstrações de operação, para treinar e tirar dúvidas da equipe." },
-  ] satisfies PageCard[],
-  byLineTitle: "Peça pelo equipamento",
-  byLineIntro: "Escolha a linha. A conversa abre no WhatsApp com o pedido pronto.",
-  byLine: [
-    { title: "Ressonância magnética Esaote", body: "O-scan SMART, S-scan Open, G-scan Open e Magnifico Open.", href: ask("ressonância magnética Esaote") },
-    { title: "Linha veterinária", body: "Ressonância e tomografia para medicina veterinária.", href: ask("a linha veterinária") },
-    { title: "Radiografia digital", body: "Sistemas DRGEM e placas DR Rayence. Também a linha Mindray.", href: ask("radiografia digital") },
-    { title: "Bombas injetoras", body: "Injetoras de contraste Medtron Accutron.", href: ask("bombas injetoras") },
-    { title: "HexAI", body: "Varredura acelerada com SwiftMR na ressonância.", href: ask("o HexAI") },
-  ] satisfies PageCard[],
 };
 
 /* ---------- Páginas legais ---------- */

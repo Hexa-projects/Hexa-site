@@ -164,12 +164,22 @@
     },
     {
       "source": "/apoio",
-      "destination": "/materiais",
+      "destination": "/contato",
       "permanent": true
     },
     {
       "source": "/apoio/",
-      "destination": "/materiais",
+      "destination": "/contato",
+      "permanent": true
+    },
+    {
+      "source": "/materiais",
+      "destination": "/contato",
+      "permanent": true
+    },
+    {
+      "source": "/materiais/",
+      "destination": "/contato",
       "permanent": true
     },
     {

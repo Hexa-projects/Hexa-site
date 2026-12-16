@@ -40,7 +40,7 @@ describe("navegação por especialidade", () => {
     expect(ia.href).toBe("/solucoes/hexai");
     expect(ia.children!.map((c) => [c.label, c.href, c.description])).toEqual([
       ["HexAI", "/solucoes/hexai", "VUNO e SwiftMR"],
-      ["Careverse", "/solucoes/careverse", "Cardiovascular e neurológica"],
+      ["Careverse", "/solucoes/careverse", "Análise coronariana"],
     ]);
     const vet = navigation.find((item) => item.label === "Veterinária")!;
     expect(vet.href).toBe("/solucoes/veterinaria");

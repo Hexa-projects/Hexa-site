@@ -19,7 +19,6 @@ const ServicePage = lazy(() => import("./pages/servicos/ServicePage"));
 const EmpresaPage = lazy(() => import("./pages/empresa/EmpresaPage"));
 const ContatoPage = lazy(() => import("./pages/empresa/ContatoPage"));
 const OuvidoriaPage = lazy(() => import("./pages/empresa/OuvidoriaPage"));
-const MateriaisPage = lazy(() => import("./pages/empresa/MateriaisPage"));
 const LegalPage = lazy(() => import("./pages/empresa/LegalPage"));
 const BlogIndex = lazy(() => import("./pages/blog/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/blog/BlogPost"));
@@ -59,11 +58,10 @@ export const AppRoutes = () => {
       <Route path="/solucoes/:slug" element={<ProductPage />} />
       {/* Serviços (manutenção, contratos, instalação, reparo); slug desconhecido mostra a 404 do sistema. */}
       <Route path="/servicos/:slug" element={<ServicePage />} />
-      {/* Institucional (empresa, contato, ouvidoria, materiais e páginas legais), montado com o kit. */}
+      {/* Institucional (empresa, contato, ouvidoria e páginas legais), montado com o kit. */}
       <Route path="/empresa" element={<EmpresaPage />} />
       <Route path="/contato" element={<ContatoPage />} />
       <Route path="/ouvidoria" element={<OuvidoriaPage />} />
-      <Route path="/materiais" element={<MateriaisPage />} />
       <Route path="/politica-de-privacidade" element={<LegalPage kind="privacidade" />} />
       <Route path="/termos" element={<LegalPage kind="termos" />} />
       <Route path="/blog" element={<BlogIndex />} />

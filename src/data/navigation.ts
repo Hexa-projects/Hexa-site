@@ -21,7 +21,6 @@ const company: NavItem = {
   href: "/empresa",
   children: [
     { label: "Empresa", href: "/empresa" },
-    { label: "Materiais de apoio", href: "/materiais" },
     { label: "Blog", href: "/blog" },
     { label: "Ouvidoria", href: "/ouvidoria" },
     { label: "Contato", href: "/contato" },
@@ -48,7 +47,7 @@ export const navigation: NavItem[] = [
     href: "/solucoes/hexai",
     children: [
       { label: "HexAI", href: "/solucoes/hexai", description: "VUNO e SwiftMR" },
-      { label: "Careverse", href: "/solucoes/careverse", description: "Cardiovascular e neurológica" },
+      { label: "Careverse", href: "/solucoes/careverse", description: "Análise coronariana" },
     ],
   },
   {
