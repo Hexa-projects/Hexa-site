@@ -110,11 +110,11 @@ const esaoteModels: Record<string, EsaoteModel> = {
     faq: [
       {
         q: "O Magnifico Vet usa hélio?",
-        a: "Não. O folheto informa que o magneto é permanente e que não vai hélio.",
+        a: "Não. O magneto é permanente e o sistema funciona sem hélio.",
       },
       {
         q: "Quanto espaço o Magnifico Vet precisa?",
-        a: "O folheto informa instalação em um espaço de até 20 m², com consumo de até 3 kVA, monofásica. Layout e rede elétrica são confirmados no projeto da sala.",
+        a: "Cabe num espaço de até 20 m², com consumo de até 3 kVA, em rede monofásica. Layout e rede elétrica são confirmados no projeto da sala.",
       },
       {
         q: "Que exames ele faz?",
@@ -173,15 +173,15 @@ const esaoteModels: Record<string, EsaoteModel> = {
       },
       {
         q: "E os pequenos animais?",
-        a: "O folheto traz extremidades (joelho, jarrete, carpo, cotovelo, pata, quadril e ombro), coluna vertebral e anatomias da cabeça, além de animais exóticos.",
+        a: "Extremidades (joelho, jarrete, carpo, cotovelo, pata, quadril e ombro), coluna vertebral e anatomias da cabeça, além de animais exóticos.",
       },
       {
         q: "A mesa vem com o equipamento?",
-        a: "A mesa é opcional, segundo o folheto.",
+        a: "Sim. A mesa é opcional.",
       },
       {
         q: "Quais são os dados de instalação?",
-        a: "O folheto do O-scan Vet informa o campo de 0,31 T. Área, rede elétrica e layout são definidos no projeto da sala, com a equipe da Hexamedical.",
+        a: "O O-scan Vet tem campo de 0,31 T. Área, rede elétrica e layout são definidos no projeto da sala, com a equipe da Hexamedical.",
       },
     ],
     whatsappText: "Olá! Quero saber mais sobre o O-scan Vet.",
@@ -204,7 +204,7 @@ const esaoteModels: Record<string, EsaoteModel> = {
     fit: {
       title: "Onde o Vet-MR Grande Elite faz sentido",
       intro:
-        "Em serviços que atendem pequenos e médios animais. O folheto da Esaote o apresenta como a ressonância de mais alta entrega, com a condição econômica ideal para viabilizar o negócio.",
+        "Em serviços que atendem pequenos e médios animais. A Esaote o apresenta como a ressonância de mais alta entrega, com a condição econômica ideal para viabilizar o negócio.",
       media: vetMedia.grandeMesa,
     },
     points: [
@@ -225,13 +225,13 @@ const esaoteModels: Record<string, EsaoteModel> = {
       ["Alimentação e consumo", "monofásico, até 2 kW"],
       ["Bobinas", "conjunto de 8 bobinas multicanal"],
       ["Protocolos e imagem", "protocolos veterinários específicos, recursos completos de DICOM"],
-      ["Planta do folheto", "sala de 3,8 m x 3,8 m, com mesa e magneto"],
+      ["Planta de referência", "sala de 3,8 m x 3,8 m, com mesa e magneto"],
     ],
     specSource: "Folheto Esaote Vet-MR Grande Elite, Hexamedical, 2026-12-11",
     faq: [
       {
         q: "Para que porte de animal o Vet-MR Grande Elite serve?",
-        a: "Para a veterinária de pequeno e médio porte. O folheto o descreve como a ressonância da linha Esaote Vet dedicada a esse público, do design aos protocolos.",
+        a: "Para a veterinária de pequeno e médio porte. A Esaote o descreve como a ressonância da linha Esaote Vet dedicada a esse público, do design aos protocolos.",
       },
       {
         q: "Quanto espaço ele precisa?",
@@ -243,7 +243,7 @@ const esaoteModels: Record<string, EsaoteModel> = {
       },
       {
         q: "Quantas bobinas acompanham o sistema?",
-        a: "O folheto informa um conjunto de 8 bobinas multicanal.",
+        a: "Um conjunto de 8 bobinas multicanal.",
       },
     ],
     whatsappText: "Olá! Quero saber mais sobre o Vet-MR Grande Elite.",
@@ -440,12 +440,12 @@ export const vetHome = (base: VetBase) => {
     },
     rm: {
       title: "Ressonância Magnética",
-      intro: "Três sistemas Esaote dedicados à veterinária, com folheto em PDF, e o i_Space 1.5T-VET, de alto campo, da WDM.",
+      intro: "Três sistemas Esaote dedicados à veterinária e o i_Space 1.5T-VET, de alto campo, da WDM.",
       cards: pages.rmCards,
     },
     patients: {
       title: "Para cada paciente",
-      intro: "O que os folhetos da Esaote dizem sobre os pacientes atendidos.",
+      intro: "Do gato ao cavalo: o que cada sistema examina.",
       cards: [
         {
           title: "Pequenos animais",
@@ -462,7 +462,7 @@ export const vetHome = (base: VetBase) => {
         {
           title: "Animais exóticos",
           meta: "O-scan Vet",
-          body: "O folheto do O-scan Vet inclui os animais exóticos entre os pacientes atendidos, junto com as anatomias da cabeça e a coluna vertebral.",
+          body: "O O-scan Vet atende também animais exóticos, com exames das anatomias da cabeça e da coluna vertebral.",
           href: pages.at("/ressonancia-magnetica/o-scan-vet"),
         },
       ] satisfies PageCard[],
@@ -474,7 +474,7 @@ export const vetHome = (base: VetBase) => {
     },
     install: {
       title: "Instalação e manutenção",
-      intro: "O que os folhetos informam sobre a instalação e o que a Hexamedical faz depois da compra.",
+      intro: "Como é a instalação e o que a Hexamedical faz depois da compra.",
       media: vetMedia.magnificoUso,
       points: [
         "Magnifico Vet: instalação em até 20 m², consumo de até 3 kVA, monofásica, com magneto permanente que não vai hélio",
@@ -486,7 +486,7 @@ export const vetHome = (base: VetBase) => {
     faq: [
       {
         q: "Qual ressonância não usa hélio?",
-        a: "O folheto do Magnifico Vet informa magneto permanente, sem hélio. Para os demais sistemas, o requisito é confirmado no projeto da sala.",
+        a: "O Magnifico Vet tem magneto permanente e funciona sem hélio. Para os demais sistemas, o requisito é confirmado no projeto da sala.",
       },
       {
         q: "Quanto espaço eu preciso?",
@@ -534,7 +534,7 @@ export const vetRmPage = (base: VetBase) => {
     faq: [
       {
         q: "Qual ressonância não usa hélio?",
-        a: "O folheto do Magnifico Vet informa magneto permanente, sem hélio. Para os demais sistemas, o requisito é confirmado no projeto da sala.",
+        a: "O Magnifico Vet tem magneto permanente e funciona sem hélio. Para os demais sistemas, o requisito é confirmado no projeto da sala.",
       },
       {
         q: "Qual é a diferença entre os campos de 0,25 T, 0,31 T e 0,4 T?",
@@ -545,8 +545,8 @@ export const vetRmPage = (base: VetBase) => {
         a: "Em cada card dos sistemas Esaote e no topo da página de cada modelo, em PDF.",
       },
       {
-        q: "O i_Space tem folheto da Esaote?",
-        a: "Não. O i_Space 1.5T-VET é da WDM e a página dele traz os dados do folder da WDM.",
+        q: "O i_Space tem folheto?",
+        a: "O i_Space 1.5T-VET é da WDM. A página dele traz os dados técnicos, e o material completo vem com a equipe.",
       },
     ],
     whatsappText: "Olá! Quero ajuda para escolher uma ressonância veterinária.",

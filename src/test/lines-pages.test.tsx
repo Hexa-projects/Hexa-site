@@ -298,7 +298,7 @@ describe("linhas: SwiftMR", () => {
     expect(text).toMatch(/24 horas/);
     expect(text).toMatch(/GDPR/);
     expect(text).toMatch(/HIPAA/);
-    expect(text).toMatch(/folheto do SwiftMR/);
+    expect(text).not.toMatch(/segundo o folheto/i);
     const desafios = screen.getByRole("region", { name: /desafios/i });
     expect(within(desafios).getAllByRole("heading", { level: 3 })).toHaveLength(4);
     const steps = screen.getByRole("region", { name: /implantação/i });

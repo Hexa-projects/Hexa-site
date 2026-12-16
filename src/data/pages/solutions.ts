@@ -1160,7 +1160,7 @@ export const lines: Record<string, LineContent> = {
       {
         id: "desafios",
         title: "Desafios que o SwiftMR ataca",
-        intro: "Os quatro problemas da radiologia de hoje que o folheto do SwiftMR coloca em primeiro lugar.",
+        intro: "Os quatro problemas da radiologia de hoje que o SwiftMR ataca.",
         cards: [
           { title: "Filas e atrasos", body: "Longos tempos de espera dificultam a entrega de cuidados de qualidade." },
           { title: "Estresse do paciente", body: "Barulho e claustrofobia durante o exame levam a repetições e atrasos." },
@@ -1171,7 +1171,7 @@ export const lines: Record<string, LineContent> = {
       {
         id: "o-que-faz",
         title: "O que o SwiftMR faz",
-        intro: "Segundo o folheto do SwiftMR, uma IA que reduz o tempo de digitalização e melhora a qualidade da imagem sem trocar o hardware.",
+        intro: "Uma IA que reduz o tempo de aquisição e melhora a qualidade da imagem sem trocar o hardware.",
         points: [
           "Redução de até 50% no tempo de exame, com mais conforto para o paciente",
           "Aumento de até 40% na produtividade e no faturamento",
@@ -1187,7 +1187,7 @@ export const lines: Record<string, LineContent> = {
           "A imagem é processada e devolvida em menos de 2 minutos",
           "Os dados do paciente não saem do serviço: só os dados de pixel são usados no processamento",
           "Limpeza automática dos dados após 24 horas",
-          "Compatível com GDPR e HIPAA, segundo o folheto do SwiftMR",
+          "Compatível com GDPR e HIPAA",
         ],
       },
       {
@@ -1208,7 +1208,7 @@ export const lines: Record<string, LineContent> = {
       },
       {
         q: "Os dados do paciente saem do serviço?",
-        a: "Pelo folheto do SwiftMR, os dados do paciente não saem do serviço. Só os dados de pixel são usados no processamento, e há limpeza automática dos dados após 24 horas.",
+        a: "Não. Os dados do paciente não saem do serviço. Só os dados de pixel são usados no processamento, e há limpeza automática dos dados após 24 horas.",
       },
       {
         q: "Como é o licenciamento?",
@@ -1246,7 +1246,7 @@ export const lines: Record<string, LineContent> = {
         id: "relatorio",
         title: "O relatório da análise",
         intro:
-          "O relatório é simples e direto: indica suspeita ou ausência de lesão, com percentuais de probabilidade e níveis de suspeição. Os três cenários abaixo são capturas ilustrativas do folheto.",
+          "O relatório é simples e direto: indica suspeita ou ausência de lesão, com percentuais de probabilidade e níveis de suspeição. Os três cenários abaixo são capturas ilustrativas.",
         cards: [
           {
             title: "Sem lesão identificada",
@@ -1274,7 +1274,7 @@ export const lines: Record<string, LineContent> = {
         intro: "O JBD-01K entra no fluxo que o serviço já tem.",
         points: [
           "Instalação local (on-premise), sem nuvem: o processamento fica dentro do serviço e as imagens não vão a servidores externos",
-          "Por isso, segundo o folheto, há maior conformidade com as políticas de privacidade e com a LGPD",
+          "Mais conformidade com as políticas de privacidade e com a LGPD",
           "Durante o exame, o mamógrafo envia as imagens ao PACS e à IA ao mesmo tempo",
           "A análise leva cerca de 5 minutos",
           "O resultado volta ao PACS como imagem Secondary Capture, e o radiologista o vê no fluxo habitual, sem plataforma adicional",
@@ -1284,7 +1284,7 @@ export const lines: Record<string, LineContent> = {
       {
         id: "ficha",
         title: "Ficha do JBD-01K",
-        intro: "Dados do folheto do fabricante.",
+        intro: "Dados do fabricante.",
         specs: {
           caption: "Ficha do JLK JBD-01K",
           source: "folheto do JBD-01K, da JLK",
@@ -1338,7 +1338,7 @@ export const lines: Record<string, LineContent> = {
       {
         id: "detecta",
         title: "O que o RBfracture detecta",
-        intro: "Quatro tipos de achado, nas regiões que o folheto da Radiobotics lista.",
+        intro: "Quatro tipos de achado, nas regiões que a Radiobotics informa.",
         cards: [
           {
             title: "Fraturas",
@@ -1386,7 +1386,7 @@ export const lines: Record<string, LineContent> = {
         id: "estudo",
         title: "Estudo com leitores",
         intro:
-          "Estudo multi-leitor de R. Bachmann et al., sobre a detecção de fraturas traumáticas em radiografias do esqueleto apendicular por clínicos de emergência com apoio de IA. Segundo o folheto, a redução geral de fraturas não detectadas foi de 29%, e o maior ganho ocorreu nas fraturas não óbvias. A tabela traz a média de fraturas não detectadas por grupo, com o intervalo entre colchetes.",
+          "Estudo multi-leitor de R. Bachmann et al., sobre a detecção de fraturas traumáticas em radiografias do esqueleto apendicular por clínicos de emergência com apoio de IA. Segundo a Radiobotics, a redução geral de fraturas não detectadas foi de 29%, e o maior ganho ocorreu nas fraturas não óbvias. A tabela traz a média de fraturas não detectadas por grupo, com o intervalo entre colchetes.",
         specs: {
           caption: "Fraturas não detectadas por grupo de leitores, sem e com o auxílio da IA (estudo multi-leitor)",
           source: "R. Bachmann et al., estudo multi-leitor, conforme o folheto do RBfracture",
@@ -1422,7 +1422,7 @@ export const lines: Record<string, LineContent> = {
       {
         id: "ficha",
         title: "Ficha do RBfracture™",
-        intro: "Dados do folheto do fabricante. As instruções de uso estão disponíveis mediante solicitação.",
+        intro: "Dados do fabricante. As instruções de uso estão disponíveis mediante solicitação.",
         specs: {
           caption: "Ficha do Radiobotics RBfracture™",
           source: "folheto do RBfracture, da Radiobotics",
