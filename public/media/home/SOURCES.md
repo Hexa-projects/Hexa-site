@@ -75,13 +75,14 @@ Versões com fundo transparente das mesmas fotos oficiais de produto (nenhum pix
 
 ## HexAI (2026-12-16)
 
-Imagens das páginas do SwiftMR, JLK e Radiobotics, em `../hexai/`. Origem: folhetos de 2026-12-11 (PDF), com as capturas de tela do software extraídas das páginas e convertidas para WebP (largura máxima de 1400 px). Nenhuma imagem traz marca de terceiros.
+Imagens das páginas do SwiftMR, JLK, Radiobotics e VUNO, em `../hexai/`. Origem: folhetos de 2026-12-11 (PDF), com as capturas de tela do software extraídas das páginas e convertidas para WebP (largura máxima de 1400 px). Nenhuma imagem traz marca de terceiros.
 
 | Arquivo | O que é |
 |---|---|
 | `jlk-mamografia-normal.webp`, `jlk-mamografia-suspeito-baixo.webp`, `jlk-mamografia-suspeito-alto.webp` | Capturas do JLK JBD-01K (incidências CC e MLO) nos três cenários ilustrativos: sem lesão, baixa e alta probabilidade |
 | `radiobotics-relatorio-resumo.webp` | Captura do relatório visual ("Summary Report") do RBfracture, com três radiografias de joelho |
 | `radiobotics-quadril.webp` | Radiografia de quadril com a fratura marcada pelo RBfracture |
+| `vuno-interface.webp`, `vuno-pacs.webp` | Capturas do VUNO Med-Chest X-Ray (folheto de 2026-12-11): a interface com um nódulo marcado e o resultado aberto no PACS. A imagem de outro fabricante que o folheto traz ficou de fora |
 
 O hero do SwiftMR reaproveita `showroom/hexai-comparativo.webp` (ver acima) e o card do Careverse na HexAI usa `../careverse/coronary-cta.webp`.
 

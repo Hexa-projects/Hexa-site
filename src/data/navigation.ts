@@ -63,6 +63,7 @@ const hexai: NavItem = {
     { label: "SwiftMR", href: "/solucoes/swiftmr", description: "Ressonância mais rápida" },
     { label: "JLK", href: "/solucoes/jlk", description: "Mamografia" },
     { label: "Radiobotics", href: "/solucoes/radiobotics", description: "Fraturas em raio-X" },
+    { label: "VUNO", href: "/solucoes/vuno", description: "Tórax, cérebro e idade óssea" },
   ],
 };
 

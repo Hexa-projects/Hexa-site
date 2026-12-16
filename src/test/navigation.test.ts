@@ -50,6 +50,7 @@ describe("navegação de 4 itens", () => {
       ["SwiftMR", "/solucoes/swiftmr", "Ressonância mais rápida"],
       ["JLK", "/solucoes/jlk", "Mamografia"],
       ["Radiobotics", "/solucoes/radiobotics", "Fraturas em raio-X"],
+      ["VUNO", "/solucoes/vuno", "Tórax, cérebro e idade óssea"],
     ]);
   });
 

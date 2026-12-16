@@ -32,7 +32,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const clientRedirects = legacyRedirects.filter(({ source }) => /^\/(solucoes|servicos|sobre|estrutura|conteudo|segmentos|cases|area-veterinaria(-hexamedical)?)(\/|$)/.test(source));
 
 // Linhas montadas com o kit (LinePage + lines em src/data/pages/solutions.ts).
-const lineSlugs = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "swiftmr", "jlk", "radiobotics"];
+const lineSlugs = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "swiftmr", "jlk", "radiobotics", "vuno"];
 
 /**
  * As rotas do site (exportadas para os testes montarem com MemoryRouter).

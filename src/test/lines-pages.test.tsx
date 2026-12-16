@@ -10,7 +10,7 @@ import ProductPage from "@/pages/solucoes/ProductPage";
 import { brochures, lines, vetProducts } from "@/data/pages/solutions";
 import { whatsappHref } from "@/data/home";
 
-const LINE_SLUGS = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "swiftmr", "jlk", "radiobotics"] as const;
+const LINE_SLUGS = ["bombas-injetoras", "radiografia-digital", "densitometria", "hexai", "swiftmr", "jlk", "radiobotics", "vuno"] as const;
 
 const renderAt = (url: string) =>
   render(
@@ -246,8 +246,8 @@ describe("topo das páginas de equipamento", () => {
   });
 });
 
-describe("linhas: HexAI reúne as quatro soluções", () => {
-  it("a primeira seção tem 4 cards com link para Careverse, SwiftMR, JLK e Radiobotics, cada um com imagem", () => {
+describe("linhas: HexAI reúne as cinco soluções", () => {
+  it("a primeira seção tem 5 cards com link para Careverse, SwiftMR, JLK, Radiobotics e VUNO, cada um com imagem", () => {
     renderAt("/solucoes/hexai");
     const first = lines.hexai.sections[0];
     expect(first.title).toBe("Soluções HexAI");
@@ -257,6 +257,7 @@ describe("linhas: HexAI reúne as quatro soluções", () => {
       ["SwiftMR", "/solucoes/swiftmr"],
       ["JLK JBD-01K", "/solucoes/jlk"],
       ["Radiobotics RBfracture™", "/solucoes/radiobotics"],
+      ["VUNO", "/solucoes/vuno"],
     ];
     for (const [title, href] of expected) {
       const link = cardLink(region, title);
@@ -266,7 +267,7 @@ describe("linhas: HexAI reúne as quatro soluções", () => {
     expect(region.querySelector("h2")?.closest("section")?.parentElement).not.toBeNull();
   });
 
-  it("o texto de abertura cita as quatro soluções e mantém o VUNO", () => {
+  it("o texto de abertura cita as soluções e o VUNO", () => {
     const { description, lead, eyebrow } = lines.hexai;
     for (const text of [description, lead]) {
       for (const name of ["Careverse", "SwiftMR", "JLK", "Radiobotics", "VUNO"]) expect(text, name).toContain(name);
@@ -333,6 +334,29 @@ describe("linhas: JLK JBD-01K", () => {
   });
 });
 
+describe("linhas: VUNO", () => {
+  it("h1, eyebrow, os 8 achados do Chest X-ray, Anvisa, 60 segundos e os módulos DeepBrain e BoneAge", () => {
+    const { container } = renderAt("/solucoes/vuno");
+    expect(screen.getByRole("heading", { level: 1, name: "VUNO" })).toBeInTheDocument();
+    expect(lines.vuno.eyebrow).toBe("HexAI · Tórax, cérebro e idade óssea");
+    const text = page(container).textContent ?? "";
+    for (const achado of ["Nódulo/massa", "Pneumotórax", "Consolidação", "Tuberculose", "Derrame pleural", "Opacidade intersticial", "Cardiomegalia", "Pneumonia"]) {
+      expect(text, achado).toContain(achado);
+    }
+    expect(text).toContain("82764710001");
+    expect(text).toMatch(/60 segundos/);
+    expect(text).toContain("DeepBrain");
+    expect(text).toContain("BoneAge");
+    expect(text).toMatch(/laudo seguem com o médico/);
+  });
+
+  it("não usa números sem base nem marcas de terceiros", () => {
+    const { container } = renderAt("/solucoes/vuno");
+    const text = page(container).textContent ?? "";
+    for (const bad of [/94/, /98%/, /13%/, /33%/, /80%/, /lunit/i, /future/i]) expect(text, String(bad)).not.toMatch(bad);
+  });
+});
+
 describe("linhas: Radiobotics RBfracture", () => {
   it("h1, eyebrow de raio-X e as quatro categorias de achado", () => {
     renderAt("/solucoes/radiobotics");
@@ -371,7 +395,7 @@ describe("linhas: Radiobotics RBfracture", () => {
 });
 
 describe("as três páginas novas não citam outras marcas", () => {
-  it.each(["swiftmr", "jlk", "radiobotics"] as const)("%s: nada de Future no conteúdo, nos alts nem nos nomes de arquivo", (slug) => {
+  it.each(["swiftmr", "jlk", "radiobotics", "vuno"] as const)("%s: nada de Future no conteúdo, nos alts nem nos nomes de arquivo", (slug) => {
     expect(JSON.stringify(lines[slug])).not.toMatch(/future/i);
     const { container } = renderAt(`/solucoes/${slug}`);
     expect(page(container).textContent).not.toMatch(/future/i);
@@ -380,7 +404,7 @@ describe("as três páginas novas não citam outras marcas", () => {
 
   it("as imagens existem em public/, em WEBP e com até 1400 px de largura", () => {
     const srcs = new Set<string>();
-    for (const slug of ["hexai", "swiftmr", "jlk", "radiobotics"] as const) {
+    for (const slug of ["hexai", "swiftmr", "jlk", "radiobotics", "vuno"] as const) {
       const line = lines[slug];
       if (line.hero) srcs.add(line.hero.src);
       for (const section of line.sections) {
@@ -392,7 +416,7 @@ describe("as três páginas novas não citam outras marcas", () => {
       expect(src, src).toMatch(/\.webp$/);
       expect(fs.existsSync(path.join(process.cwd(), "public", src)), src).toBe(true);
     }
-    for (const slug of ["jlk", "radiobotics"] as const) {
+    for (const slug of ["jlk", "radiobotics", "vuno"] as const) {
       const images = [lines[slug].hero, ...lines[slug].sections.flatMap((s) => [s.media, ...(s.cards ?? []).map((c) => c.image)])];
       for (const image of images) if (image) expect(image.width, image.src).toBeLessThanOrEqual(1400);
     }

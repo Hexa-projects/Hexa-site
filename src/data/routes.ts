@@ -96,6 +96,7 @@ export const publicRoutes: string[] = [
   "/solucoes/swiftmr",
   "/solucoes/jlk",
   "/solucoes/radiobotics",
+  "/solucoes/vuno",
   "/solucoes/careverse",
   "/servicos",
   "/servicos/manutencao",

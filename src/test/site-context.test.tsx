@@ -123,6 +123,7 @@ describe("header e rodapé do site principal", () => {
       ["SwiftMR", "/solucoes/swiftmr"],
       ["JLK", "/solucoes/jlk"],
       ["Radiobotics", "/solucoes/radiobotics"],
+      ["VUNO", "/solucoes/vuno"],
     ]);
     expect(nav.querySelectorAll(".site-nav-panel img")).toHaveLength(0);
   });

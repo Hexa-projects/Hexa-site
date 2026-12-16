@@ -789,6 +789,20 @@ const radioboticsHero: MediaImage = {
   alt: "Relatório visual do RBfracture com três radiografias de joelho: achados marcados em vermelho e a lista de fratura, luxação, derrame e lipohemartrose detectados ou não",
   screen: true,
 };
+const vunoHero: MediaImage = {
+  src: "/media/hexai/vuno-interface.webp",
+  width: 1121,
+  height: 591,
+  alt: "Interface do VUNO Med-Chest X-Ray: lista de exames à esquerda, radiografia de tórax com um nódulo marcado em mapa de calor e a pontuação de anormalidade à direita",
+  screen: true,
+};
+const vunoPacs: MediaImage = {
+  src: "/media/hexai/vuno-pacs.webp",
+  width: 1093,
+  height: 613,
+  alt: "Resultado do VUNO Med-Chest X-Ray aberto no PACS: radiografia de tórax com opacidade intersticial marcada nos dois pulmões",
+  screen: true,
+};
 const careverseCard: MediaImage = {
   src: "/media/careverse/coronary-cta.webp",
   width: 640,
@@ -1085,12 +1099,13 @@ export const lines: Record<string, LineContent> = {
       {
         id: "solucoes",
         title: "Soluções HexAI",
-        intro: "Quatro soluções de inteligência artificial, cada uma com a sua página.",
+        intro: "Cinco soluções de inteligência artificial, cada uma com a sua página.",
         cards: [
           { title: "Careverse", meta: "Cardiovascular e neurológica", body: "Plataforma de inteligência artificial para exames cardiovasculares e neurológicos.", href: "/solucoes/careverse", image: careverseCard },
           { title: "SwiftMR", meta: "Ressonância magnética", body: "Acelera a aquisição dos exames em ressonâncias de todas as marcas e modelos.", href: "/solucoes/swiftmr", image: swiftmrHero },
           { title: "JLK JBD-01K", meta: "Mamografia", body: "Apoio à leitura de mamografias, com percentual de probabilidade e densidade mamária.", href: "/solucoes/jlk", image: jlkHero },
           { title: "Radiobotics RBfracture™", meta: "Raio-X musculoesquelético", body: "Apoio à detecção de fraturas, luxações e derrames articulares em radiografias.", href: "/solucoes/radiobotics", image: radioboticsHero },
+          { title: "VUNO", meta: "Tórax, cérebro e idade óssea", body: "Apoio à leitura do raio-X de tórax, com 8 achados anormais, e módulos para cérebro e idade óssea.", href: "/solucoes/vuno", image: vunoHero },
         ],
       },
       {
@@ -1113,7 +1128,7 @@ export const lines: Record<string, LineContent> = {
       {
         id: "vuno",
         title: "Módulos VUNO",
-        intro: "Ferramentas de apoio à análise e ao fluxo de trabalho da equipe. A interpretação dos exames e o laudo seguem com o médico.",
+        intro: "Ferramentas de apoio à análise e ao fluxo de trabalho da equipe. A interpretação dos exames e o laudo seguem com o médico. Os detalhes estão na página da VUNO.",
         cards: [
           { title: "DeepBrain", meta: "Cérebro", body: "Análise de volume e atrofia cerebral, como apoio na avaliação de demência e Alzheimer." },
           {
@@ -1457,5 +1472,102 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer o Radiobotics RBfracture para o raio-X do meu serviço.",
     contactTitle: "Quero conhecer o RBfracture",
+  },
+
+  /**
+   * VUNO: folheto do VUNO Med-Chest X-Ray (2026-12-11) e os módulos DeepBrain e BoneAge que a HexAI já listava.
+   * Ficam de fora os números sem base informada no folheto (94-98% de exatidão, 13% e 33% no tempo de leitura,
+   * mais de 80% no tempo de análise) e a imagem de outro fabricante que o folheto traz.
+   */
+  vuno: {
+    slug: "vuno",
+    title: "VUNO",
+    crumb: "VUNO",
+    docTitle: "VUNO, inteligência artificial para raio-X de tórax, cérebro e idade óssea",
+    description:
+      "VUNO, na HexAI: o VUNO Med-Chest X-Ray apoia a leitura do raio-X de tórax com 8 achados anormais, localização e pontuação, e os módulos DeepBrain e BoneAge apoiam a análise de cérebro e de idade óssea.",
+    eyebrow: "HexAI · Tórax, cérebro e idade óssea",
+    lead: "Inteligência artificial de apoio ao diagnóstico por imagem. O VUNO Med-Chest X-Ray sinaliza suspeitas de anormalidades no raio-X de tórax, com a localização e a pontuação de cada achado, e os módulos DeepBrain e BoneAge apoiam a análise de cérebro e de idade óssea.",
+    hero: vunoHero,
+    secondary: { label: "Ver os achados", href: "/solucoes/vuno#chest-x-ray" },
+    sections: [
+      {
+        id: "chest-x-ray",
+        title: "VUNO Med-Chest X-Ray",
+        intro:
+          "Sistema de suporte ao diagnóstico, baseado em IA, para anormalidades no raio-X de tórax. Ele detecta e sinaliza suspeitas de anormalidades torácicas indicativas de grandes doenças pulmonares e informa a localização e a pontuação de cada achado.",
+        cards: [
+          { title: "Nódulo/massa", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Pneumotórax", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Consolidação", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Tuberculose", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Derrame pleural", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Opacidade intersticial", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Cardiomegalia", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+          { title: "Pneumonia", meta: "Achado radiológico", body: "Sinalizado com localização e pontuação de anormalidade." },
+        ],
+      },
+      {
+        id: "recursos",
+        title: "Recursos e integração",
+        intro: "O resultado aparece no PACS, no fluxo de leitura que o serviço já usa.",
+        media: vunoPacs,
+        points: [
+          "Localização do achado, pontuação da anormalidade e relatório de IA",
+          "Detecção de anomalias em até 60 segundos",
+          "Integração com o PACS",
+          "Serviço em nuvem, sem instalação adicional de servidor, ou incorporado ao aparelho de raio-X, sem acesso à internet",
+          "Segundo a VUNO, a ferramenta melhorou o desempenho de leitura de radiologistas torácicos, radiologistas gerais e residentes",
+          SUPPORT_NOTE,
+        ],
+      },
+      {
+        id: "modulos",
+        title: "Outros módulos VUNO",
+        intro: "Módulos de apoio à análise de cérebro e de idade óssea.",
+        cards: [
+          { title: "DeepBrain", meta: "Cérebro", body: "Análise de volume e atrofia cerebral, como apoio na avaliação de demência e Alzheimer." },
+          { title: "BoneAge", meta: "Idade óssea", body: "Avaliação automatizada da idade óssea." },
+        ],
+      },
+      {
+        id: "ficha",
+        title: "Ficha do VUNO Med-Chest X-Ray",
+        intro: "Dados do fabricante.",
+        specs: {
+          caption: "Ficha do VUNO Med-Chest X-Ray",
+          source: "folheto do VUNO Med-Chest X-Ray, da VUNO",
+          rows: [
+            ["Fabricante", "VUNO"],
+            ["Registro Anvisa", "82764710001"],
+            ["Exame", "Raio-X de tórax"],
+            ["Achados", "8: nódulo/massa, pneumotórax, consolidação, tuberculose, derrame pleural, opacidade intersticial, cardiomegalia e pneumonia"],
+            ["Resultado", "Localização, pontuação da anormalidade e relatório de IA"],
+            ["Tempo de detecção", "Até 60 segundos"],
+            ["Integração", "PACS; em nuvem ou incorporado ao aparelho de raio-X"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "O VUNO faz o laudo?",
+        a: "Não. É uma ferramenta de apoio. A interpretação dos exames e o laudo seguem com o médico.",
+      },
+      {
+        q: "Preciso de um servidor novo?",
+        a: "Não necessariamente. O VUNO Med-Chest X-Ray funciona como serviço em nuvem, sem instalação adicional de servidor, ou incorporado ao aparelho de raio-X, sem acesso à internet.",
+      },
+      {
+        q: "Quais achados o Chest X-ray sinaliza?",
+        a: "Oito: nódulo/massa, pneumotórax, consolidação, tuberculose, derrame pleural, opacidade intersticial, cardiomegalia e pneumonia.",
+      },
+      {
+        q: "O VUNO tem registro na Anvisa?",
+        a: "O VUNO Med-Chest X-Ray tem o registro Anvisa 82764710001.",
+      },
+    ],
+    whatsappText: "Olá! Quero conhecer a VUNO para o meu serviço de imagem.",
+    contactTitle: "Quero conhecer a VUNO",
   },
 };
