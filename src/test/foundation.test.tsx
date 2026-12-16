@@ -43,10 +43,11 @@ describe("cabeçalho e rodapé", () => {
     expect(screen.getAllByAltText("Hexamedical")[0]).toHaveAttribute("src", "/assets/brand/hexamedical-logo.webp");
   });
 
-  it("o rodapé mantém telefone e e-mail comerciais", () => {
+  it("o rodapé mantém o e-mail comercial e não mostra telefone para ligar", () => {
     renderAt(<Layout><p>x</p></Layout>, "/contato");
     const footer = screen.getByRole("contentinfo");
-    expect(footer.querySelector('a[href="tel:+5511973140914"]')).not.toBeNull();
+    expect(footer.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(footer.textContent).not.toContain("97314");
     expect(footer.querySelector('a[href="mailto:comercial@hexamedical.com.br"]')).not.toBeNull();
   });
 });

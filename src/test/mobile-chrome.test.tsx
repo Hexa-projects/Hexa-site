@@ -104,11 +104,12 @@ describe("cabeçalho, menu, barra fixa e rodapé no celular", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("tem a barra fixa com Ligar e WhatsApp", () => {
+  it("tem a barra fixa com WhatsApp e E-mail, sem Ligar", () => {
     setMobile(true);
     renderLayout();
     const dock = screen.getByRole("navigation", { name: "Atalhos de contato" });
-    expect(within(dock).getByRole("link", { name: "Ligar" })).toHaveAttribute("href", "tel:+5511973140914");
+    expect(within(dock).queryByRole("link", { name: "Ligar" })).toBeNull();
+    expect(within(dock).getByRole("link", { name: "E-mail" })).toHaveAttribute("href", "mailto:comercial@hexamedical.com.br");
     expect(within(dock).getByRole("link", { name: "WhatsApp" }).getAttribute("href")).toContain("wa.me");
     expect(document.body).toHaveClass("has-dock");
   });

@@ -3,7 +3,7 @@ import PageLink from "./PageLink";
 
 export type Channel = {
   label: string;
-  /** O dado em si (telefone, e-mail, horário), como texto que dá para selecionar e copiar. */
+  /** O dado em si (e-mail, horário), como texto que dá para selecionar e copiar. */
   value: string;
   /** Atalho ao lado do texto: ligar, escrever, abrir a página. */
   action?: { label: string; href: string };

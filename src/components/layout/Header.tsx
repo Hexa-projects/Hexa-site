@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Menu, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { whatsappHref } from "@/data/home";
 import { useCompactHeader } from "@/hooks/useCompactHeader";
-import { COMMERCIAL_EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/data/pages/company";
+import { COMMERCIAL_EMAIL } from "@/data/pages/company";
 import { OPEN_MENU_EVENT, openMobileMenu, type OpenMenuDetail } from "@/lib/mobileMenu";
 import MobileMenu from "./MobileMenu";
 import NavAnchor from "./NavAnchor";
@@ -102,10 +102,6 @@ const Header = () => {
             <SiteBrand width={176} height={45} />
 
             <div className="site-header__contacts">
-              <a href={PHONE_TEL} className="site-header__contact">
-                <Phone aria-hidden="true" />
-                <span>{PHONE_DISPLAY}</span>
-              </a>
               <a
                 href={whatsappHref(site.whatsappMessage)}
                 target="_blank"

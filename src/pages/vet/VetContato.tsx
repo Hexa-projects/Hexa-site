@@ -6,7 +6,7 @@ import ChannelList from "@/components/page/ChannelList";
 import PageContact from "@/components/page/PageContact";
 import { vetContact, vetPages } from "@/data/pages/vet";
 
-/** /contato do Vet: a triagem por WhatsApp com a mensagem do Vet, telefone, e-mail e horário. Sem formulário. */
+/** /contato do Vet: a triagem por WhatsApp com a mensagem do Vet, WhatsApp, e-mail e horário. Sem formulário. */
 const VetContato = () => {
   const { basePath } = useSite();
   const page = vetContact(basePath);

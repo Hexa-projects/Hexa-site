@@ -8,7 +8,7 @@ import { triage } from "@/data/home";
 import { contactPage } from "@/data/pages/company";
 
 /**
- * /contato: a triagem completa por WhatsApp, depois telefone, e-mail e horário como texto, e a Ouvidoria.
+ * /contato: a triagem completa por WhatsApp, depois WhatsApp, e-mail e horário (sem telefone para ligar), e a Ouvidoria.
  * Sem formulário. A triagem aqui não mostra "Ver todos os canais" (seria um link para a própria página).
  */
 const ContatoPage = () => (

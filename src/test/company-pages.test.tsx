@@ -103,17 +103,18 @@ describe("contato", () => {
     for (const path of triage) expect(hrefs).toContain(whatsappHref(path.whatsappText));
   });
 
-  it("mostra telefone, e-mail e horário como texto selecionável", () => {
+  it("mostra WhatsApp (só mensagens), e-mail e horário, sem telefone para ligar", () => {
     const { container } = renderAt("/contato");
     // O rodapé também mostra os canais; aqui vale o conteúdo da página.
-    const phone = within(page(container)).getByText("+55 11 97314-0914");
+    expect(within(page(container)).getByText("Somente mensagens")).toBeInTheDocument();
+    expect(page(container).textContent).not.toContain("97314");
+    expect(page(container).querySelector('a[href^="tel:"]')).toBeNull();
     const email = within(page(container)).getByText("comercial@hexamedical.com.br");
-    expect(phone.closest("a")).toBeNull();
     expect(email.closest("a")).toBeNull();
     expect(screen.getByText(/segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado/i)).toBeInTheDocument();
-    // Conveniências: ligar e escrever, ao lado do texto.
+    // Conveniências: abrir o WhatsApp e escrever, ao lado do texto.
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(hrefs).toContain("tel:+5511973140914");
+    expect(hrefs.some((href) => href?.startsWith("https://wa.me/"))).toBe(true);
     expect(hrefs).toContain("mailto:comercial@hexamedical.com.br");
   });
 
