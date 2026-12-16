@@ -34,16 +34,16 @@ const renderHeader = (path = "/servicos") =>
   );
 
 describe("header largo (a partir de 1100 px)", () => {
-  it("tem a barra principal com os 4 itens do desenho", () => {
+  it("tem a barra principal com os 5 itens (desenho mais a Ouvidoria)", () => {
     setQueries();
     renderHeader();
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
     const labels = mainSite("www.hexamedical.com.br").navigation.map((item) => item.label);
-    expect(labels).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Linha Veterinária"]);
+    expect(labels).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Ouvidoria", "Linha Veterinária"]);
     for (const label of labels) {
       expect(within(nav).getByRole("link", { name: new RegExp(`^${label}`) })).toBeInTheDocument();
     }
-    expect(nav.querySelectorAll(".site-nav-item")).toHaveLength(4);
+    expect(nav.querySelectorAll(".site-nav-item")).toHaveLength(5);
   });
 
   it("só entradas com lista ganham aria-expanded; abre no foco e Esc devolve o foco ao link", () => {
@@ -51,6 +51,10 @@ describe("header largo (a partir de 1100 px)", () => {
     renderHeader();
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
     expect(within(nav).getByRole("link", { name: "Linha Veterinária" })).not.toHaveAttribute("aria-expanded");
+    const ouvidoria = within(nav).getByRole("link", { name: "Ouvidoria" });
+    expect(ouvidoria).toHaveAttribute("href", "/ouvidoria");
+    expect(ouvidoria).not.toHaveAttribute("aria-expanded");
+    expect(ouvidoria).not.toHaveClass("site-nav-link--button");
     const trigger = within(nav).getByRole("link", { name: "Ressonância Magnética" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByText("Musculoesquelética e coluna")).toBeNull();
@@ -136,7 +140,8 @@ describe("header compacto (até 1099 px)", () => {
     expect(document.body).not.toHaveClass("has-dock");
     fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
     const dialog = screen.getByRole("dialog", { name: "Menu" });
-    expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(4);
+    expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(5);
+    expect(within(dialog).getByRole("link", { name: "Ouvidoria" })).toHaveAttribute("href", "/ouvidoria");
     // Entrada sem filhos: uma linha só, com o link dela (a Linha Veterinária é externa ao app, então vira <a>).
     expect(within(dialog).getByRole("link", { name: "Linha Veterinária" })).toHaveAttribute("href", "https://vet.hexamedical.com.br/");
     // Entrada com filhos: título como link e filhos em linhas.

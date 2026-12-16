@@ -72,6 +72,8 @@ export const mainNavigation = (hostname: string): NavItem[] => [
   company,
   resonance,
   hexai,
+  // Ouvidoria como entrada própria do header, sem lista (pedido do Lucas em 2026-12-16).
+  { label: "Ouvidoria", href: "/ouvidoria" },
   { label: "Linha Veterinária", href: vetEntryHref(hostname), external: true, variant: "button" },
 ];
 

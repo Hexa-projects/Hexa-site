@@ -80,12 +80,12 @@ describe("mainSite e sitePath", () => {
 });
 
 describe("header e rodapé do site principal", () => {
-  it("o header tem os 4 itens, nessa ordem, e o botão aponta conforme o host", () => {
+  it("o header tem os 5 itens, nessa ordem, e o botão aponta conforme o host", () => {
     setQueries();
     renderWith(mainSite("www.hexamedical.com.br"), <Header />);
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
     const items = Array.from(nav.querySelectorAll(".site-nav-item")).map((el) => el.querySelector(".site-nav-link")!.textContent);
-    expect(items).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Linha Veterinária"]);
+    expect(items).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Ouvidoria", "Linha Veterinária"]);
     const vet = within(nav).getByRole("link", { name: "Linha Veterinária" });
     expect(vet).toHaveAttribute("href", "https://vet.hexamedical.com.br/");
     expect(vet).toHaveClass("site-nav-link--button");
@@ -128,14 +128,15 @@ describe("header e rodapé do site principal", () => {
     expect(nav.querySelectorAll(".site-nav-panel img")).toHaveLength(0);
   });
 
-  it("A Hexamedical não tem Ouvidoria no header; o rodapé tem", () => {
+  it("a Ouvidoria é entrada própria do header (fora da lista de A Hexamedical) e continua no rodapé", () => {
     setQueries();
     renderWith(mainSite("localhost"), <Layout><p>x</p></Layout>);
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
     fireEvent.mouseEnter(within(nav).getByRole("link", { name: "A Hexamedical" }).closest(".site-nav-item")!);
     const panel = nav.querySelector<HTMLElement>(".site-nav-panel")!;
     expect(within(panel).getAllByRole("link").map((a) => a.textContent)).toEqual(["Sobre nós", "Blog", "Contato"]);
-    expect(within(nav).queryByRole("link", { name: "Ouvidoria" })).toBeNull();
+    expect(within(panel).queryByRole("link", { name: "Ouvidoria" })).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Ouvidoria" })).toHaveAttribute("href", "/ouvidoria");
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByRole("link", { name: "Ouvidoria" })).toHaveAttribute("href", "/ouvidoria");
   });
