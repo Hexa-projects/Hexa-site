@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { handleSiteLead, type LeadRequest } from "@/server/siteLeadHandler";
-import { SITE_LEAD_CONSENT_VERSION } from "@/server/siteLead";
+import { SITE_LEAD_CONSENT_VERSION, buildContactEmailBody, validateSiteLead, type SiteLead } from "@/server/siteLead";
 
 const env = {
   HEXAOS_SITE_LEAD_ENDPOINT: "https://hexaos.example/functions/v1/meta-lead-webhook",
@@ -154,5 +154,89 @@ describe("/api/site-lead", () => {
       }),
     });
     expect(network.statusCode).toBe(502);
+  });
+
+  describe("cópia por e-mail para contato@", () => {
+    const emailEnv = { ...env, HEXAOS_SITE_CONTACT_EMAIL_ENDPOINT: "https://hexaos.example/functions/v1/site-contact-email" };
+    const call = (fn: ReturnType<typeof vi.fn>, i: number) => fn.mock.calls[i] as unknown as [string, RequestInit];
+
+    it("depois de gravar, chama a função de e-mail com o mesmo segredo e o corpo do contato", async () => {
+      const res = fakeRes();
+      const fetchImpl = okFetch();
+      await handleSiteLead(req({ body: { ...lead, message: "Linha 1\nLinha 2", topic: "Magnifico Open" } }), res, { env: emailEnv, fetchImpl });
+      expect(res.statusCode).toBe(200);
+      expect(res.body).toEqual({ ok: true });
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      const [url, init] = call(fetchImpl, 1);
+      expect(url).toBe(emailEnv.HEXAOS_SITE_CONTACT_EMAIL_ENDPOINT);
+      expect((init.headers as Record<string, string>)["x-hexaos-webhook-secret"]).toBe("segredo-de-teste");
+      expect(JSON.parse(String(init.body))).toEqual({
+        assunto: "Quero um equipamento",
+        nome: "Maria Souza",
+        empresa: "Clínica Exemplo",
+        whatsapp: "11987654321",
+        email: "maria@clinica.com.br",
+        mensagem: "Linha 1\nLinha 2",
+        contexto: "Magnifico Open",
+        pagina: "https://www.hexamedical.com.br/contato",
+      });
+    });
+
+    it("falha ou erro de rede no e-mail não derruba o contato", async () => {
+      const failing = vi.fn(async (url: string) =>
+        url.includes("site-contact-email") ? new Response("{}", { status: 502 }) : new Response("{}", { status: 201 }),
+      );
+      const res = fakeRes();
+      await handleSiteLead(req(), res, { env: emailEnv, fetchImpl: failing });
+      expect(res.statusCode).toBe(200);
+      expect(res.body).toEqual({ ok: true });
+
+      const throwing = vi.fn(async (url: string) => {
+        if (url.includes("site-contact-email")) throw new Error("rede");
+        return new Response("{}", { status: 201 });
+      });
+      const res2 = fakeRes();
+      await handleSiteLead(req(), res2, { env: emailEnv, fetchImpl: throwing });
+      expect(res2.statusCode).toBe(200);
+    });
+
+    it("reenvio do mesmo contato (deduplicated) não manda um segundo e-mail", async () => {
+      const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ ok: true, deduplicated: true }), { status: 200 }));
+      const res = fakeRes();
+      await handleSiteLead(req(), res, { env: emailEnv, fetchImpl });
+      expect(res.statusCode).toBe(200);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
+    it("sem a variável do e-mail, só grava o lead", async () => {
+      const fetchImpl = okFetch();
+      const res = fakeRes();
+      await handleSiteLead(req(), res, { env, fetchImpl });
+      expect(res.statusCode).toBe(200);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
+    it("se o HexaOS não gravou, não manda e-mail", async () => {
+      const fetchImpl = vi.fn(async () => new Response("{}", { status: 500 }));
+      const res = fakeRes();
+      await handleSiteLead(req(), res, { env: emailEnv, fetchImpl });
+      expect(res.statusCode).toBe(502);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
+    it("o corpo do e-mail usa o rótulo do assunto e deixa campos vazios como texto vazio", () => {
+      const result = validateSiteLead(lead);
+      const value = (result as { value: SiteLead }).value;
+      expect(buildContactEmailBody(value)).toEqual({
+        assunto: "Quero um equipamento",
+        nome: "Maria Souza",
+        empresa: "Clínica Exemplo",
+        whatsapp: "11987654321",
+        email: "maria@clinica.com.br",
+        mensagem: "",
+        contexto: "",
+        pagina: "https://www.hexamedical.com.br/contato",
+      });
+    });
   });
 });
