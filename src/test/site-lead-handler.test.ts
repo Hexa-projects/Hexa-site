@@ -208,6 +208,16 @@ describe("/api/site-lead", () => {
       expect(fetchImpl).toHaveBeenCalledTimes(1);
     });
 
+    it("o e-mail só usa o tempo que sobra: se a gravação já passou de 7 s, a cópia não é tentada", async () => {
+      const fetchImpl = okFetch();
+      const times = [1_000_000, 1_007_500];
+      const clock = vi.fn(() => times.shift() ?? 1_007_500);
+      const res = fakeRes();
+      await handleSiteLead(req(), res, { env: emailEnv, fetchImpl, clock });
+      expect(res.statusCode).toBe(200);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
     it("sem a variável do e-mail, só grava o lead", async () => {
       const fetchImpl = okFetch();
       const res = fakeRes();
