@@ -1,5 +1,4 @@
 import { SITE_EMAIL } from "@/data/companyIdentity";
-import { homeMedia } from "@/data/homeMedia";
 import { companyFacts, whatsappHref } from "@/data/home";
 import { OUVIDORIA_EMAIL } from "@/data/ouvidoria";
 import type { PageCard } from "@/components/page/CardGrid";
@@ -47,7 +46,20 @@ export const companyPage = {
     "Depois da instalação, o contato continua o mesmo. Nossa equipe de campo faz a manutenção em todo o país, e o laboratório próprio tenta recuperar a peça com defeito antes de propor uma troca.",
   facts: companyFacts,
   structureIntro: "O centro técnico da Hexamedical reúne salas de teste, laboratórios, treinamento e showroom.",
-  structureMedia: homeMedia.stages.laboratorio,
+  /** Fotos reais da landing page da Hexamedical (pedido do Lucas em 2026-12-17); origem em public/media/empresa/SOURCES.md. */
+  structureMedia: {
+    src: "/media/empresa/tecnico-magnifico.webp",
+    width: 1280,
+    height: 960,
+    alt: "Técnico ajustando a ressonância aberta Esaote Magnifico Open",
+  },
+  heroMedia: {
+    src: "/media/empresa/equipe-estande.webp",
+    width: 1280,
+    height: 960,
+    alt: "Equipe da Hexamedical no estande da empresa, com a marca Careverse e uma ressonância aberta Esaote ao fundo",
+  },
+
   // Site atual, /estrutura/.
   structure: [
     "3 salas de teste para tomografia, raio-X e mamografia",
