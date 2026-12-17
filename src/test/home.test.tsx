@@ -32,6 +32,7 @@ describe("home", () => {
       .map((heading) => heading.textContent);
     expect(sectionTitles).toEqual([
       homeBanners[0].title,
+      "Ressonância onde não há ressonância",
       "Quem vende também instala e conserta",
       "Especialidades",
       "Serviços",

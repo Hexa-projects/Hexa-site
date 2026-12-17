@@ -1,0 +1,92 @@
+/* Bloco da Carreta da Saúde (home) e vídeo da página /solucoes/unidade-movel. Tema branco e laranja, sem fundo escuro. */
+
+.unit-spot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+  align-items: center;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-9) var(--gutter);
+}
+
+.unit-spot__copy {
+  min-width: 0;
+}
+
+.unit-spot__copy p {
+  max-width: 52ch;
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.unit-spot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+  margin-top: var(--space-6);
+}
+
+.unit-spot__media {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.unit-spot__media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 767px) {
+  .unit-spot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 32px 20px 8px;
+  }
+
+  .unit-spot h2 {
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+  }
+
+  .unit-spot__copy p {
+    font-size: 1rem;
+  }
+
+  .unit-spot__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .unit-spot__actions .button {
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .unit-spot__media {
+    order: 2;
+    border-radius: 14px;
+  }
+}
+
+/* Página da unidade móvel: botão de proposta. */
+.unit-cta {
+  display: flex;
+}
+
+@media (max-width: 767px) {
+  .unit-cta .button {
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+  }
+}

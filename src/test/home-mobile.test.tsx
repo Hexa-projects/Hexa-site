@@ -42,6 +42,15 @@ describe("home do celular", () => {
     expect(screen.getByRole("link", { name: "Falar com especialista" })).toHaveAttribute("href", "#contato");
   });
 
+  it("tem o bloco da Carreta da Saúde logo depois do carrossel, com o vídeo sem pré-carga", () => {
+    setMobile(true);
+    const { container } = renderHome();
+    const region = screen.getByRole("region", { name: "Ressonância onde não há ressonância" });
+    expect(screen.getByRole("region", { name: "Destaques" }).compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(region.querySelector("video")).toHaveAttribute("preload", "none");
+    expect(container.querySelector(".home-m")).toContainElement(region);
+  });
+
   it("o campo de busca da abertura abre o menu com foco na busca", () => {
     setMobile(true);
     renderHome();

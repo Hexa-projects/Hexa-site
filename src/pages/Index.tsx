@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
 import HomeBanners from "@/components/home/HomeBanners";
+import MobileUnitSpotlight from "@/components/home/MobileUnitSpotlight";
 import Specialties from "@/components/home/Specialties";
 import HomeServices from "@/components/home/HomeServices";
 import PartnerBrands from "@/components/home/PartnerBrands";
@@ -33,6 +34,7 @@ const DesktopHome = () => (
     <div className="home">
       <HomeBanners />
       <div className="home__light">
+        <MobileUnitSpotlight />
         <CompanyFacts items={companyFacts} />
         <Specialties />
         <HomeServices />

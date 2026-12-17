@@ -1,6 +1,7 @@
 import { ChevronRight, Search } from "lucide-react";
 import { companyFacts, lifecycle, triage, whatsappHref } from "@/data/home";
 import HomeBanners from "@/components/home/HomeBanners";
+import MobileUnitSpotlight from "@/components/home/MobileUnitSpotlight";
 import PartnerBrands from "@/components/home/PartnerBrands";
 import { openMobileMenu } from "@/lib/mobileMenu";
 import MobileCatalog from "./MobileCatalog";
@@ -25,6 +26,8 @@ const MobileHome = () => {
           <span>Buscar equipamento ou serviço</span>
         </button>
       </div>
+
+      <MobileUnitSpotlight />
 
       <dl className="home-m__band" aria-label="A Hexamedical em números">
         {companyFacts.map((fact) => (
