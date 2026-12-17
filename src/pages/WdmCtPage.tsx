@@ -132,7 +132,7 @@ export default function WdmCtPage({ product, standalone = false }: { product: Wd
   const otherSlug = isLite ? "turbotom-1s-vet" : "turbotom-1s-lite-vet";
   const otherName = isLite ? "TurboTom 1S-VET" : "TurboTom 1S LITE VET";
   const whatsapp = `https://wa.me/5511973140914?text=${encodeURIComponent(`Olá! Gostaria de falar com um especialista sobre uma avaliação técnica do ${product.name} para minha instituição veterinária.`)}`;
-  const email = `mailto:comercial@hexamedical.com.br?subject=${encodeURIComponent(`Avaliação técnica - ${product.name}`)}`;
+  const email = `mailto:contato@hexamedical.com.br?subject=${encodeURIComponent(`Avaliação técnica - ${product.name}`)}`;
   const assetUrl = (path: string) => standalone ? `/wdm-ct-assets${path}` : path;
   const PageWrapper = standalone ? Fragment : Layout;
 

@@ -90,7 +90,7 @@ describe("header largo (a partir de 1100 px)", () => {
     const header = screen.getByRole("banner");
     expect(header.querySelector('a[href^="tel:"]')).toBeNull();
     expect(header.textContent).not.toContain("97314");
-    expect(header.querySelector('a[href="mailto:comercial@hexamedical.com.br"]')).not.toBeNull();
+    expect(header.querySelector('a[href="mailto:contato@hexamedical.com.br"]')).not.toBeNull();
     const wa = header.querySelector<HTMLAnchorElement>('a[href*="wa.me"]')!;
     expect(wa).toHaveAttribute("target", "_blank");
     expect(within(header).getByRole("button", { name: "Buscar" })).toBeInTheDocument();
@@ -144,7 +144,7 @@ describe("header compacto (até 1099 px)", () => {
     expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(5);
     expect(dialog.querySelector('a[href^="tel:"]')).toBeNull();
     expect(within(dialog).queryByRole("link", { name: "Ligar" })).toBeNull();
-    expect(within(dialog).getByRole("link", { name: "E-mail" })).toHaveAttribute("href", "mailto:comercial@hexamedical.com.br");
+    expect(within(dialog).getByRole("link", { name: "E-mail" })).toHaveAttribute("href", "mailto:contato@hexamedical.com.br");
     expect(within(dialog).getByRole("link", { name: "Ouvidoria" })).toHaveAttribute("href", "/ouvidoria");
     // Entrada sem filhos: uma linha só, com o link dela (a Linha Veterinária é externa ao app, então vira <a>).
     expect(within(dialog).getByRole("link", { name: "Linha Veterinária" })).toHaveAttribute("href", "https://vet.hexamedical.com.br/");

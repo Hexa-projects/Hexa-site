@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Building2 } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import SocialLinks from "@/components/page/SocialLinks";
 import { COMPANY } from "@/data/companyIdentity";
 import { COMMERCIAL_EMAIL, OPENING_HOURS, contactPage } from "@/data/pages/company";
@@ -8,7 +8,7 @@ import "@/styles/site-lead.css";
 const whatsapp = contactPage.channels.find((channel) => channel.label === "WhatsApp");
 
 /**
- * "A Hexamedical": endereço, razão social e CNPJ, e-mail comercial, WhatsApp (só mensagens), horário e redes sociais.
+ * "A Hexamedical": endereço, e-mail, WhatsApp (só mensagens), horário e redes sociais.
  * Sem telefone para ligar e sem mapa (decisão de 2026-12-16 e 2026-12-17).
  */
 const CompanyInfo = () => {
@@ -34,17 +34,7 @@ const CompanyInfo = () => {
         </div>
         <div>
           <dt>
-            <Building2 aria-hidden="true" /> Empresa
-          </dt>
-          <dd>
-            {COMPANY.legalName}
-            <br />
-            CNPJ {COMPANY.cnpj}
-          </dd>
-        </div>
-        <div>
-          <dt>
-            <Mail aria-hidden="true" /> E-mail comercial
+            <Mail aria-hidden="true" /> E-mail
           </dt>
           <dd>
             <a href={`mailto:${COMMERCIAL_EMAIL}`}>{COMMERCIAL_EMAIL}</a>

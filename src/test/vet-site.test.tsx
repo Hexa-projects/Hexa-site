@@ -207,7 +207,7 @@ describe("contato Vet", () => {
     const links = hrefs(page());
     expect(links.some((href) => href.startsWith("https://wa.me/") && decodeURIComponent(href).includes("Hexamedical Vet"))).toBe(true);
     expect(links.some((href) => href.startsWith("tel:"))).toBe(false);
-    expect(links.some((href) => href.startsWith("mailto:comercial@"))).toBe(true);
+    expect(links.some((href) => href.startsWith("mailto:contato@"))).toBe(true);
     const forms = Array.from(document.querySelectorAll("form"));
     expect(forms).toHaveLength(1);
     expect(forms[0].closest(".lead-dialog")).not.toBeNull();

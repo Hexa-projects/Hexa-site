@@ -109,7 +109,7 @@ describe("cabeçalho, menu, barra fixa e rodapé no celular", () => {
     renderLayout();
     const dock = screen.getByRole("navigation", { name: "Atalhos de contato" });
     expect(within(dock).queryByRole("link", { name: "Ligar" })).toBeNull();
-    expect(within(dock).getByRole("link", { name: "E-mail" })).toHaveAttribute("href", "mailto:comercial@hexamedical.com.br");
+    expect(within(dock).getByRole("link", { name: "E-mail" })).toHaveAttribute("href", "mailto:contato@hexamedical.com.br");
     expect(within(dock).getByRole("link", { name: "WhatsApp" }).getAttribute("href")).toContain("wa.me");
     expect(document.body).toHaveClass("has-dock");
   });
