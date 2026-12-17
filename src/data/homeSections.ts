@@ -12,6 +12,23 @@ export const specialties: PageCard[] = [
   { title: "Veterinária", meta: "Esaote e WDM", href: vetEntryHref(currentHostname()), image: cutouts.ispace },
 ];
 
+/** Roteador "Comece pelo seu caso" (home, depois do bloco da carreta): cada cartão leva ao destino do perfil, com um benefício sem número. */
+export const caseRouterCopy = {
+  title: "Comece pelo seu caso",
+  intro: "Ressonância, imagem e serviço técnico com a mesma equipe, do projeto à manutenção.",
+};
+
+export type CaseRoute = { id: string; title: string; body: string; href: string };
+
+export const caseRoutes: CaseRoute[] = [
+  { id: "clinicas", title: "Clínicas de imagem", body: "Ressonância aberta para deixar de mandar exame para fora", href: "/solucoes/clinicas-de-imagem" },
+  { id: "ortopedia", title: "Ortopedia", body: "Exame e tratamento na mesma clínica", href: "/solucoes/ortopedia" },
+  { id: "prefeituras", title: "Prefeituras e interior", body: "A Carreta da Saúde leva a ressonância até a cidade", href: "/solucoes/unidade-movel" },
+  { id: "cardiologia", title: "Cardiologia com IA", body: "Careverse para apoiar a análise coronariana", href: "/solucoes/careverse" },
+  { id: "veterinaria", title: "Veterinária", body: "Ressonância e tomografia para clínicas e hospitais veterinários", href: vetEntryHref(currentHostname()) },
+  { id: "manutencao", title: "Preciso de manutenção", body: "Equipe técnica em todo o Brasil e laboratório próprio", href: "/servicos/manutencao" },
+];
+
 export type PartnerBrand = { name: string; logo: string; width: number; height: number };
 
 const logo = (name: string, file: string, width: number, height: number): PartnerBrand => ({

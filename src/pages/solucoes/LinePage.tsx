@@ -49,7 +49,7 @@ const LinePage = ({ slug }: { slug: string }) => {
         </PageSection>
       )}
 
-      <PageContact paths={contactPaths({ title: line.contactTitle, whatsappText: line.whatsappText })} />
+      <PageContact paths={contactPaths({ title: line.contactTitle, whatsappText: line.whatsappText, body: line.contactBody })} />
     </PageShell>
   );
 };

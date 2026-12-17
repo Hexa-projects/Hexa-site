@@ -47,6 +47,7 @@ describe("home larga: seções por especialidade", () => {
     expect(titles).toEqual([
       homeBanners[0].title,
       "Ressonância onde não há ressonância",
+      "Comece pelo seu caso",
       "Quem vende também instala e conserta",
       "Especialidades",
       "Serviços",

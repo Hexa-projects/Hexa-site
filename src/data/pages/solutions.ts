@@ -70,9 +70,9 @@ export const heroCutouts = {
 };
 
 /** Caminhos de contato: o primeiro abre a conversa com a mensagem da página; manutenção e reparo seguem os da home. */
-export function contactPaths(first: { title: string; whatsappText: string; href?: string; linkLabel?: string }): TriagePath[] {
+export function contactPaths(first: { title: string; whatsappText: string; href?: string; linkLabel?: string; body?: string }): TriagePath[] {
   const [buy, ...rest] = triage;
-  return [{ ...buy, title: first.title, whatsappText: first.whatsappText, href: first.href ?? buy.href, linkLabel: first.linkLabel ?? buy.linkLabel }, ...rest];
+  return [{ ...buy, title: first.title, body: first.body ?? buy.body, whatsappText: first.whatsappText, href: first.href ?? buy.href, linkLabel: first.linkLabel ?? buy.linkLabel }, ...rest];
 }
 
 /* ---------- Hub ---------- */
@@ -248,10 +248,9 @@ export const rmLine = {
           "Coluna e articulações, deitado ou com carga",
         ],
       },
-      { label: "Campo magnético", values: ["0,31 T", "0,25 T", "0,4 T", "sob consulta"] },
+      { label: "Campo magnético", values: ["0,31 T", "0,25 T", "0,4 T", "informado na proposta técnica"] },
       { label: "Área de instalação", values: ["a partir de 9 m²", "a partir de 20 m²", "cerca de 20 m²", "a partir de 23 m²"] },
       { label: "Consumo de energia", values: ["menos de 1 kW", "2 kW em aquisição", "até 3 kW", "menos de 3 kW"] },
-      { label: "Alimentação", values: ["110/220 V", "monofásica", "monofásica 220 V", "sob consulta"] },
     ],
   } satisfies CompareTableData,
   /** Da home (src/data/home.ts): o que a Hexamedical faz em torno da ressonância. */
@@ -766,6 +765,8 @@ export type LineContent = {
   faq?: { q: string; a: string }[];
   whatsappText: string;
   contactTitle: string;
+  /** Texto do primeiro caminho do fechamento; sem ele, vale o da home ("A conversa começa pelo projeto da sala", próprio das páginas de RM). */
+  contactBody?: string;
 };
 
 /** Sem arquivo de ficha técnica no repositório: cada modelo pede a ficha pelo WhatsApp, com o nome dele na mensagem. */
@@ -891,7 +892,8 @@ export const lines: Record<string, LineContent> = {
       },
     ],
     whatsappText: "Olá! Quero ajuda para escolher uma bomba injetora de contraste.",
-    contactTitle: "Quero escolher uma injetora",
+    contactTitle: "Receber a proposta da injetora para o seu equipamento",
+    contactBody: "Diga em que equipamento a injetora vai trabalhar e a equipe prepara a proposta pelo WhatsApp.",
   },
 
   /** Notas Raio-X Digital DRGEM e Placas DR; Mindray pelo site atual (/mindray/), sem "o sistema móvel mais capaz do mercado" e sem estoque. */
@@ -981,7 +983,8 @@ export const lines: Record<string, LineContent> = {
       },
     ],
     whatsappText: "Olá! Quero ajuda para escolher um sistema de radiografia digital.",
-    contactTitle: "Quero um sistema de radiografia digital",
+    contactTitle: "Falar com a equipe sobre a sua sala de raio-X",
+    contactBody: "Conte o tipo de exame e o espaço que você tem, e a equipe indica o sistema pelo WhatsApp.",
   },
 
   /**
@@ -1083,6 +1086,7 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero saber mais sobre o densitômetro OsteoSys PRIMUS para a minha clínica.",
     contactTitle: "Quero o densitômetro OsteoSys PRIMUS",
+    contactBody: "Conte o perfil de exames da clínica e a equipe responde sobre o densitômetro pelo WhatsApp.",
   },
 
   /** Nota IA VUNO HexAI + SwiftMR do site atual (/hexai/), sem percentual de produtividade e sem prometer resultado clínico. */
@@ -1165,6 +1169,7 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer a HexAI para o meu serviço de imagem.",
     contactTitle: "Quero conhecer a HexAI",
+    contactBody: "Conte qual exame o seu serviço faz e a equipe indica o módulo de inteligência artificial que se aplica.",
   },
 
   /** SwiftMR: fatos do folheto do SwiftMR (HexAI, 2026-12-11) e da seção swiftmr/implantacao da HexAI. Números do folheto sempre com "até". */
@@ -1241,6 +1246,7 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer o SwiftMR para a ressonância do meu serviço.",
     contactTitle: "Quero conhecer o SwiftMR",
+    contactBody: "Conte qual ressonância o seu serviço usa e a equipe explica como o SwiftMR se integra a ela.",
   },
 
   /** JLK JBD-01K: folheto do JBD-01K (2026-12-11). O folheto não traz estudos nem números de acurácia. Só a JLK e a Hexamedical aparecem. */
@@ -1344,6 +1350,7 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer o JLK JBD-01K para a mamografia do meu serviço.",
     contactTitle: "Quero conhecer o JLK JBD-01K",
+    contactBody: "Conte como é a mamografia do seu serviço e a equipe responde sobre o JLK JBD-01K.",
   },
 
   /** Radiobotics RBfracture™: folheto do RBfracture (2026-12-11). Números atribuídos ao fabricante; o 93%/91% do bloco principal fica de fora (o folheto não informa a base). */
@@ -1481,6 +1488,7 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer o Radiobotics RBfracture para o raio-X do meu serviço.",
     contactTitle: "Quero conhecer o RBfracture",
+    contactBody: "Conte como é o raio-X do seu serviço e a equipe responde sobre o RBfracture.",
   },
 
   /**
@@ -1578,5 +1586,6 @@ export const lines: Record<string, LineContent> = {
     ],
     whatsappText: "Olá! Quero conhecer a VUNO para o meu serviço de imagem.",
     contactTitle: "Quero conhecer a VUNO",
+    contactBody: "Conte qual exame o seu serviço faz e a equipe indica o módulo VUNO que se aplica.",
   },
 };
