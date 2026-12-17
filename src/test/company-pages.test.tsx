@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -17,7 +17,7 @@ import OuvidoriaPage from "@/pages/empresa/OuvidoriaPage";
 import LegalPage from "@/pages/empresa/LegalPage";
 import { companyFacts, triage, whatsappHref } from "@/data/home";
 import { OUVIDORIA_ENDPOINT } from "@/data/ouvidoria";
-import { companyPage, COMPANY, LEGAL_ENTITY_CNPJ, LEGAL_ENTITY_NAME } from "@/data/pages/company";
+import { companyPage, COMPANY, LEGAL_ENTITY_NAME } from "@/data/pages/company";
 
 const renderAt = (url: string) =>
   render(
@@ -123,7 +123,7 @@ describe("contato", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("A Hexamedical: endereço, CEP, CNPJ, razão social, canais, horário e redes sociais", () => {
+  it("A Hexamedical: endereço, CEP, canais, horário e redes sociais, sem razão social nem CNPJ", () => {
     const { container } = renderAt("/contato");
     const info = within(page(container)).getByRole("region", { name: "A Hexamedical" });
     const text = info.textContent ?? "";
@@ -131,14 +131,14 @@ describe("contato", () => {
     expect(text).toContain("Ferrazópolis");
     expect(text).toContain("São Bernardo do Campo/SP");
     expect(text).toContain("CEP 09790-400");
-    expect(text).toContain("DDZ Equipamentos e Serviços Ltda");
-    expect(text).toContain("CNPJ 26.777.216/0001-51");
+    // Pedido do Lucas em 2026-12-17: a DDZ não é usada para nada relacionado à Hexamedical.
+    expect(text).not.toMatch(/DDZ|CNPJ|26\.777/);
     expect(text).toContain("Somente mensagens");
     expect(text).toContain("segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado");
     expect(text).not.toMatch(/futuremed/i);
     expect(info.querySelector('a[href^="tel:"]')).toBeNull();
     expect(text).not.toContain("97314");
-    expect(within(info).getByRole("link", { name: /comercial@hexamedical\.com\.br/ })).toHaveAttribute("href", "mailto:comercial@hexamedical.com.br");
+    expect(within(info).getByRole("link", { name: /contato@hexamedical\.com\.br/ })).toHaveAttribute("href", "mailto:contato@hexamedical.com.br");
     expect(within(info).getByRole("link", { name: /WhatsApp/ }).getAttribute("href")).toMatch(/^https:\/\/wa\.me\//);
     const social = (name: string) => within(info).getByRole("link", { name });
     expect(social("Instagram")).toHaveAttribute("href", "https://www.instagram.com/hexamedical");
@@ -148,7 +148,8 @@ describe("contato", () => {
       expect(social(name)).toHaveAttribute("target", "_blank");
       expect(social(name)).toHaveAttribute("rel", "noopener noreferrer");
     }
-    expect(COMPANY.cnpj).toBe("26.777.216/0001-51");
+    expect(COMPANY).not.toHaveProperty("cnpj");
+    expect(COMPANY).not.toHaveProperty("legalName");
   });
 
   it("a seção antiga 'WhatsApp, e-mail e horário' saiu da página", () => {
@@ -488,7 +489,7 @@ describe("páginas legais", () => {
     expect(text).not.toMatch(/versão provisória|revisão jurídica/i);
     expect(screen.queryByRole("heading", { name: "Sobre esta versão" })).toBeNull();
     expect(text).toContain("Encarregado pelo tratamento de dados: contato pelo e-mail da Ouvidoria");
-    expect(text).toContain("comercial@hexamedical.com.br");
+    expect(text).toContain("contato@hexamedical.com.br");
     expect(text).toContain("ouvidoria@hexamedical.com.br");
   });
 
@@ -544,13 +545,15 @@ describe("páginas legais", () => {
     expect(text).toMatch(/foro da comarca da sede da Hexamedical/);
   });
 
-  it("o controlador mostra o CNPJ só quando a constante está preenchida", () => {
+  it("o controlador é a Hexamedical, sem DDZ nem CNPJ em nenhuma página", () => {
+    for (const path of ["/politica-de-privacidade", "/termos", "/contato", "/empresa", "/ouvidoria", "/"]) {
+      const { container } = renderAt(path);
+      expect(container.textContent ?? "", path).not.toMatch(/DDZ|CNPJ|26\.777/);
+      cleanup();
+    }
     const { container } = renderAt("/politica-de-privacidade");
-    const text = page(container).textContent ?? "";
-    expect(text).toContain(`O controlador dos dados é ${LEGAL_ENTITY_NAME}`);
-    expect(LEGAL_ENTITY_CNPJ).toBe("26.777.216/0001-51");
-    expect(text).toContain("CNPJ 26.777.216/0001-51");
-    expect(text).toContain("DDZ Equipamentos e Serviços Ltda");
+    expect(page(container).textContent).toContain(`O controlador dos dados é ${LEGAL_ENTITY_NAME},`);
+    expect(LEGAL_ENTITY_NAME).toBe("Hexamedical");
   });
 
   it("a Microsoft aparece na lista de serviços", () => {
@@ -606,5 +609,20 @@ describe("institucional: rotas e limpeza", () => {
     for (const file of files) {
       expect(fs.readFileSync(path.join(process.cwd(), file), "utf8"), file).not.toMatch(/[–—]/);
     }
+  });
+});
+
+describe("e-mail de contato do site", () => {
+  it("nenhum arquivo do site usa mais o comercial@ (o e-mail é contato@hexamedical.com.br)", async () => {
+    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        return statSync(path).isDirectory() ? walk(path) : [path];
+      });
+    const files = [...walk("src"), ...walk("api")].filter((f) => /\.(tsx?|css|html)$/.test(f) && !f.includes(`${"test"}`));
+    const offenders = files.filter((f) => /comercial@/i.test(readFileSync(f, "utf8")));
+    expect(offenders).toEqual([]);
   });
 });

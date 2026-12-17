@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import NavAnchor from "./NavAnchor";
 import { useSite } from "./SiteContext";
 import SocialLinks from "@/components/page/SocialLinks";
-import { COMPANY_ADDRESS_LINE } from "@/data/companyIdentity";
+import { COMPANY_ADDRESS_LINE, SITE_EMAIL } from "@/data/companyIdentity";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
 
 const Footer = () => {
@@ -49,7 +49,7 @@ const Footer = () => {
       </div>
       <div className="site-footer__meta">
         <div className="site-footer__details">
-          <a href="mailto:comercial@hexamedical.com.br"><Mail aria-hidden="true" /> comercial@hexamedical.com.br</a>
+          <a href={`mailto:${SITE_EMAIL}`}><Mail aria-hidden="true" /> {SITE_EMAIL}</a>
           <span className="site-footer__address">
             <MapPin aria-hidden="true" /> {COMPANY_ADDRESS_LINE}
           </span>
