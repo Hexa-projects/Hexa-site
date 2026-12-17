@@ -10,8 +10,8 @@ const DEFAULT_INTRO =
   "Escolha o assunto e deixe seus dados. Em seguida a conversa abre no WhatsApp com o resumo pronto e chega direto à equipe comercial ou técnica.";
 
 /**
- * Um ícone por assunto, numa placa laranja clara (viewBox 48, traço 2,4): a ressonância de lado com a mesa entrando
- * no túnel (comprar), a chave de manutenção (manter) e a placa de circuito com o chip e as trilhas (reparar no laboratório; escolhida pelo Lucas em 2026-12-17).
+ * Um ícone por assunto, numa placa laranja clara (viewBox 48, traço 2,4): o anel do aparelho de frente, com a mesa
+ * atravessando e os pés (comprar; opção E2, escolhida pelo Lucas em 2026-12-17), a chave de manutenção (manter) e a placa de circuito com o chip e as trilhas (reparar no laboratório; escolhida pelo Lucas em 2026-12-17).
  * Cada traço tem pathLength 1 para se desenhar quando o cartão entra na tela.
  */
 const ICONS: Record<TriagePath["id"], { name: string; shapes: JSX.Element }> = {
@@ -19,10 +19,10 @@ const ICONS: Record<TriagePath["id"], { name: string; shapes: JSX.Element }> = {
     name: "equipamento",
     shapes: (
       <>
-        <circle pathLength={1} cx="18" cy="21" r="14" />
-        <circle pathLength={1} cx="18" cy="21" r="6" />
-        <path pathLength={1} d="M14 24.5h29.5v4H14" />
-        <path pathLength={1} d="M37 28.5V40M18 35v5M6 40h38" />
+        <circle pathLength={1} cx="24" cy="20" r="14" />
+        <circle pathLength={1} cx="24" cy="20" r="6.5" />
+        <rect pathLength={1} x="6" y="27" width="36" height="4" rx="2" />
+        <path pathLength={1} d="M14 31v9M34 31v9M8 42h32" />
       </>
     ),
   },

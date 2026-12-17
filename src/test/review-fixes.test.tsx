@@ -101,6 +101,11 @@ describe("home: ajustes da revisão", () => {
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
     const icons = Array.from(region.querySelectorAll(".triage__icon")).map((icon) => icon.getAttribute("data-icon"));
     expect(icons).toEqual(["equipamento", "manutencao", "placa"]);
+    // Equipamento: o anel do aparelho de frente, com a mesa atravessando e os pés (opção E2, escolhida em 2026-12-17).
+    const equipamento = region.querySelector('[data-icon="equipamento"]')!;
+    expect(equipamento.querySelectorAll("circle")).toHaveLength(2);
+    expect(equipamento.querySelector("circle")).toHaveAttribute("cx", "24");
+    expect(equipamento.querySelectorAll("rect")).toHaveLength(1);
     for (const icon of region.querySelectorAll(".triage__icon")) {
       expect(icon).toHaveAttribute("aria-hidden", "true");
       // O ícone fica numa placa de fundo laranja claro, não solto no cartão (2026-12-16, "pode ser melhor").
