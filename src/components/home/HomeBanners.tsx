@@ -105,14 +105,18 @@ const HomeBanners = () => {
             >
               <figure className="banners__figure">
                 <picture>
-                  <source media="(max-width: 767px)" srcSet={`/media/home/banners/${banner.id}-m.webp`} />
+                  <source media="(max-width: 767px)" srcSet={banner.image?.mobile ?? `/media/home/banners/${banner.id}-m.webp`} />
                   <img
                     className="banners__img"
-                    src={`/media/home/banners/${banner.id}-1200.webp`}
-                    srcSet={`/media/home/banners/${banner.id}-1200.webp 1200w, /media/home/banners/${banner.id}-2400.webp 2400w`}
+                    src={banner.image?.sm ?? `/media/home/banners/${banner.id}-1200.webp`}
+                    srcSet={
+                      banner.image
+                        ? `${banner.image.sm} 1280w, ${banner.image.lg} ${banner.image.width}w`
+                        : `/media/home/banners/${banner.id}-1200.webp 1200w, /media/home/banners/${banner.id}-2400.webp 2400w`
+                    }
                     sizes="100vw"
-                    width={2400}
-                    height={1018}
+                    width={banner.image?.width ?? 2400}
+                    height={banner.image?.height ?? 1018}
                     alt={banner.alt}
                     // React 18 não conhece `fetchPriority`; o atributo vai em minúsculas.
                     {...(i === 0 ? ({ fetchpriority: "high" } as Record<string, string>) : {})}

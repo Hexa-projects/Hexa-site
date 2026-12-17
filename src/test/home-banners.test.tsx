@@ -48,21 +48,22 @@ describe("HomeBanners", () => {
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
   });
 
-  it("renderiza 6 slides, só o primeiro ativo, com um h1 oculto e h2 em todos os slides", () => {
+  it("renderiza 7 slides, só o primeiro ativo, com um h1 oculto e h2 em todos os slides", () => {
     setup();
-    expect(document.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(6);
+    expect(document.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(7);
     expect(screen.getByRole("region", { name: "Destaques" })).toHaveAttribute("aria-roledescription", "carrossel");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ressonância magnética, instalação e manutenção");
     expect(document.querySelectorAll("h1")).toHaveLength(1);
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
-    const link = screen.getByRole("link", { name: /Conheça a linha$/ });
-    expect(link).toHaveAttribute("href", "/solucoes/ressonancia-magnetica");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
+    const link = screen.getByRole("link", { name: /Conheça a unidade móvel$/ });
+    expect(link).toHaveAttribute("href", "/solucoes/unidade-movel");
+    expect(screen.getByRole("link", { name: /Conheça a linha$/, hidden: true })).toHaveAttribute("href", "/solucoes/ressonancia-magnetica");
   });
 
   it("troca sozinho a cada 7 s", () => {
     setup();
     act(() => void vi.advanceTimersByTime(7000));
-    expect(visibleTitle()).toBe("Radiografia digital");
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
   });
 
   it("Pausar para a troca e anuncia o estado", () => {
@@ -73,7 +74,7 @@ describe("HomeBanners", () => {
     const resume = screen.getByRole("button", { name: "Retomar" });
     expect(resume).toHaveAttribute("aria-pressed", "true");
     act(() => void vi.advanceTimersByTime(14000));
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
   });
 
   it("Próximo no último volta ao primeiro; Anterior no primeiro vai ao último", () => {
@@ -81,14 +82,14 @@ describe("HomeBanners", () => {
     fireEvent.click(screen.getByRole("button", { name: "Anterior" }));
     expect(visibleTitle()).toBe("Laboratório próprio de reparo");
     fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
   });
 
   it("pontos levam ao destaque e marcam o atual", () => {
     setup();
-    fireEvent.click(screen.getByRole("button", { name: "Ir para o destaque 3" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ir para o destaque 4" }));
     expect(visibleTitle()).toBe("Bombas injetoras de contraste");
-    expect(screen.getByRole("button", { name: "Ir para o destaque 3" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Ir para o destaque 4" })).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("button", { name: "Ir para o destaque 1" })).not.toHaveAttribute("aria-current");
   });
 
@@ -97,7 +98,7 @@ describe("HomeBanners", () => {
     setup();
     expect(screen.getByRole("button", { name: "Retomar" })).toHaveAttribute("aria-pressed", "true");
     act(() => void vi.advanceTimersByTime(14000));
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
   });
 
   it("pausa com o mouse ou o foco dentro e retoma ao sair", () => {
@@ -105,23 +106,23 @@ describe("HomeBanners", () => {
     const region = screen.getByRole("region", { name: "Destaques" });
     fireEvent.mouseEnter(region);
     act(() => void vi.advanceTimersByTime(14000));
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
     fireEvent.mouseLeave(region);
     act(() => void vi.advanceTimersByTime(7000));
-    expect(visibleTitle()).toBe("Radiografia digital");
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
     fireEvent.focus(screen.getByRole("button", { name: "Próximo" }));
     act(() => void vi.advanceTimersByTime(14000));
-    expect(visibleTitle()).toBe("Radiografia digital");
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
   });
 
   it("não troca com a aba oculta", () => {
     Object.defineProperty(document, "hidden", { configurable: true, value: true });
     setup();
     act(() => void vi.advanceTimersByTime(21000));
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
     act(() => void vi.advanceTimersByTime(7000));
-    expect(visibleTitle()).toBe("Radiografia digital");
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
   });
 
   it("limpa os timers ao desmontar", () => {
@@ -138,16 +139,24 @@ describe("HomeBanners", () => {
     homeBanners.forEach((banner, i) => {
       const img = slides[i].querySelector("img")!;
       expect(img).toHaveAttribute("alt", banner.alt);
-      expect(img).toHaveAttribute("width", "2400");
-      expect(img).toHaveAttribute("height", "1018");
-      expect(img.getAttribute("srcset")).toContain(`/media/home/banners/${banner.id}-2400.webp 2400w`);
-      expect(slides[i].querySelector("source")).toHaveAttribute("srcset", `/media/home/banners/${banner.id}-m.webp`);
-      expect(slides[i]).toHaveAttribute("aria-label", `${i + 1} de 6`);
+      if (banner.image) {
+        // Imagem própria (carreta): paisagem 16:9 com as medidas declaradas.
+        expect(img).toHaveAttribute("width", String(banner.image.width));
+        expect(img).toHaveAttribute("height", String(banner.image.height));
+        expect(img.getAttribute("srcset")).toContain(`${banner.image.lg} ${banner.image.width}w`);
+        expect(slides[i].querySelector("source")).toHaveAttribute("srcset", banner.image.mobile);
+      } else {
+        expect(img).toHaveAttribute("width", "2400");
+        expect(img).toHaveAttribute("height", "1018");
+        expect(img.getAttribute("srcset")).toContain(`/media/home/banners/${banner.id}-2400.webp 2400w`);
+        expect(slides[i].querySelector("source")).toHaveAttribute("srcset", `/media/home/banners/${banner.id}-m.webp`);
+      }
+      expect(slides[i]).toHaveAttribute("aria-label", `${i + 1} de 7`);
     });
     expect(slides[0].querySelector("img")).toHaveAttribute("fetchpriority", "high");
     expect(slides[1].querySelector("img")).toHaveAttribute("loading", "eager");
     expect(slides[2].querySelector("img")).toHaveAttribute("loading", "lazy");
-    expect(slides[5].querySelector("img")).toHaveAttribute("loading", "lazy");
+    expect(slides[6].querySelector("img")).toHaveAttribute("loading", "lazy");
   });
 
   it("slides inativos ficam inertes e fora da árvore de acessibilidade; o ativo leva a classe de ativo", () => {
@@ -168,7 +177,7 @@ describe("HomeBanners", () => {
   it("todos os títulos dos slides são h2 com banners__title e o h1 continua único depois das trocas", () => {
     setup();
     const titles = document.querySelectorAll(".banners__title");
-    expect(titles).toHaveLength(6);
+    expect(titles).toHaveLength(7);
     titles.forEach((title) => expect(title.tagName).toBe("H2"));
     act(() => void vi.advanceTimersByTime(7000));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -180,9 +189,9 @@ describe("HomeBanners", () => {
     setup();
     const region = screen.getByRole("region", { name: "Destaques" });
     fireEvent.keyDown(region, { key: "ArrowRight" });
-    expect(visibleTitle()).toBe("Radiografia digital");
-    fireEvent.keyDown(region, { key: "ArrowLeft" });
     expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    fireEvent.keyDown(region, { key: "ArrowLeft" });
+    expect(visibleTitle()).toBe("Carreta da Saúde");
   });
 
   it("arrastar 40 px troca; menos que isso não", () => {
@@ -190,13 +199,13 @@ describe("HomeBanners", () => {
     const region = screen.getByRole("region", { name: "Destaques" });
     pointer(region, "pointerdown", 300);
     pointer(region, "pointerup", 280);
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
     pointer(region, "pointerdown", 300);
     pointer(region, "pointerup", 250);
-    expect(visibleTitle()).toBe("Radiografia digital");
+    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
     pointer(region, "pointerdown", 100);
     pointer(region, "pointerup", 160);
-    expect(visibleTitle()).toBe("Ressonância magnética aberta Esaote");
+    expect(visibleTitle()).toBe("Carreta da Saúde");
   });
 
   it("a região de anúncio só é educada quando a troca veio do usuário", () => {
@@ -207,7 +216,7 @@ describe("HomeBanners", () => {
     expect(live()).toHaveAttribute("aria-live", "off");
     fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
     expect(live()).toHaveAttribute("aria-live", "polite");
-    expect(within(live() as HTMLElement).getByRole("heading", { name: "Bombas injetoras de contraste" })).toBeInTheDocument();
+    expect(within(live() as HTMLElement).getByRole("heading", { name: "Radiografia digital" })).toBeInTheDocument();
   });
 });
 
@@ -216,7 +225,7 @@ describe("banner do Careverse (2026-12-16)", () => {
     const { homeBanners } = await import("@/data/banners");
     const fs = await import("node:fs");
     const path = await import("node:path");
-    expect(homeBanners.map((b) => b.id)).toEqual(["rm", "raiox", "injetora", "careverse", "vet", "lab"]);
+    expect(homeBanners.map((b) => b.id)).toEqual(["carreta", "rm", "raiox", "injetora", "careverse", "vet", "lab"]);
     const banner = homeBanners.find((b) => b.id === "careverse")!;
     expect(banner).toMatchObject({ title: "Careverse Digital Heart™", href: "/solucoes/careverse", cta: "Conheça o Careverse" });
     expect(banner.lead).toMatch(/análise coronariana/);

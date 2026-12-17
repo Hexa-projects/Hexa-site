@@ -1,16 +1,35 @@
+import { mobileUnitImage, mobileUnitRoute } from "@/data/pages/mobileUnit";
 import { vetEntryHref, currentHostname } from "@/lib/site";
 
 export type HomeBanner = {
-  id: "rm" | "raiox" | "injetora" | "careverse" | "vet" | "lab";
+  id: "carreta" | "rm" | "raiox" | "injetora" | "careverse" | "vet" | "lab";
   title: string;
   lead: string;
   cta: string;
   href: string;
   alt: string;
+  /** Imagem própria (sem o trio `-m`/`-1200`/`-2400` de /media/home/banners): celular, largura 1x e 2x, e as medidas da maior. */
+  image?: { mobile: string; sm: string; lg: string; width: number; height: number };
 };
 
 /** Destaques do carrossel da home. O texto fica em HTML: as imagens não levam nenhuma palavra. */
 export const homeBanners: HomeBanner[] = [
+  // Carreta da Saúde (pedido do Lucas em 2026-12-17): primeiro destaque, com a foto paisagem da unidade; os fatos vêm de mobileUnit.ts.
+  {
+    id: "carreta",
+    title: "Carreta da Saúde",
+    lead: "Unidade móvel de ressonância magnética: o exame vai até a cidade.",
+    cta: "Conheça a unidade móvel",
+    href: mobileUnitRoute,
+    alt: mobileUnitImage.alt,
+    image: {
+      mobile: "/media/carreta/carreta-da-saude-1280.webp",
+      sm: "/media/carreta/carreta-da-saude-1280.webp",
+      lg: mobileUnitImage.src,
+      width: mobileUnitImage.width,
+      height: mobileUnitImage.height,
+    },
+  },
   {
     id: "rm",
     title: "Ressonância magnética aberta Esaote",
