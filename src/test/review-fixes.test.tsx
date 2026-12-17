@@ -96,11 +96,11 @@ describe("home: ajustes da revisão", () => {
     for (const row of region.querySelectorAll(".triage__row")) expect(row).toHaveClass("is-in");
   });
 
-  it("cada assunto da triagem tem o seu ícone (equipamento, manutenção, bobina) no lugar do anel, e a etapa segue escrita", () => {
+  it("cada assunto da triagem tem o seu ícone (equipamento, manutenção, placa de circuito, escolhida pelo Lucas em 2026-12-17) no lugar do anel, e a etapa segue escrita", () => {
     renderHome();
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
     const icons = Array.from(region.querySelectorAll(".triage__icon")).map((icon) => icon.getAttribute("data-icon"));
-    expect(icons).toEqual(["equipamento", "manutencao", "bobina"]);
+    expect(icons).toEqual(["equipamento", "manutencao", "placa"]);
     for (const icon of region.querySelectorAll(".triage__icon")) {
       expect(icon).toHaveAttribute("aria-hidden", "true");
       // O ícone fica numa placa de fundo laranja claro, não solto no cartão (2026-12-16, "pode ser melhor").
