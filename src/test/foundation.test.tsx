@@ -48,7 +48,7 @@ describe("cabeçalho e rodapé", () => {
     const footer = screen.getByRole("contentinfo");
     expect(footer.querySelector('a[href^="tel:"]')).toBeNull();
     expect(footer.textContent).not.toContain("97314");
-    expect(footer.querySelector('a[href="mailto:comercial@hexamedical.com.br"]')).not.toBeNull();
+    expect(footer.querySelector('a[href="mailto:contato@hexamedical.com.br"]')).not.toBeNull();
   });
 });
 

@@ -1,3 +1,4 @@
+import { SITE_EMAIL } from "@/data/companyIdentity";
 import { homeMedia } from "@/data/homeMedia";
 import { companyFacts, whatsappHref } from "@/data/home";
 import { OUVIDORIA_EMAIL } from "@/data/ouvidoria";
@@ -14,16 +15,16 @@ import type { Channel } from "@/components/page/ChannelList";
  */
 
 /**
- * Identificação do controlador nas páginas legais (Receita Federal, conferida em 2026-12-17).
- * Com o CNPJ vazio, o texto mostra só o nome.
+ * Identificação do controlador nas páginas legais. Em 2026-12-17 o Lucas pediu para tirar a DDZ (não é usada para nada
+ * relacionado à Hexamedical); razão social e CNPJ só voltam quando ele indicar os dados certos. Com o CNPJ vazio, o texto mostra só o nome.
  */
-export const LEGAL_ENTITY_NAME = "DDZ Equipamentos e Serviços Ltda (Hexamedical)";
-export const LEGAL_ENTITY_CNPJ = "26.777.216/0001-51";
+export const LEGAL_ENTITY_NAME = "Hexamedical";
+export const LEGAL_ENTITY_CNPJ = "";
 
-export const COMMERCIAL_EMAIL = "comercial@hexamedical.com.br";
+export const COMMERCIAL_EMAIL = SITE_EMAIL;
 export const OPENING_HOURS = "segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado";
 
-export { COMPANY, COMPANY_ADDRESS_LINE } from "@/data/companyIdentity";
+export { COMPANY, COMPANY_ADDRESS_LINE, SITE_EMAIL } from "@/data/companyIdentity";
 
 /** Data da última mudança de cada página legal (a política ganhou o e-mail do formulário de contato em 2026-12-17). */
 export const LEGAL_NOTICE: Record<"privacidade" | "termos", string> = {
@@ -90,7 +91,7 @@ export const contactPage = {
   channels: [
     // Sem telefone para ligar desde 2026-12-16: o atendimento é só por mensagem.
     { label: "WhatsApp", value: "Somente mensagens", action: { label: "Abrir conversa", href: whatsappHref("Olá! Vim pelo site da Hexamedical.") } },
-    { label: "E-mail comercial", value: COMMERCIAL_EMAIL, action: { label: "Escrever e-mail", href: `mailto:${COMMERCIAL_EMAIL}` } },
+    { label: "E-mail", value: COMMERCIAL_EMAIL, action: { label: "Escrever e-mail", href: `mailto:${COMMERCIAL_EMAIL}` } },
     { label: "Horário de atendimento", value: OPENING_HOURS },
   ] satisfies Channel[],
   ouvidoriaTitle: "Ouvidoria",
