@@ -104,6 +104,8 @@ export const publicRoutes: string[] = [
   "/solucoes/vuno",
   "/solucoes/careverse",
   "/solucoes/unidade-movel",
+  "/solucoes/ortopedia",
+  "/solucoes/clinicas-de-imagem",
   "/servicos",
   "/servicos/manutencao",
   "/servicos/contratos",

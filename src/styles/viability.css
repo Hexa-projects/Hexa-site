@@ -1,0 +1,116 @@
+/* Calculadora "A conta" das páginas de nicho. Cartão branco, fio suave e laranja; sem fundo escuro. */
+
+.viability {
+  max-width: 44rem;
+  padding: var(--space-6);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.viability__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.viability__field {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.viability__field label {
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.viability__field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: 600 1.125rem / 1 var(--font-body);
+}
+
+.viability__field input:focus-visible {
+  border-color: var(--orange-ink);
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.viability__field input[aria-invalid="true"] {
+  border-color: var(--orange-ink);
+}
+
+.viability__hint {
+  color: var(--orange-ink);
+  font-size: var(--step--1);
+}
+
+.viability__result {
+  margin-top: var(--space-5);
+}
+
+.viability__result dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.viability__result dl > div {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--wash);
+}
+
+.viability__result dt {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.viability__result dd {
+  margin: var(--space-1) 0 0;
+  color: var(--ink);
+  font: 700 var(--step-2) / 1.1 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.viability__note {
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.viability__cta {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 767px) {
+  .viability {
+    padding: 18px 16px;
+  }
+
+  .viability__fields,
+  .viability__result dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .viability__result dd {
+    font-size: 1.5rem;
+  }
+
+  .viability__cta {
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+  }
+}

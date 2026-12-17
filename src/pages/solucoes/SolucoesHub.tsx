@@ -6,6 +6,7 @@ import PointList from "@/components/page/PointList";
 import PageContact from "@/components/page/PageContact";
 import { whatsappHref } from "@/data/home";
 import { contactPaths, hub, rmServicesMedia } from "@/data/pages/solutions";
+import { nicheCards } from "@/data/pages/niches";
 
 /** /solucoes: as linhas da Hexamedical, cada uma com a sua página, e o que a equipe faz em torno do equipamento. */
 const SolucoesHub = () => (
@@ -24,6 +25,10 @@ const SolucoesHub = () => (
 
     <PageSection id="equipamentos" title="Equipamentos" intro="Escolha a linha para ver os modelos, a indicação de cada um e os dados informados pelo fabricante.">
       <CardGrid items={hub.equipment} />
+    </PageSection>
+
+    <PageSection id="por-perfil" title="Por perfil de cliente" intro="Prefere começar pelo seu caso? Cada página traz a conta com os seus números e o equipamento indicado.">
+      <CardGrid items={nicheCards} />
     </PageSection>
 
     <PageSection id="densitometria-e-software" title="Densitometria e inteligência artificial">

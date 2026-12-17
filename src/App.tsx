@@ -16,6 +16,7 @@ const RmLinePage = lazy(() => import("./pages/solucoes/RmLinePage"));
 const MagnificoPage = lazy(() => import("./pages/solucoes/MagnificoPage"));
 const CareversePage = lazy(() => import("./pages/solucoes/CareversePage"));
 const MobileUnitPage = lazy(() => import("./pages/solucoes/MobileUnitPage"));
+const NichePage = lazy(() => import("./pages/solucoes/NichePage"));
 const ProductPage = lazy(() => import("./pages/solucoes/ProductPage"));
 const LinePage = lazy(() => import("./pages/solucoes/LinePage"));
 const ServicosHub = lazy(() => import("./pages/servicos/ServicosHub"));
@@ -89,6 +90,9 @@ export const AppRoutes = ({ hostname = currentHostname() }: { hostname?: string 
       <Route path="/solucoes/careverse" element={<CareversePage />} />
       {/* Carreta da Saúde: unidade móvel de ressonância, antes do :slug de produto. */}
       <Route path="/solucoes/unidade-movel" element={<MobileUnitPage />} />
+      {/* Páginas de nicho (ortopedia e clínicas de imagem), com a calculadora, antes do :slug de produto. */}
+      <Route path="/solucoes/ortopedia" element={<NichePage slug="ortopedia" />} />
+      <Route path="/solucoes/clinicas-de-imagem" element={<NichePage slug="clinicas-de-imagem" />} />
       {lineSlugs.map((slug) => (
         <Route key={slug} path={`/solucoes/${slug}`} element={<LinePage slug={slug} />} />
       ))}
