@@ -21,6 +21,7 @@ const EmpresaPage = () => (
         { label: "Ver os serviços", href: "/servicos", kind: "quiet" },
       ]}
       eyebrow={companyPage.eyebrow}
+      media={companyPage.heroMedia}
     />
 
     <PageSection id="quem-somos" title="Quem vende também instala e conserta" intro={companyPage.aboutIntro}>

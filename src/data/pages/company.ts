@@ -48,6 +48,13 @@ export const companyPage = {
   facts: companyFacts,
   structureIntro: "O centro técnico da Hexamedical reúne salas de teste, laboratórios, treinamento e showroom.",
   structureMedia: homeMedia.stages.laboratorio,
+  /** Topo da página (pedido do Lucas em 2026-12-17: o topo estava vazio). Cena criada com IA; origem em public/media/empresa/SOURCES.md. */
+  heroMedia: {
+    src: "/media/empresa/centro-tecnico.webp",
+    width: 1280,
+    height: 853,
+    alt: "Centro técnico com uma ressonância aberta numa sala blindada e bancada de testes (cena ilustrativa)",
+  },
   // Site atual, /estrutura/.
   structure: [
     "3 salas de teste para tomografia, raio-X e mamografia",

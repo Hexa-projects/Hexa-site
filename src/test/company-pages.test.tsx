@@ -52,6 +52,21 @@ describe("empresa: fatos com fonte", () => {
     expect(companyPage.description).not.toMatch(/representa/i);
   });
 
+  it("/empresa tem imagem no topo (centro técnico) e a foto nova de reparo de placa na Estrutura (pedido de 2026-12-17)", () => {
+    const { container } = renderAt("/empresa");
+    const hero = container.querySelector(".page-hero")!;
+    expect(hero).not.toHaveClass("page-hero--text");
+    const img = hero.querySelector("img")!;
+    expect(img).toHaveAttribute("src", "/media/empresa/centro-tecnico.webp");
+    expect(img).toHaveAttribute("width", "1280");
+    expect(img).toHaveAttribute("height", "853");
+    expect(img.getAttribute("alt")).toMatch(/cena ilustrativa/);
+    const estrutura = container.querySelector("#estrutura")!;
+    expect(estrutura.querySelector("img")!.getAttribute("alt")).toBe(
+      "Reparo de placa eletrônica moderna com ferro de solda e microscópio na bancada do laboratório (cena ilustrativa)",
+    );
+  });
+
   it("nem /empresa nem a home mostram o +500 (sem fonte)", () => {
     const { container } = renderAt("/empresa");
     const text = page(container).textContent ?? "";

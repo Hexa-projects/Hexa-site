@@ -92,7 +92,7 @@ export const homeMedia: {
       src: `${base}/etapa-laboratorio.webp`,
       width: 1280,
       height: 853,
-      alt: "Reparo de placa eletrônica com ferro de solda na bancada do laboratório",
+      alt: "Reparo de placa eletrônica moderna com ferro de solda e microscópio na bancada do laboratório (cena ilustrativa)",
     },
   },
 };

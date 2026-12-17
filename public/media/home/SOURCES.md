@@ -19,7 +19,7 @@ Gerada por `scripts/build-home-media.sh` em 2026-11-02. Os arquivos de origem fo
 | `showroom/ispace-1-5t-vet.webp`, `turbotom-1s-vet.webp`, `turbotom-1s-lite-vet.webp` | `public/assets/wdm/*-hero*.webp` (renderizações oficiais WDM) | Fundo branco, recorte da sobra, até 960 px |
 | `showroom/accutron-mr.webp`, `digieye-350.webp` | `public/assets/esaote/bombas-accutron-mr.png`, `mindray-digieye-350.png` (acervo do site oficial) | Transparência achatada em branco, recorte da sobra |
 | `etapa-manutencao.webp` | `wp-content/uploads/2026/04/Imagem-manutencao.png` | WebP |
-| `etapa-laboratorio.webp` | `public/assets/hexa/Reparo-de-Pecas-e-Eletronicas-foto.webp` (acervo do site oficial) | WebP, 1280 px |
+| `etapa-laboratorio.webp` | Desde 2026-12-17: cena criada com IA (Higgsfield, Nano Banana, 2k, 3:2) a pedido do Lucas, que achou antiga a foto anterior: placa verde moderna com componentes SMD, ferro de solda, microscópio e manta antiestática, sem texto. Antes: `public/assets/hexa/Reparo-de-Pecas-e-Eletronicas-foto.webp` (acervo do site oficial) | Recorte 3:2, 1280 × 853, WebP |
 
 **Decisões pendentes do Lucas antes de publicar:** confirmar o direito de uso do vídeo de fabricante da Esaote fora do site atual, e confirmar se as fotos de manutenção e laboratório são próprias ou de banco de imagens. Fora da home, a foto de `/servicos/contratos` (`public/assets/hexa/Contrato-de-manutencoes-foto-1024x683.webp`, acervo do site oficial) parece de banco de imagens: confirmar a licença.
 
