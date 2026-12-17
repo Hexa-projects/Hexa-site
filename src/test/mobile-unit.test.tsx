@@ -100,16 +100,24 @@ describe("Carreta da Saúde: bloco da home", () => {
 });
 
 describe("Carreta da Saúde: página", () => {
-  it("monta a página com título, canonical, imagem e as seções da spec", () => {
+  it("monta a página com título, canonical, o vídeo institucional no topo e as seções da spec", () => {
     const { container } = renderAt("/solucoes/unidade-movel");
     return screen.findByRole("heading", { level: 1, name: "Carreta da Saúde: ressonância magnética móvel" }, { timeout: 8000 }).then(() => {
       expect(document.title).toContain("Carreta da Saúde: ressonância magnética móvel");
       expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", canonicalUrl("/solucoes/unidade-movel"));
       expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toMatch(/unidade móvel/i);
-      const img = screen.getByAltText("Carreta da Saúde, unidade móvel de ressonância magnética, estacionada em frente a um prédio");
-      expect(img).toHaveAttribute("src", "/media/carreta/carreta-da-saude-2048.webp");
-      expect(img).toHaveAttribute("width", "2048");
-      expect(img).toHaveAttribute("height", "1152");
+      // Pedido do Lucas em 2026-12-17: o vídeo institucional da carreta no topo, no lugar da foto, e uma vez só na página.
+      const videos = container.querySelectorAll("video");
+      expect(videos).toHaveLength(1);
+      const video = videos[0];
+      expect(video.closest(".page-hero")).not.toBeNull();
+      expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s.mp4");
+      expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa.webp");
+      expect(video).toHaveAttribute("loop");
+      expect(video).toHaveAttribute("playsinline");
+      expect(video.muted).toBe(true);
+      expect(screen.getByRole("button", { name: /Pausar vídeo|Tocar vídeo/ })).toBeInTheDocument();
+      expect(screen.queryByRole("heading", { level: 2, name: "A Carreta da Saúde em vídeo" })).toBeNull();
       for (const title of ["Para quem é", "O que vai a bordo", "Quem faz", "Como funciona", "Perguntas frequentes"]) {
         expect(screen.getByRole("heading", { level: 2, name: title })).toBeInTheDocument();
       }
@@ -121,7 +129,6 @@ describe("Carreta da Saúde: página", () => {
       // O fechamento fala da unidade móvel, não da sala de uma clínica.
       expect(text).not.toMatch(/projeto da sala/i);
       expect(screen.getAllByRole("button", { name: /Pedir proposta da unidade móvel/ }).length).toBeGreaterThan(0);
-      expect(container.querySelector("video")).toHaveAttribute("preload", "none");
     });
   });
 

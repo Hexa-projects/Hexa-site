@@ -5,13 +5,12 @@ import PageHero from "@/components/page/PageHero";
 import PageSection from "@/components/page/PageSection";
 import CardGrid from "@/components/page/CardGrid";
 import PointList from "@/components/page/PointList";
-import PageVideo from "@/components/page/PageVideo";
 import Faq from "@/components/page/Faq";
 import PageContact from "@/components/page/PageContact";
 import SiteLeadDialog, { type LeadTopic } from "@/components/home/SiteLeadDialog";
 import { whatsappHref } from "@/data/home";
 import { contactPaths } from "@/data/pages/solutions";
-import { mobileUnit as page, mobileUnitTopic, mobileUnitVideo } from "@/data/pages/mobileUnit";
+import { mobileUnit as page, mobileUnitTopic } from "@/data/pages/mobileUnit";
 import "@/styles/mobile-unit.css";
 
 /** /solucoes/unidade-movel: a Carreta da Saúde, montada só com o kit. O botão de proposta abre o formulário da triagem. */
@@ -47,10 +46,6 @@ const MobileUnitPage = () => {
 
       <PageSection id="como-funciona" title={page.how.title} intro={page.how.intro}>
         <PointList items={page.how.points} />
-      </PageSection>
-
-      <PageSection id="video" title={page.video.title}>
-        <PageVideo video={mobileUnitVideo} caption={page.video.caption} />
       </PageSection>
 
       <PageSection id="perguntas" title="Perguntas frequentes">

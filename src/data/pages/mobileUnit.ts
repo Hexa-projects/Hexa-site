@@ -18,7 +18,7 @@ export const mobileUnitImage: MediaImage = {
   alt: "Carreta da Saúde, unidade móvel de ressonância magnética, estacionada em frente a um prédio",
 };
 
-/** Vídeo comercial de 30 s: só baixa quando a pessoa aperta o play (capa + preload="none"). */
+/** Vídeo institucional de 30 s. Na home só baixa no play (capa + preload="none"); no topo de /solucoes/unidade-movel toca mudo, em loop, com pausa. */
 export const mobileUnitVideo: MediaVideo = {
   mp4: `${media}/carreta-da-saude-30s.mp4`,
   poster: `${media}/carreta-da-saude-video-capa.webp`,
@@ -55,7 +55,8 @@ export const mobileUnit = {
   lead,
   eyebrow: "Unidade móvel · Magnifico Open Esaote",
   crumb: "Unidade móvel",
-  hero: mobileUnitImage,
+  /** Topo da página: o vídeo institucional, mudo e em loop (pedido do Lucas em 2026-12-17). A foto segue na home e no hub. */
+  hero: mobileUnitVideo,
   cta: "Pedir proposta da unidade móvel",
   contactTitle: "Quero a unidade móvel",
   contactBody: "Conte a região e o público que a unidade vai atender. A conversa começa pela proposta da unidade móvel.",
@@ -93,10 +94,6 @@ export const mobileUnit = {
       "Entrega e instalação da ressonância pela equipe técnica da Hexamedical",
       "Treinamento da equipe e manutenção: a Hexamedical mantém o equipamento depois, com a mesma equipe técnica",
     ],
-  },
-  video: {
-    title: "A Carreta da Saúde em vídeo",
-    caption: "Vídeo comercial da Carreta da Saúde (30 segundos).",
   },
   faq: [
     {
