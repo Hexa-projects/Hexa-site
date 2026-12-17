@@ -14,18 +14,20 @@ import type { Channel } from "@/components/page/ChannelList";
  */
 
 /**
- * Identificação do controlador nas páginas legais.
- * PREENCHER ANTES DA PUBLICAÇÃO: razão social completa e CNPJ. Com o CNPJ vazio, o texto mostra só o nome.
+ * Identificação do controlador nas páginas legais (Receita Federal, conferida em 2026-12-17).
+ * Com o CNPJ vazio, o texto mostra só o nome.
  */
-export const LEGAL_ENTITY_NAME = "Hexamedical";
-export const LEGAL_ENTITY_CNPJ = "";
+export const LEGAL_ENTITY_NAME = "DDZ Equipamentos e Serviços Ltda (Hexamedical)";
+export const LEGAL_ENTITY_CNPJ = "26.777.216/0001-51";
 
 export const COMMERCIAL_EMAIL = "comercial@hexamedical.com.br";
 export const OPENING_HOURS = "segunda a quinta, 8h às 18h; sexta, 8h às 17h; sábado e domingo fechado";
 
-/** Data da última mudança de cada página legal (a política ganhou o formulário de contato em 2026-12-16). */
+export { COMPANY, COMPANY_ADDRESS_LINE } from "@/data/companyIdentity";
+
+/** Data da última mudança de cada página legal (a política ganhou o e-mail do formulário de contato em 2026-12-17). */
 export const LEGAL_NOTICE: Record<"privacidade" | "termos", string> = {
-  privacidade: "Atualizada em 16 de dezembro de 2026.",
+  privacidade: "Atualizada em 17 de dezembro de 2026.",
   termos: "Atualizada em 11 de dezembro de 2026.",
 };
 
@@ -76,9 +78,12 @@ export const companyPage = {
 
 export const contactPage = {
   docTitle: "Contato",
-  description: `Fale com a Hexamedical pelo WhatsApp, só por mensagem, ou pelo e-mail ${COMMERCIAL_EMAIL}. Atendimento de segunda a sexta.`,
+  description: `Fale com a Hexamedical pelo formulário, pelo WhatsApp (só mensagens) ou pelo e-mail ${COMMERCIAL_EMAIL}. Veja também o endereço e o horário de atendimento, de segunda a sexta.`,
   title: "Contato",
-  lead: "Fale com a Hexamedical por mensagem no WhatsApp ou por e-mail, de segunda a sexta.",
+  lead: "Escreva pelo formulário, por mensagem no WhatsApp ou por e-mail, de segunda a sexta. Aqui estão também o endereço e os dados da empresa.",
+  formTitle: "Envie sua mensagem",
+  formIntro: "Responda em poucos campos. A mensagem chega à equipe por e-mail e a conversa segue no WhatsApp.",
+  companyTitle: "A Hexamedical",
   triageTitle: "Escolha o assunto",
   channelsTitle: "WhatsApp, e-mail e horário",
   channelsIntro: "O atendimento é por mensagem: WhatsApp ou e-mail.",
@@ -184,7 +189,8 @@ export const legalPages: Record<LegalKind, LegalContent> = {
       {
         title: "Formulário de contato",
         paragraphs: [
-          "Os botões \"Falar com a equipe\" do bloco de contato abrem um formulário curto. Os dados vão para o sistema interno de relacionamento com clientes da Hexamedical (HexaOS) e servem para a equipe comercial ou técnica responder ao seu pedido, inclusive pelo WhatsApp.",
+          "A página de contato tem um formulário aberto e os botões \"Falar com a equipe\" abrem o mesmo formulário numa janela. Os dados vão para o sistema interno de relacionamento com clientes da Hexamedical (HexaOS) e servem para a equipe comercial ou técnica responder ao seu pedido, inclusive pelo WhatsApp.",
+          "Uma cópia do que você enviar vai por e-mail à equipe da Hexamedical, pela conta Microsoft 365 da empresa, para que ninguém perca o seu contato.",
           "Depois do envio, o WhatsApp abre com um resumo do que você preencheu. Esse resumo só chega à Hexamedical se você enviar a mensagem por lá.",
           "Base legal: o seu consentimento, pedido no próprio formulário (art. 7º, I). Você pode revogar a qualquer momento, pela Ouvidoria ou por e-mail. Não escreva dados de pacientes na mensagem. O formulário coleta:",
         ],
@@ -248,6 +254,7 @@ export const legalPages: Record<LegalKind, LegalContent> = {
         list: [
           "Vercel: hospedagem do site e registros técnicos de acesso",
           "Supabase: hospedagem do HexaOS, onde ficam as manifestações da Ouvidoria e os contatos do formulário de contato e do Careverse",
+          "Microsoft (Microsoft 365): envio de e-mails do formulário de contato e da Ouvidoria",
           "Serviço de e-mail usado para enviar o protocolo e as respostas",
           "Autoridades públicas, quando a lei ou uma ordem judicial exigir",
         ],

@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ContactTriage from "@/components/home/ContactTriage";
+import SiteLeadForm from "@/components/home/SiteLeadForm";
 import { triage, whatsappHref } from "@/data/home";
 import { SITE_LEAD_CONSENT_VERSION } from "@/server/siteLead";
 
@@ -243,5 +245,93 @@ describe("formulário de contato da triagem", () => {
     dialog = openFor("Tenho uma peça para reparo");
     expect(within(dialog).getByLabelText(/^Assunto/)).toHaveValue("reparar");
     expect(within(dialog).getByLabelText(/^Nome/)).toHaveValue("Maria Souza");
+  });
+});
+
+describe("formulário aberto (página de contato)", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const renderForm = (props: Partial<ComponentProps<typeof SiteLeadForm>> = {}) => {
+    const send = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const go = vi.fn();
+    const view = render(
+      <MemoryRouter>
+        <SiteLeadForm topic={null} hostname="www.hexamedical.com.br" fetchImpl={send as unknown as typeof fetch} go={go} {...props} />
+      </MemoryRouter>,
+    );
+    return { send, go, form: view.container.querySelector("form") as HTMLElement, ...view };
+  };
+
+  it("começa no assunto comprar e envia com a frase de abertura padrão do assunto", async () => {
+    const { send, go, form } = renderForm();
+    expect(within(form).getByLabelText(/^Assunto/)).toHaveValue("comprar");
+    complete(form);
+    fireEvent.click(within(form).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    const body = JSON.parse(String((send.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(body).toMatchObject({ subject: "comprar", topic: "" });
+    expect(go).toHaveBeenCalledWith(
+      whatsappHref(`${triage[0].whatsappText} Sou Maria Souza (Clínica Exemplo). Ressonância parada desde ontem. (Enviei meus dados pelo site.)`),
+    );
+    // Depois de gravar, o formulário aberto é limpo para o próximo contato.
+    expect(within(form).getByLabelText(/^Nome/)).toHaveValue("");
+  });
+
+  it("beforeGo devolvendo false cancela o WhatsApp", async () => {
+    const beforeGo = vi.fn(() => false);
+    const { send, go, form } = renderForm({ beforeGo });
+    complete(form);
+    fireEvent.click(within(form).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(beforeGo).toHaveBeenCalledTimes(1));
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(go).not.toHaveBeenCalled();
+  });
+
+  it("sem nenhum foco antes (autopreenchimento), o tempo conta de quando o formulário apareceu", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(5_000_000);
+    const { send, go, form } = renderForm();
+    now.mockReturnValue(5_020_000);
+    complete(form);
+    fireEvent.click(within(form).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(String((send.mock.calls[0] as unknown as [string, RequestInit])[1].body)).elapsed_ms).toBe(20_000);
+  });
+
+  it("o tempo de preenchimento conta do primeiro foco num campo e volta a zero depois de gravar", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(5_000_000);
+    const { send, go, form } = renderForm();
+    now.mockReturnValue(9_000_000);
+    fireEvent.focus(within(form).getByLabelText(/^Nome/));
+    now.mockReturnValue(9_010_000);
+    complete(form);
+    fireEvent.click(within(form).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(String((send.mock.calls[0] as unknown as [string, RequestInit])[1].body)).elapsed_ms).toBe(10_000);
+    // Novo preenchimento: a contagem recomeça no próximo foco.
+    now.mockReturnValue(9_100_000);
+    fireEvent.focus(within(form).getByLabelText(/^Nome/));
+    now.mockReturnValue(9_105_000);
+    complete(form);
+    fireEvent.click(within(form).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(String((send.mock.calls[1] as unknown as [string, RequestInit])[1].body)).elapsed_ms).toBe(5_000);
+  });
+
+  it("o formulário aberto e o da janela, na mesma tela, não repetem id", () => {
+    render(
+      <MemoryRouter>
+        <SiteLeadForm topic={null} hostname="www.hexamedical.com.br" />
+        <ContactTriage items={triage} leadOptions={{ hostname: "www.hexamedical.com.br" }} />
+      </MemoryRouter>,
+    );
+    const ids = Array.from(document.querySelectorAll("[id]")).map((node) => node.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const forms = Array.from(document.querySelectorAll("form"));
+    expect(forms).toHaveLength(2);
+    for (const form of forms) {
+      for (const label of Array.from(form.querySelectorAll("label[for]"))) {
+        expect(form.querySelector(`#${label.getAttribute("for")}`)).not.toBeNull();
+      }
+    }
   });
 });

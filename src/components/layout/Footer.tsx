@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import NavAnchor from "./NavAnchor";
 import { useSite } from "./SiteContext";
+import SocialLinks from "@/components/page/SocialLinks";
+import { COMPANY_ADDRESS_LINE } from "@/data/companyIdentity";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
 
 const Footer = () => {
@@ -48,6 +50,10 @@ const Footer = () => {
       <div className="site-footer__meta">
         <div className="site-footer__details">
           <a href="mailto:comercial@hexamedical.com.br"><Mail aria-hidden="true" /> comercial@hexamedical.com.br</a>
+          <span className="site-footer__address">
+            <MapPin aria-hidden="true" /> {COMPANY_ADDRESS_LINE}
+          </span>
+          <SocialLinks className="site-footer__social" />
         </div>
         <div className="site-footer__legal">
           <p>© {new Date().getFullYear()} Hexamedical. Todos os direitos reservados.</p>

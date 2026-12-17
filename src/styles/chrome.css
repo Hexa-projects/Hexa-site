@@ -509,3 +509,32 @@
     transform: none;
   }
 }
+
+/* Endereço e redes sociais no rodapé (2026-12-17). */
+.site-footer__address {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-footer__address svg {
+  flex: none;
+}
+
+.site-footer__social {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__social a {
+  justify-content: center;
+  min-width: 44px;
+}
+
+.site-footer__social svg {
+  width: 18px;
+  height: 18px;
+}

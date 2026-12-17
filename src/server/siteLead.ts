@@ -158,6 +158,20 @@ export function buildWebhookBody(lead: SiteLead, { site, now }: { site: "hexamed
   return Object.fromEntries(Object.entries(body).filter(([, value]) => value !== null && value !== ""));
 }
 
+/** Corpo para a função site-contact-email do HexaOS: a cópia do contato vai por e-mail para contato@. */
+export function buildContactEmailBody(lead: SiteLead) {
+  return {
+    assunto: SUBJECTS[lead.subject],
+    nome: lead.name,
+    empresa: lead.company,
+    whatsapp: lead.phone,
+    email: lead.email,
+    mensagem: lead.message,
+    contexto: lead.topic,
+    pagina: lead.pageUrl,
+  };
+}
+
 /**
  * Primeira mensagem no WhatsApp: a Melissa lê o contexto mesmo sem a integração CRM → SDR.
  * `opening` é a frase pronta da página (ex.: "Olá! Quero saber mais sobre o Magnifico Open."); sem ela, o assunto.
