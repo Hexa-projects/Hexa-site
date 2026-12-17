@@ -115,6 +115,8 @@ const SiteLeadForm = ({
   const key = useRef(newKey());
   /** Início deste preenchimento (primeiro foco num campo): reabrir por outro cartão não zera, para não descartar um contato real como robô. */
   const openedAt = useRef(0);
+  /** Quando o formulário apareceu (ou foi limpo): reserva para envio sem foco antes, como no autopreenchimento. */
+  const shownAt = useRef(Date.now());
   const sending = useRef(false);
   const [subject, setSubject] = useState<SubjectId>("comprar");
   const [errors, setErrors] = useState<Errors>({});
@@ -157,7 +159,7 @@ const SiteLeadForm = ({
       topic: cardTitle && cardTitle !== SUBJECTS[subject] ? cardTitle : "",
     };
     const href = whatsappHref(whatsappText(lead, sameCard ? topic.whatsappText : defaultOpening(subject)));
-    const startedAt = openedAt.current || Date.now();
+    const startedAt = openedAt.current || shownAt.current;
 
     sending.current = true;
     setBusy(true);
@@ -202,6 +204,7 @@ const SiteLeadForm = ({
       // chave ficam: voltar do WhatsApp e reenviar não duplica o card.
       key.current = newKey();
       openedAt.current = 0;
+      shownAt.current = Date.now();
       form.current?.reset();
     }
     go(href);

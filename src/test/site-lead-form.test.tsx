@@ -287,6 +287,16 @@ describe("formulário aberto (página de contato)", () => {
     expect(go).not.toHaveBeenCalled();
   });
 
+  it("sem nenhum foco antes (autopreenchimento), o tempo conta de quando o formulário apareceu", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(5_000_000);
+    const { send, go, form } = renderForm();
+    now.mockReturnValue(5_020_000);
+    complete(form);
+    fireEvent.click(within(form).getByRole("button", { name: /Contatar/ }));
+    await waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(String((send.mock.calls[0] as unknown as [string, RequestInit])[1].body)).elapsed_ms).toBe(20_000);
+  });
+
   it("o tempo de preenchimento conta do primeiro foco num campo e volta a zero depois de gravar", async () => {
     const now = vi.spyOn(Date, "now").mockReturnValue(5_000_000);
     const { send, go, form } = renderForm();
