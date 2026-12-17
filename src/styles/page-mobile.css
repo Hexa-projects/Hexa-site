@@ -743,3 +743,25 @@
     padding: var(--space-5) var(--space-4);
   }
 }
+
+/* Celular: o botão de pausa do vídeo do topo vira só o ícone, no canto direito, para não cobrir o texto que vem
+   no próprio vídeo (caso da Carreta da Saúde, 2026-12-17). O rótulo continua para leitor de tela. */
+@media (max-width: 767px) {
+  .page .page-hero__pause {
+    left: auto;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .page .page-hero__pause span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
