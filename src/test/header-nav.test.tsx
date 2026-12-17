@@ -34,16 +34,16 @@ const renderHeader = (path = "/servicos") =>
   );
 
 describe("header largo (a partir de 1100 px)", () => {
-  it("tem a barra principal com os 5 itens (desenho mais a Ouvidoria)", () => {
+  it("tem a barra principal com os 6 itens (desenho, Unidade Móvel e Ouvidoria)", () => {
     setQueries();
     renderHeader();
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
     const labels = mainSite("www.hexamedical.com.br").navigation.map((item) => item.label);
-    expect(labels).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Ouvidoria", "Linha Veterinária"]);
+    expect(labels).toEqual(["A Hexamedical", "Ressonância Magnética", "Unidade Móvel", "HexAI", "Ouvidoria", "Linha Veterinária"]);
     for (const label of labels) {
       expect(within(nav).getByRole("link", { name: new RegExp(`^${label}`) })).toBeInTheDocument();
     }
-    expect(nav.querySelectorAll(".site-nav-item")).toHaveLength(5);
+    expect(nav.querySelectorAll(".site-nav-item")).toHaveLength(6);
   });
 
   it("só entradas com lista ganham aria-expanded; abre no foco e Esc devolve o foco ao link", () => {
@@ -141,7 +141,7 @@ describe("header compacto (até 1099 px)", () => {
     expect(document.body).not.toHaveClass("has-dock");
     fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
     const dialog = screen.getByRole("dialog", { name: "Menu" });
-    expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(5);
+    expect(dialog.querySelectorAll("section.mm-group")).toHaveLength(6);
     expect(dialog.querySelector('a[href^="tel:"]')).toBeNull();
     expect(within(dialog).queryByRole("link", { name: "Ligar" })).toBeNull();
     expect(within(dialog).getByRole("link", { name: "E-mail" })).toHaveAttribute("href", "mailto:contato@hexamedical.com.br");

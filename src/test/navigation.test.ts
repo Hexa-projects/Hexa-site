@@ -9,9 +9,9 @@ const footerNav = mainSite(PROD).footerNav;
 /** Rotas que ainda não existem: o link pode existir antes da página. */
 const LATER: string[] = [];
 
-describe("navegação de 5 itens", () => {
-  it("tem A Hexamedical, Ressonância Magnética, HexAI, Ouvidoria e Linha Veterinária, nessa ordem", () => {
-    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância Magnética", "HexAI", "Ouvidoria", "Linha Veterinária"]);
+describe("navegação de 6 itens", () => {
+  it("tem A Hexamedical, Ressonância Magnética, Unidade Móvel, HexAI, Ouvidoria e Linha Veterinária, nessa ordem", () => {
+    expect(navigation.map((item) => item.label)).toEqual(["A Hexamedical", "Ressonância Magnética", "Unidade Móvel", "HexAI", "Ouvidoria", "Linha Veterinária"]);
   });
 
   it("nenhuma entrada tem mais de 5 filhos e a Linha Veterinária é um botão sem lista", () => {
@@ -36,16 +36,17 @@ describe("navegação de 5 itens", () => {
       ["S-scan Open", "/solucoes/s-scan-open", "Musculoesquelética e coluna"],
       ["G-scan Open", "/solucoes/g-scan", "Inclinável, com e sem carga"],
       ["Magnifico Open", "/solucoes/magnifico-open", "Corpo inteiro"],
-      ["Unidade móvel (Carreta da Saúde)", "/solucoes/unidade-movel", "Ressonância que vai até a cidade"],
     ]);
     expect(rm.children!.map((c) => c.image)).toEqual([
       rmCards["o-scan-smart"].image!.src,
       rmCards["s-scan-open"].image!.src,
       rmCards["g-scan"].image!.src,
       rmCards["magnifico-open"].image!.src,
-      "/media/carreta/carreta-da-saude-thumb.webp",
     ]);
-    const hexai = navigation[2];
+    // Unidade Móvel como aba própria entre a Ressonância e a HexAI, sem lista (pedido do Lucas em 2026-12-17).
+    expect(navigation[2]).toEqual({ label: "Unidade Móvel", href: "/solucoes/unidade-movel" });
+    expect(navigation.flatMap((item) => [item, ...(item.children ?? [])]).filter((item) => item.href === "/solucoes/unidade-movel")).toHaveLength(1);
+    const hexai = navigation[3];
     expect(hexai.href).toBe("/solucoes/hexai");
     expect(hexai.children!.map((c) => [c.label, c.href, c.description])).toEqual([
       ["Careverse", "/solucoes/careverse", "Análise coronariana"],

@@ -39,10 +39,11 @@ describe("Carreta da Saúde: dados", () => {
     expect(read("public/sitemap.xml")).toContain("<loc>https://www.hexamedical.com.br/solucoes/unidade-movel</loc>");
   });
 
-  it("o menu de Ressonância Magnética ganha a unidade móvel, no desktop e no rodapé de soluções", () => {
-    const rm = navigation.find((item) => item.label === "Ressonância Magnética")!;
-    expect(rm.children!.map((c) => [c.label, c.href])).toContainEqual(["Unidade móvel (Carreta da Saúde)", "/solucoes/unidade-movel"]);
-    expect(rm.children!.length).toBeLessThanOrEqual(5);
+  it("o menu ganha a aba Unidade Móvel, entre a Ressonância Magnética e a HexAI", () => {
+    const labels = navigation.map((item) => item.label);
+    expect(labels.indexOf("Unidade Móvel")).toBe(labels.indexOf("Ressonância Magnética") + 1);
+    expect(labels.indexOf("HexAI")).toBe(labels.indexOf("Unidade Móvel") + 1);
+    expect(navigation.find((item) => item.label === "Unidade Móvel")!.href).toBe("/solucoes/unidade-movel");
   });
 
   it("nenhum texto traz número de paciente, nome de cliente ou promessa", () => {
