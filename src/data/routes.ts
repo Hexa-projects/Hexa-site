@@ -103,6 +103,7 @@ export const publicRoutes: string[] = [
   "/solucoes/radiobotics",
   "/solucoes/vuno",
   "/solucoes/careverse",
+  "/solucoes/unidade-movel",
   "/servicos",
   "/servicos/manutencao",
   "/servicos/contratos",

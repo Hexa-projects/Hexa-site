@@ -96,7 +96,7 @@ describe("header e rodapé do site principal", () => {
     expect(screen.getByRole("link", { name: "Linha Veterinária" })).toHaveAttribute("href", "/vet");
   });
 
-  it("o dropdown da RM lista os 4 modelos com miniatura e o da HexAI lista as 4 soluções", () => {
+  it("o dropdown da RM lista os 4 modelos e a unidade móvel com miniatura e o da HexAI lista as 4 soluções", () => {
     setQueries();
     renderWith(mainSite("localhost"), <Header />);
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
@@ -108,11 +108,18 @@ describe("header e rodapé do site principal", () => {
       "/solucoes/s-scan-open",
       "/solucoes/g-scan",
       "/solucoes/magnifico-open",
+      "/solucoes/unidade-movel",
     ]);
-    expect(links.map((a) => a.querySelector(".site-nav-panel__text > span")!.textContent)).toEqual(["O-scan SMART", "S-scan Open", "G-scan Open", "Magnifico Open"]);
+    expect(links.map((a) => a.querySelector(".site-nav-panel__text > span")!.textContent)).toEqual([
+      "O-scan SMART",
+      "S-scan Open",
+      "G-scan Open",
+      "Magnifico Open",
+      "Unidade móvel (Carreta da Saúde)",
+    ]);
     for (const a of links) {
       const img = a.querySelector("img")!;
-      expect(img.getAttribute("src")).toMatch(/^\/media\/home\/showroom\/.+\.webp$/);
+      expect(img.getAttribute("src")).toMatch(/^\/media\/(home\/showroom|carreta)\/.+\.webp$/);
       expect(img).toHaveAttribute("alt", "");
     }
     fireEvent.mouseLeave(within(nav).getByRole("link", { name: "Ressonância Magnética" }).closest(".site-nav-item")!);

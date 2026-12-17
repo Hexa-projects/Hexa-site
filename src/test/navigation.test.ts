@@ -36,12 +36,14 @@ describe("navegação de 5 itens", () => {
       ["S-scan Open", "/solucoes/s-scan-open", "Musculoesquelética e coluna"],
       ["G-scan Open", "/solucoes/g-scan", "Inclinável, com e sem carga"],
       ["Magnifico Open", "/solucoes/magnifico-open", "Corpo inteiro"],
+      ["Unidade móvel (Carreta da Saúde)", "/solucoes/unidade-movel", "Ressonância que vai até a cidade"],
     ]);
     expect(rm.children!.map((c) => c.image)).toEqual([
       rmCards["o-scan-smart"].image!.src,
       rmCards["s-scan-open"].image!.src,
       rmCards["g-scan"].image!.src,
       rmCards["magnifico-open"].image!.src,
+      "/media/carreta/carreta-da-saude-1280.webp",
     ]);
     const hexai = navigation[2];
     expect(hexai.href).toBe("/solucoes/hexai");

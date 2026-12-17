@@ -1,6 +1,7 @@
 import { homeMedia, type MediaImage } from "@/data/homeMedia";
 import { triage, whatsappHref, type CompanyFact, type TriagePath } from "@/data/home";
 import type { PageCard } from "@/components/page/CardGrid";
+import { mobileUnitImage } from "@/data/pages/mobileUnit";
 import { currentHostname, vetEntryHref } from "@/lib/site";
 
 /**
@@ -105,6 +106,14 @@ export const hub = {
       body: "Sistemas fixos e móveis e detectores digitais sem fio.",
       href: "/solucoes/radiografia-digital",
       image: cutouts.digieye,
+    },
+    {
+      title: "Unidade móvel (Carreta da Saúde)",
+      meta: "Ressonância magnética móvel",
+      body: "O exame vai até a cidade: a Magnifico Open, da Esaote, a bordo de uma unidade móvel que a Hexamedical monta e vende.",
+      href: "/solucoes/unidade-movel",
+      image: mobileUnitImage,
+      fill: true,
     },
     {
       title: "Veterinária",

@@ -1,0 +1,130 @@
+import fs from "node:fs";
+import path from "node:path";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { HelmetProvider } from "react-helmet-async";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it } from "vitest";
+import App from "@/App";
+import MobileUnitSpotlight from "@/components/home/MobileUnitSpotlight";
+import { homeBanners } from "@/data/banners";
+import { navigation } from "@/data/navigation";
+import { canonicalUrl, publicRoutes } from "@/data/routes";
+import { mobileUnit, mobileUnitRoute, mobileUnitSpotlight, mobileUnitTopic } from "@/data/pages/mobileUnit";
+
+afterEach(cleanup);
+
+const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf8");
+
+// O App traz o próprio BrowserRouter: a rota vem do histórico.
+const renderAt = (url: string) => {
+  window.history.pushState({}, "", url);
+  return render(<App />);
+};
+
+describe("Carreta da Saúde: dados", () => {
+  it("o slide da carreta é o primeiro do carrossel e leva à página", () => {
+    expect(homeBanners[0]).toMatchObject({
+      id: "carreta",
+      title: "Carreta da Saúde",
+      lead: "Unidade móvel de ressonância magnética: o exame vai até a cidade.",
+      cta: "Conheça a unidade móvel",
+      href: "/solucoes/unidade-movel",
+    });
+    expect(homeBanners[0].image?.lg).toMatch(/^\/media\/carreta\/.*\.webp$/);
+    expect(mobileUnitRoute).toBe("/solucoes/unidade-movel");
+  });
+
+  it("a rota está nas rotas públicas e no sitemap, antes de qualquer :slug", () => {
+    expect(publicRoutes).toContain("/solucoes/unidade-movel");
+    expect(read("public/sitemap.xml")).toContain("<loc>https://www.hexamedical.com.br/solucoes/unidade-movel</loc>");
+  });
+
+  it("o menu de Ressonância Magnética ganha a unidade móvel, no desktop e no rodapé de soluções", () => {
+    const rm = navigation.find((item) => item.label === "Ressonância Magnética")!;
+    expect(rm.children!.map((c) => [c.label, c.href])).toContainEqual(["Unidade móvel (Carreta da Saúde)", "/solucoes/unidade-movel"]);
+    expect(rm.children!.length).toBeLessThanOrEqual(5);
+  });
+
+  it("nenhum texto traz número de paciente, nome de cliente ou promessa", () => {
+    const all = JSON.stringify([mobileUnit, mobileUnitSpotlight, homeBanners[0]]);
+    expect(all).not.toMatch(/Pedra Branca|Futuremed|Santa In[eê]s|Sert[aã]o|Brusque|InMED|Unirad/i);
+    expect(all).not.toMatch(/\d+\s*(pacientes|cidades|exames)/i);
+    expect(all).not.toMatch(/primeira blindagem|sem claustrofobia|previne|garantid/i);
+  });
+});
+
+describe("Carreta da Saúde: bloco da home", () => {
+  const setup = () =>
+    render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <MobileUnitSpotlight />
+        </MemoryRouter>
+      </HelmetProvider>,
+    );
+
+  it("tem o título, os fatos e o vídeo sem pré-carga, com capa e controles", () => {
+    const { container } = setup();
+    const region = screen.getByRole("region", { name: "Ressonância onde não há ressonância" });
+    expect(region).toHaveTextContent("Magnifico Open");
+    expect(region).toHaveTextContent("0,4 T");
+    expect(region).toHaveTextContent("sem hélio");
+    expect(region).toHaveTextContent("Hexamedical monta e vende");
+    const video = container.querySelector("video")!;
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa.webp");
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("playsinline");
+    expect(video).toHaveAttribute("width", "1024");
+    expect(video).toHaveAttribute("height", "576");
+    expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s.mp4");
+    expect(video.querySelector("source")).toHaveAttribute("type", "video/mp4");
+  });
+
+  it("o botão abre o formulário com o assunto Carreta da Saúde e o link leva à página", () => {
+    setup();
+    const link = screen.getByRole("link", { name: /Ver a unidade móvel/ });
+    expect(link).toHaveAttribute("href", "/solucoes/unidade-movel");
+    fireEvent.click(screen.getByRole("button", { name: /Levar a unidade móvel para a minha região/ }));
+    const dialog = document.querySelector("dialog")!;
+    expect(dialog).toHaveAttribute("open");
+    expect(within(dialog).getByRole("heading", { level: 2 })).toBeInTheDocument();
+    expect((within(dialog).getByRole("combobox", { name: /Assunto/ }) as HTMLSelectElement).value).toBe("comprar");
+    expect(screen.getByRole("button", { name: /Levar a unidade móvel/ })).toHaveAttribute("data-message", mobileUnitTopic.whatsappText);
+    expect(mobileUnitTopic).toMatchObject({
+      title: "Carreta da Saúde",
+      whatsappText: "Quero conversar sobre a Carreta da Saúde, a unidade móvel de ressonância magnética, para a minha região.",
+    });
+  });
+});
+
+describe("Carreta da Saúde: página", () => {
+  it("monta a página com título, canonical, imagem e as seções da spec", () => {
+    const { container } = renderAt("/solucoes/unidade-movel");
+    return screen.findByRole("heading", { level: 1, name: "Carreta da Saúde: ressonância magnética móvel" }, { timeout: 8000 }).then(() => {
+      expect(document.title).toContain("Carreta da Saúde: ressonância magnética móvel");
+      expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", canonicalUrl("/solucoes/unidade-movel"));
+      expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toMatch(/unidade móvel/i);
+      const img = screen.getByAltText("Carreta da Saúde, unidade móvel de ressonância magnética, estacionada em frente a um prédio");
+      expect(img).toHaveAttribute("src", "/media/carreta/carreta-da-saude-2048.webp");
+      expect(img).toHaveAttribute("width", "2048");
+      expect(img).toHaveAttribute("height", "1152");
+      for (const title of ["Para quem é", "O que vai a bordo", "Quem faz", "Como funciona", "Perguntas frequentes"]) {
+        expect(screen.getByRole("heading", { level: 2, name: title })).toBeInTheDocument();
+      }
+      const text = container.querySelector(".page")!.textContent!;
+      for (const fact of ["0,4 T", "sem hélio", "blindagem de radiofrequência retrátil", "BrasilTruck", "Job Dianno", "MRInsite", "Hexamedical"]) {
+        expect(text).toContain(fact);
+      }
+      expect(text).not.toMatch(/Pedra Branca|Futuremed/);
+      expect(screen.getAllByRole("button", { name: /Pedir proposta da unidade móvel/ }).length).toBeGreaterThan(0);
+      expect(container.querySelector("video")).toHaveAttribute("preload", "none");
+    });
+  });
+
+  it("o hub de soluções tem o cartão da unidade móvel", async () => {
+    renderAt("/solucoes");
+    const heading = await screen.findByRole("heading", { level: 3, name: "Unidade móvel (Carreta da Saúde)" }, { timeout: 8000 });
+    expect(heading.closest("a")).toHaveAttribute("href", "/solucoes/unidade-movel");
+  });
+});

@@ -15,6 +15,7 @@ const SolucoesHub = lazy(() => import("./pages/solucoes/SolucoesHub"));
 const RmLinePage = lazy(() => import("./pages/solucoes/RmLinePage"));
 const MagnificoPage = lazy(() => import("./pages/solucoes/MagnificoPage"));
 const CareversePage = lazy(() => import("./pages/solucoes/CareversePage"));
+const MobileUnitPage = lazy(() => import("./pages/solucoes/MobileUnitPage"));
 const ProductPage = lazy(() => import("./pages/solucoes/ProductPage"));
 const LinePage = lazy(() => import("./pages/solucoes/LinePage"));
 const ServicosHub = lazy(() => import("./pages/servicos/ServicosHub"));
@@ -86,6 +87,8 @@ export const AppRoutes = ({ hostname = currentHostname() }: { hostname?: string 
       <Route path="/solucoes/magnifico-open" element={<MagnificoPage />} />
       {/* Careverse: a landing de /lp/careverse dentro do sistema, com a demonstração como conversão única. */}
       <Route path="/solucoes/careverse" element={<CareversePage />} />
+      {/* Carreta da Saúde: unidade móvel de ressonância, antes do :slug de produto. */}
+      <Route path="/solucoes/unidade-movel" element={<MobileUnitPage />} />
       {lineSlugs.map((slug) => (
         <Route key={slug} path={`/solucoes/${slug}`} element={<LinePage slug={slug} />} />
       ))}
