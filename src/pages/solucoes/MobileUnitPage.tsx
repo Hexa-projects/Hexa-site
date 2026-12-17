@@ -65,7 +65,7 @@ const MobileUnitPage = () => {
         </div>
       </PageSection>
 
-      <PageContact paths={contactPaths({ title: page.contactTitle, whatsappText: page.whatsappText })} />
+      <PageContact paths={contactPaths({ title: page.contactTitle, body: page.contactBody, whatsappText: page.whatsappText })} />
       <SiteLeadDialog topic={topic} onClose={() => setTopic(null)} />
     </PageShell>
   );

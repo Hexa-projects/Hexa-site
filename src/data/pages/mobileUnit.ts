@@ -58,6 +58,7 @@ export const mobileUnit = {
   hero: mobileUnitImage,
   cta: "Pedir proposta da unidade móvel",
   contactTitle: "Quero a unidade móvel",
+  contactBody: "Conte a região e o público que a unidade vai atender. A conversa começa pela proposta da unidade móvel.",
   whatsappText: mobileUnitTopic.whatsappText,
   audience: {
     title: "Para quem é",

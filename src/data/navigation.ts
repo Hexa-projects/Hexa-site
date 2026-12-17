@@ -52,7 +52,7 @@ const resonance: NavItem = {
     rm("s-scan-open", "S-scan Open", "Musculoesquelética e coluna"),
     rm("g-scan", "G-scan Open", "Inclinável, com e sem carga"),
     rm("magnifico-open", "Magnifico Open", "Corpo inteiro"),
-    { label: "Unidade móvel (Carreta da Saúde)", href: "/solucoes/unidade-movel", description: "Ressonância que vai até a cidade", image: "/media/carreta/carreta-da-saude-1280.webp" },
+    { label: "Unidade móvel (Carreta da Saúde)", href: "/solucoes/unidade-movel", description: "Ressonância que vai até a cidade", image: "/media/carreta/carreta-da-saude-thumb.webp" },
   ],
 };
 

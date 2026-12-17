@@ -43,7 +43,7 @@ describe("navegação de 5 itens", () => {
       rmCards["s-scan-open"].image!.src,
       rmCards["g-scan"].image!.src,
       rmCards["magnifico-open"].image!.src,
-      "/media/carreta/carreta-da-saude-1280.webp",
+      "/media/carreta/carreta-da-saude-thumb.webp",
     ]);
     const hexai = navigation[2];
     expect(hexai.href).toBe("/solucoes/hexai");

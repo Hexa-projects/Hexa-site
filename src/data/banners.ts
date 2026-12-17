@@ -23,7 +23,7 @@ export const homeBanners: HomeBanner[] = [
     href: mobileUnitRoute,
     alt: mobileUnitImage.alt,
     image: {
-      mobile: "/media/carreta/carreta-da-saude-1280.webp",
+      mobile: "/media/carreta/carreta-da-saude-m.webp",
       sm: "/media/carreta/carreta-da-saude-1280.webp",
       lg: mobileUnitImage.src,
       width: mobileUnitImage.width,

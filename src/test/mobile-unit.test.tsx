@@ -117,6 +117,8 @@ describe("Carreta da Saúde: página", () => {
         expect(text).toContain(fact);
       }
       expect(text).not.toMatch(/Pedra Branca|Futuremed/);
+      // O fechamento fala da unidade móvel, não da sala de uma clínica.
+      expect(text).not.toMatch(/projeto da sala/i);
       expect(screen.getAllByRole("button", { name: /Pedir proposta da unidade móvel/ }).length).toBeGreaterThan(0);
       expect(container.querySelector("video")).toHaveAttribute("preload", "none");
     });

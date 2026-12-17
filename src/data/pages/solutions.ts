@@ -112,7 +112,7 @@ export const hub = {
       meta: "Ressonância magnética móvel",
       body: "O exame vai até a cidade: a Magnifico Open, da Esaote, a bordo de uma unidade móvel que a Hexamedical monta e vende.",
       href: "/solucoes/unidade-movel",
-      image: mobileUnitImage,
+      image: { ...mobileUnitImage, src: "/media/carreta/carreta-da-saude-1280.webp", width: 1280, height: 720 },
       fill: true,
     },
     {

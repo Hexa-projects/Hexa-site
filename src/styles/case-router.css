@@ -91,6 +91,9 @@
   .case-router h2 {
     font-family: var(--font-display);
     font-stretch: var(--display-stretch);
+    /* mesmo tamanho dos outros títulos de seção da home no celular (home-mobile.css) */
+    font-size: 26px;
+    line-height: 1.08;
   }
 
   .case-router__head p {

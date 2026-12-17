@@ -103,7 +103,7 @@ export const niches: Record<string, NicheContent> = {
       intro: "Cada exame de ressonância que a clínica manda para outro serviço sai do seu atendimento. Ter o equipamento próprio traz esse exame de volta para casa.",
       points: [
         "Deixar de mandar exame para fora",
-        "Ressonância aberta, com ímã permanente e sem hélio, para a sua estrutura",
+        "Ressonância aberta e sem hélio, para a sua estrutura",
         "SwiftMR para acelerar a aquisição, sem trocar o hardware",
       ],
     },

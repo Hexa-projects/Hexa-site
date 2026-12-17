@@ -11,7 +11,7 @@ O site deve mostrar primeiro o que o cliente ganha em cada caso e deixar a técn
    - bloco próprio na home com o vídeo de 30 s;
    - página `/solucoes/unidade-movel`;
    - entrada no menu de Ressonância Magnética e no hub de Soluções.
-2. **Roteador "Comece pelo seu caso" na home**, logo depois do carrossel (computador e celular), com seis cartões:
+2. **Roteador "Comece pelo seu caso" na home**, logo depois do bloco da carreta (computador e celular), com seis cartões:
    - Clínicas de imagem;
    - Ortopedia;
    - Prefeituras e interior (unidade móvel);
@@ -19,7 +19,7 @@ O site deve mostrar primeiro o que o cliente ganha em cada caso e deixar a técn
    - Veterinária;
    - Preciso de manutenção.
 3. **Páginas de nicho** `/solucoes/ortopedia` e `/solucoes/clinicas-de-imagem`. A ordem de cada uma é: dor, a conta, equipamento indicado, serviço, perguntas frequentes e CTA com entrega.
-4. **Calculadora "A conta"** nas páginas de nicho. O visitante digita exames por mês e o valor médio por exame e vê a receita estimada por mês e em 12 meses. O botão "Receber o estudo de viabilidade" abre o formulário de contato e leva os números digitados na mensagem do WhatsApp.
+4. **Calculadora "A conta"** nas páginas de nicho. O visitante digita exames por mês e o valor médio por exame, no formato brasileiro (ponto de milhar, vírgula decimal; exames de 1 a 100.000, valor de R$ 0,01 a R$ 1.000.000), e vê a receita estimada por mês e em 12 meses. O botão "Receber o estudo de viabilidade" abre o formulário de contato e leva os números digitados na mensagem do WhatsApp e no assunto que vai para o lead e o e-mail.
 5. **CTAs por página:**
    - tirar "projeto da sala" onde não cabe (HexAI, Careverse, bombas injetoras, radiografia, densitometria) e trocar por uma entrega concreta;
    - manter "projeto da sala" nas páginas de ressonância, onde faz sentido.
@@ -90,14 +90,14 @@ Benefícios qualitativos, sem número, são permitidos. Exemplos: "o paciente fa
    - Título "Carreta da Saúde".
    - Lead: "Unidade móvel de ressonância magnética: o exame vai até a cidade."
    - CTA "Conheça a unidade móvel".
-2. **Roteador "Comece pelo seu caso":**
-   - Frase: "Ressonância, imagem e serviço técnico com a mesma equipe, do projeto à manutenção."
-   - Seis cartões, cada um com uma linha de benefício.
-3. **Bloco da carreta:**
+2. **Bloco da carreta:**
    - Título "Ressonância onde não há ressonância".
    - Duas ou três frases com os fatos.
    - Vídeo 16:9 com capa e play.
    - Botões "Levar a unidade móvel para a minha região" (abre o formulário com o assunto Carreta da Saúde) e "Ver a unidade móvel".
+3. **Roteador "Comece pelo seu caso":**
+   - Frase: "Ressonância, imagem e serviço técnico com a mesma equipe, do projeto à manutenção."
+   - Seis cartões, cada um com uma linha de benefício.
 4. **O resto da home continua igual:** Quem vende também instala e conserta, especialidades, serviços, marcas, vídeos e triagem.
 
 **`/solucoes/unidade-movel`:**

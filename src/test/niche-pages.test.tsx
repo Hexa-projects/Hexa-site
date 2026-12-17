@@ -38,9 +38,9 @@ describe("calculadora A conta", () => {
     const exams = screen.getByLabelText("Exames por mês") as HTMLInputElement;
     const value = screen.getByLabelText("Valor médio por exame (R$)") as HTMLInputElement;
     for (const input of [exams, value]) {
-      expect(input).toHaveAttribute("type", "number");
+      // Campo de texto: o type="number" do navegador lê "1.200" como 1,2 e some com a vírgula decimal.
+      expect(input).toHaveAttribute("type", "text");
       expect(input.value).toBe("");
-      expect(input).toHaveAttribute("min");
     }
     expect(exams).toHaveAttribute("inputmode", "numeric");
     expect(value).toHaveAttribute("inputmode", "decimal");
@@ -71,14 +71,56 @@ describe("calculadora A conta", () => {
     expect(screen.getByLabelText("Exames por mês")).toHaveAttribute("aria-invalid", "true");
   });
 
+  it("entende o formato brasileiro: ponto de milhar e vírgula decimal", () => {
+    setup();
+    for (const [a, b, mes, msg] of [
+      ["1.000", "900", "R$ 900.000,00", "1.000 exames por mês a R$ 900,00"],
+      ["70", "1.200", "R$ 84.000,00", "70 exames por mês a R$ 1.200,00"],
+      ["70", "1.200,00", "R$ 84.000,00", "70 exames por mês a R$ 1.200,00"],
+      ["70", "900,50", "R$ 63.035,00", "70 exames por mês a R$ 900,50"],
+      ["70", "R$ 900", "R$ 63.000,00", "70 exames por mês a R$ 900,00"],
+      [" 70 ", "900.5", "R$ 63.035,00", "70 exames por mês a R$ 900,50"],
+    ]) {
+      fill(a, b);
+      expect(flat(result().textContent), `${a} x ${b}`).toContain(mes);
+      expect(screen.getByRole("button", { name: /Receber o estudo de viabilidade/ }).getAttribute("data-message"), `${a} x ${b}`).toContain(msg);
+    }
+  });
+
+  it("avisa texto, centavos de menos e números absurdos em vez de calcular", () => {
+    setup();
+    for (const [a, b, bad] of [
+      ["abc", "900", "Exames por mês"],
+      ["70", "abc", "Valor médio por exame (R$)"],
+      ["70", "0,004", "Valor médio por exame (R$)"],
+      ["99999999999999999999", "900", "Exames por mês"],
+      ["70", "99999999999", "Valor médio por exame (R$)"],
+      ["1.0000", "900", "Exames por mês"],
+    ]) {
+      fill(a, b);
+      expect(flat(result().textContent), `${a} x ${b}`).toBe("");
+      expect(screen.getByLabelText(bad), `${a} x ${b}`).toHaveAttribute("aria-invalid", "true");
+      expect(screen.getByRole("button", { name: /Receber o estudo de viabilidade/ })).toHaveAttribute(
+        "data-message",
+        "Quero o estudo de viabilidade de uma ressonância para ortopedia.",
+      );
+    }
+  });
+
   it("o botão abre o formulário e leva os números no assunto", () => {
     setup();
     const button = screen.getByRole("button", { name: /Receber o estudo de viabilidade/ });
     expect(button).toHaveAttribute("data-message", "Quero o estudo de viabilidade de uma ressonância para ortopedia.");
+    // O título do assunto vai para o lead e para o e-mail: sem a conta, só o nicho.
+    expect(button).toHaveAttribute("data-topic", "Estudo de viabilidade – Ortopedia");
     fill("70", "900");
     expect(screen.getByRole("button", { name: /Receber o estudo de viabilidade/ })).toHaveAttribute(
       "data-message",
       "Quero o estudo de viabilidade de uma ressonância para ortopedia. Minha conta: 70 exames por mês a R$ 900,00 por exame.",
+    );
+    expect(screen.getByRole("button", { name: /Receber o estudo de viabilidade/ })).toHaveAttribute(
+      "data-topic",
+      "Estudo de viabilidade – Ortopedia: 70 exames por mês a R$ 900,00",
     );
     fireEvent.click(screen.getByRole("button", { name: /Receber o estudo de viabilidade/ }));
     const dialog = document.querySelector("dialog")!;
