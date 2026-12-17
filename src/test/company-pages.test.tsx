@@ -314,7 +314,7 @@ describe("ouvidoria", () => {
 
     await user.upload(input, [new File(["ok"], "relato.pdf", { type: "application/pdf" })]);
     expect(screen.getByText(/relato\.pdf/)).toBeInTheDocument();
-  });
+  }, 15_000); // pesado: renderiza muitas páginas; na suíte paralela passa de 5 s
 
   it("envia FormData com action=submit e captchaToken e mostra o protocolo", async () => {
     const fetchMock = mockFetch(() => reply(200, { protocol: "OUV-2026-0001", deliveryPending: false }));

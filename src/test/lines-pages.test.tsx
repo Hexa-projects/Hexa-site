@@ -183,7 +183,7 @@ describe("linhas: todas", () => {
       unmount();
     }
     expect(texts.size).toBe(LINE_SLUGS.length);
-  });
+  }, 15_000); // pesado: renderiza muitas páginas; na suíte paralela passa de 5 s
 
   it("toda imagem dos cards das linhas existe em public/", () => {
     for (const line of Object.values(lines)) {
