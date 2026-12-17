@@ -76,8 +76,8 @@ describe("serviços: hub", () => {
     expect(contact).not.toBeNull();
     expect(within(contact).getAllByRole("heading", { level: 3 })).toHaveLength(3);
     // A mensagem do hub precisa estar na própria triagem, além do hero.
-    const contactLinks = within(contact).getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(contactLinks).toContain(whatsappHref(serviceHub.whatsappText));
+    const messages = Array.from(contact.querySelectorAll("[data-message]")).map((node) => node.getAttribute("data-message"));
+    expect(messages).toContain(serviceHub.whatsappText);
   });
 });
 
@@ -190,8 +190,8 @@ describe("serviços: todos", () => {
       const contact = page(container).querySelector("#contato") as HTMLElement;
       expect(contact, slug).not.toBeNull();
       expect(within(contact).getAllByRole("heading", { level: 3 }), slug).toHaveLength(triage.length);
-      const contactLinks = within(contact).getAllByRole("link").map((link) => link.getAttribute("href"));
-      expect(contactLinks, slug).toContain(whatsappHref(service.whatsappText));
+      const messages = Array.from(contact.querySelectorAll("[data-message]")).map((node) => node.getAttribute("data-message"));
+      expect(messages, slug).toContain(service.whatsappText);
       expect(fs.existsSync(path.join(process.cwd(), "public", service.hero.src)), service.hero.src).toBe(true);
       expect(service.scope.length, slug).toBeGreaterThan(0);
       expect(service.process.length, slug).toBeGreaterThan(0);

@@ -169,8 +169,8 @@ describe("blog: post publicado", () => {
     const hrefs = within(others).getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs.sort()).toEqual(["/blog/do-meio", "/blog/mais-novo"]);
     const text = `Olá! Li o artigo ${post.title} e quero falar com a equipe.`;
-    const hrefsAll = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(hrefsAll).toContain(whatsappHref(text));
+    const messages = Array.from(container.querySelectorAll("[data-message]")).map((node) => node.getAttribute("data-message"));
+    expect(messages).toContain(text);
   });
 
   it("com um só artigo publicado, a seção de outros artigos não aparece vazia", () => {

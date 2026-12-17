@@ -53,8 +53,11 @@ describe("home Vet", () => {
       "href",
       whatsappHref("Olá! Vim pelo site da Hexamedical Vet."),
     );
-    // Toda página do Vet fica sob /vet; só os atalhos para o site principal (manutenção e reparo) não.
-    const internal = hrefs(page()).filter((href) => href.startsWith("/") && !/\.[a-z0-9]+$/i.test(href) && !/^\/servicos\//.test(href));
+    // Toda página do Vet fica sob /vet; só os atalhos para o site principal (manutenção, reparo e a Política de
+    // Privacidade, no consentimento do formulário de contato) não.
+    const internal = hrefs(page()).filter(
+      (href) => href.startsWith("/") && !/\.[a-z0-9]+$/i.test(href) && !/^\/servicos\//.test(href) && href !== "/politica-de-privacidade",
+    );
     expect(internal.length).toBeGreaterThan(5);
     for (const href of internal) expect(href, href).toMatch(/^\/vet(\/|$)/);
     // Faixa dos três campos e as seções.
@@ -151,7 +154,8 @@ describe("páginas do i_Space e da tomografia", () => {
     renderApp("/vet/tomografia/turbotom-1s-vet", LOCAL);
     expect(await h1("TurboTom 1S-VET")).toBeInTheDocument();
     expect(page()).toHaveTextContent(/4 MHU/);
-    expect(hrefs()).toContain(whatsappHref("Olá! Quero saber mais sobre o TurboTom 1S-VET."));
+    const messages = Array.from(page().querySelectorAll("[data-message]")).map((node) => node.getAttribute("data-message"));
+    expect(messages).toContain("Olá! Quero saber mais sobre o TurboTom 1S-VET.");
     const related = screen.getByRole("region", { name: "O outro TurboTom" });
     expect(within(related).getByRole("heading", { level: 3, name: "TurboTom 1S LITE VET" }).closest("a")).toHaveAttribute("href", "/vet/tomografia/turbotom-1s-lite-vet");
   });
@@ -197,16 +201,20 @@ describe("prefixo /vet no domínio Vet", () => {
 });
 
 describe("contato Vet", () => {
-  it("tem WhatsApp e e-mail comercial, sem telefone para ligar e sem formulário", async () => {
+  it("tem WhatsApp e e-mail comercial, sem telefone para ligar e só o formulário curto da triagem", async () => {
     renderApp("/vet/contato", LOCAL);
     expect(await h1("Contato")).toBeInTheDocument();
     const links = hrefs(page());
     expect(links.some((href) => href.startsWith("https://wa.me/") && decodeURIComponent(href).includes("Hexamedical Vet"))).toBe(true);
     expect(links.some((href) => href.startsWith("tel:"))).toBe(false);
     expect(links.some((href) => href.startsWith("mailto:comercial@"))).toBe(true);
-    expect(document.querySelector("form")).toBeNull();
-    // Manutenção e reparo são páginas do site principal.
-    for (const href of links.filter((href) => href.startsWith("/") && !/^\/servicos\//.test(href))) expect(href, href).toMatch(/^\/vet(\/|$)/);
+    const forms = Array.from(document.querySelectorAll("form"));
+    expect(forms).toHaveLength(1);
+    expect(forms[0].closest(".lead-dialog")).not.toBeNull();
+    // Manutenção, reparo e a Política de Privacidade são páginas do site principal.
+    for (const href of links.filter((href) => href.startsWith("/") && !/^\/servicos\//.test(href) && href !== "/politica-de-privacidade")) {
+      expect(href, href).toMatch(/^\/vet(\/|$)/);
+    }
   });
 });
 

@@ -97,10 +97,10 @@ describe("empresa", () => {
 });
 
 describe("contato", () => {
-  it("tem os três caminhos de WhatsApp da triagem", () => {
-    renderAt("/contato");
-    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    for (const path of triage) expect(hrefs).toContain(whatsappHref(path.whatsappText));
+  it("tem os três caminhos da triagem, cada um com a sua mensagem de WhatsApp", () => {
+    const { container } = renderAt("/contato");
+    const messages = Array.from(container.querySelectorAll("[data-message]")).map((node) => node.getAttribute("data-message"));
+    for (const path of triage) expect(messages).toContain(path.whatsappText);
   });
 
   it("mostra WhatsApp (só mensagens), e-mail e horário, sem telefone para ligar", () => {
@@ -118,13 +118,15 @@ describe("contato", () => {
     expect(hrefs).toContain("mailto:comercial@hexamedical.com.br");
   });
 
-  it("leva à ouvidoria, sem formulário e sem link para a própria página", () => {
+  it("leva à ouvidoria, só com o formulário curto da triagem e sem link para a própria página", () => {
     const { container } = renderAt("/contato");
     const hrefs = Array.from(page(container).querySelectorAll("a")).map((link) => link.getAttribute("href"));
     expect(hrefs).toContain("/ouvidoria");
     expect(hrefs).not.toContain("/contato");
     expect(screen.queryByText(/ver todos os canais/i)).toBeNull();
-    expect(container.querySelector("form")).toBeNull();
+    const forms = Array.from(container.querySelectorAll("form"));
+    expect(forms).toHaveLength(1);
+    expect(forms[0].closest(".lead-dialog")).not.toBeNull();
   });
 
   it("a triagem da home continua com o link para todos os canais", () => {
@@ -440,14 +442,14 @@ describe("ouvidoria", () => {
 
 describe("páginas legais", () => {
   it.each([
-    ["/politica-de-privacidade", "Política de Privacidade"],
-    ["/termos", "Termos de Uso"],
-  ])("%s tem uma só h1, a data de atualização, o encarregado e os contatos", (url, title) => {
+    ["/politica-de-privacidade", "Política de Privacidade", "Atualizada em 16 de dezembro de 2026."],
+    ["/termos", "Termos de Uso", "Atualizada em 11 de dezembro de 2026."],
+  ])("%s tem uma só h1, a data de atualização, o encarregado e os contatos", (url, title, notice) => {
     const { container } = renderAt(url);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(title);
     const text = page(container).textContent ?? "";
-    expect(text).toContain("Atualizada em 11 de dezembro de 2026.");
+    expect(text).toContain(notice);
     expect(text).not.toMatch(/versão provisória|revisão jurídica/i);
     expect(screen.queryByRole("heading", { name: "Sobre esta versão" })).toBeNull();
     expect(text).toContain("Encarregado pelo tratamento de dados: contato pelo e-mail da Ouvidoria");
@@ -468,6 +470,17 @@ describe("páginas legais", () => {
     expect(text).toMatch(/UTM, gclid e fbclid/);
     expect(text).toMatch(/WhatsApp/);
     expect(text).toMatch(/aplicativo|serviço externo/i);
+  });
+
+  it("a política cobre o formulário de contato da triagem: dados, finalidade, base legal e guarda", () => {
+    const { container } = renderAt("/politica-de-privacidade");
+    const text = page(container).textContent ?? "";
+    expect(screen.getByRole("heading", { name: "Formulário de contato" })).toBeInTheDocument();
+    expect(text).toMatch(/três formulários: o de contato, o da Ouvidoria e o do Careverse/);
+    expect(text).toMatch(/sistema interno de relacionamento com clientes da Hexamedical \(HexaOS\)/);
+    expect(text).toMatch(/Nome, WhatsApp, e-mail e empresa ou instituição/);
+    expect(text).toMatch(/Contatos do formulário de contato: enquanto houver relação comercial/);
+    expect(text).toMatch(/Atualizada em 16 de dezembro de 2026/);
   });
 
   it("a política traz bases legais, prazos de guarda e os direitos do art. 18", () => {

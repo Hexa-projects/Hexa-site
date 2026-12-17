@@ -2,7 +2,7 @@ import type { PageCard } from "@/components/page/CardGrid";
 import type { SiteConfig } from "@/components/layout/SiteContext";
 import type { FooterGroup, NavItem } from "@/data/navigation";
 import type { CompanyFact, TriagePath } from "@/data/home";
-import { triage } from "@/data/home";
+import { triage, whatsappHref } from "@/data/home";
 import type { MediaImage } from "@/data/homeMedia";
 import { contactPage } from "@/data/pages/company";
 import { brochures, cutouts, heroCutouts, vetCards, vetProducts, type ProductContent, type ProductFamily } from "@/data/pages/solutions";
@@ -598,7 +598,10 @@ export const vetContact = (base: VetBase) => {
     }),
     channelsTitle: contactPage.channelsTitle,
     channelsIntro: contactPage.channelsIntro,
-    channels: contactPage.channels,
+    // O WhatsApp direto do Vet abre com a mensagem do Vet; os demais canais são os do site principal.
+    channels: contactPage.channels.map((channel) =>
+      channel.label === "WhatsApp" && channel.action ? { ...channel, action: { ...channel.action, href: whatsappHref(WHATSAPP_MESSAGE) } } : channel,
+    ),
   };
 };
 

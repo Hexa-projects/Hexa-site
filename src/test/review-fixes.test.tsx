@@ -90,17 +90,23 @@ describe("home: ajustes da revisão", () => {
     expect(videos[0]).toHaveAttribute("controls");
   });
 
-  it("a triagem mostra o anel sem depender de hover", () => {
+  it("a triagem mostra os ícones sem depender de hover", () => {
     renderHome();
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
-    for (const row of region.querySelectorAll(".triage__row")) expect(row).toHaveClass("is-ring");
+    for (const row of region.querySelectorAll(".triage__row")) expect(row).toHaveClass("is-in");
   });
 
-  it("cada anel da triagem marca a etapa da vida do equipamento que responde", () => {
+  it("cada assunto da triagem tem o seu ícone (equipamento, manutenção, bobina) no lugar do anel, e a etapa segue escrita", () => {
     renderHome();
     const region = screen.getByRole("region", { name: "Fale com a equipe certa" });
-    const marks = Array.from(region.querySelectorAll(".triage__node")).map((node) => node.getAttribute("data-stage"));
-    expect(marks).toEqual(["escolha", "manutencao", "laboratorio"]);
+    const icons = Array.from(region.querySelectorAll(".triage__icon")).map((icon) => icon.getAttribute("data-icon"));
+    expect(icons).toEqual(["equipamento", "manutencao", "bobina"]);
+    for (const icon of region.querySelectorAll(".triage__icon")) {
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      // O ícone fica numa placa de fundo laranja claro, não solto no cartão (2026-12-16, "pode ser melhor").
+      expect(icon.parentElement).toHaveClass("triage__badge");
+    }
+    expect(region.querySelector(".triage__shape, .triage__node")).toBeNull();
     expect(within(region).getByText("Etapa: Escolha", { exact: false })).toBeInTheDocument();
   });
 });
