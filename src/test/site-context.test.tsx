@@ -152,6 +152,25 @@ describe("header e rodapé do site principal", () => {
     expect(within(footer).getByRole("heading", { name: "Serviços" })).toBeInTheDocument();
   });
 
+  it("o rodapé mostra o endereço com o CEP e as três redes sociais", () => {
+    setQueries();
+    renderWith(mainSite("www.hexamedical.com.br"), <Footer />);
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.textContent).toContain("Av. Dr. José Fornari, 1236, Ferrazópolis, São Bernardo do Campo/SP, CEP 09790-400");
+    const hrefs = {
+      Instagram: "https://www.instagram.com/hexamedical",
+      YouTube: "https://www.youtube.com/@hexamedical",
+      Facebook: "https://www.facebook.com/hexamedical",
+    };
+    for (const [name, href] of Object.entries(hrefs)) {
+      const link = within(footer).getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(footer.textContent).not.toMatch(/futuremed/i);
+  });
+
   it("a etiqueta da marca e o link do logo seguem o site", () => {
     setQueries();
     const vetLike: SiteConfig = { ...mainSite("localhost"), id: "vet", basePath: "/vet", brand: { label: "Hexamedical", tag: "Vet" } };
