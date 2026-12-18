@@ -73,12 +73,12 @@ describe("Carreta da Saúde: bloco da home", () => {
     expect(region).toHaveTextContent("Hexamedical monta e vende");
     const video = container.querySelector("video")!;
     expect(video).toHaveAttribute("preload", "none");
-    expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa.webp");
+    expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa-1080.webp");
     expect(video).toHaveAttribute("controls");
     expect(video).toHaveAttribute("playsinline");
-    expect(video).toHaveAttribute("width", "1024");
-    expect(video).toHaveAttribute("height", "576");
-    expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s.mp4");
+    expect(video).toHaveAttribute("width", "1920");
+    expect(video).toHaveAttribute("height", "1080");
+    expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s-1080.mp4");
     expect(video.querySelector("source")).toHaveAttribute("type", "video/mp4");
   });
 
@@ -116,8 +116,8 @@ describe("Carreta da Saúde: página", () => {
       expect(hero).toHaveClass("page-hero--showcase");
       const copy = hero.querySelector(".page-hero__copy")!;
       expect(copy.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s.mp4");
-      expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa.webp");
+      expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s-1080.mp4");
+      expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa-1080.webp");
       expect(video).toHaveAttribute("loop");
       expect(video).toHaveAttribute("playsinline");
       expect(video.muted).toBe(true);

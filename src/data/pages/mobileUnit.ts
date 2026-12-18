@@ -18,12 +18,15 @@ export const mobileUnitImage: MediaImage = {
   alt: "Carreta da Saúde, unidade móvel de ressonância magnética, estacionada em frente a um prédio",
 };
 
-/** Vídeo institucional de 30 s. Na home só baixa no play (capa + preload="none"); no topo de /solucoes/unidade-movel toca mudo, em loop, com pausa. */
+/**
+ * Vídeo institucional de 30 s. Na home só baixa no play (capa + preload="none"); no topo de /solucoes/unidade-movel toca mudo,
+ * em loop, com pausa. Desde 2026-12-18 é a versão em 1080p feita por upscale com IA (o original só existe em 1024×576, comprimido).
+ */
 export const mobileUnitVideo: MediaVideo = {
-  mp4: `${media}/carreta-da-saude-30s.mp4`,
-  poster: `${media}/carreta-da-saude-video-capa.webp`,
-  width: 1024,
-  height: 576,
+  mp4: `${media}/carreta-da-saude-30s-1080.mp4`,
+  poster: `${media}/carreta-da-saude-video-capa-1080.webp`,
+  width: 1920,
+  height: 1080,
   label: "Vídeo da Carreta da Saúde, a unidade móvel de ressonância magnética",
 };
 
