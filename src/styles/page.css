@@ -1425,8 +1425,10 @@ a.page-card__link:hover .page-card__title svg {
   gap: var(--space-7);
 }
 
+/* Largura explícita: com container-type a coluna não se mede pelo texto e, centrada, encolheria a zero. */
 .page-hero--showcase .page-hero__copy {
   justify-self: center;
+  width: 100%;
   max-width: 60rem;
   text-align: center;
 }
