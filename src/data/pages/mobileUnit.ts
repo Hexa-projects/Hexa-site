@@ -64,16 +64,35 @@ export const mobileUnit = {
   audience: {
     title: "Para quem é",
     intro: "Para quem precisa levar a ressonância até onde o paciente está.",
-    points: ["Secretarias de saúde", "Prefeituras", "Consórcios de saúde", "Operadores de saúde"],
+    /** `icon`: nome do ícone no mapa de MobileUnitPage. */
+    items: [
+      { label: "Secretarias de saúde", icon: "secretaria" },
+      { label: "Prefeituras", icon: "prefeitura" },
+      { label: "Consórcios de saúde", icon: "consorcio" },
+      { label: "Operadores de saúde", icon: "operador" },
+    ] as const,
   },
   onBoard: {
     title: "O que vai a bordo",
     intro: "A unidade reúne o equipamento, a blindagem e a sala de controle.",
-    points: [
-      "Magnifico Open, da Esaote: ressonância aberta, de corpo inteiro, com ímã permanente de 0,4 T e sem hélio",
-      "Blindagem de radiofrequência retrátil, feita para sistemas móveis",
-      "Sala de controle",
-    ],
+    /** Fotos reais da unidade (material do vídeo institucional); origem em public/media/carreta/SOURCES.md. */
+    items: [
+      {
+        title: "Magnifico Open, da Esaote",
+        body: "Ressonância aberta, de corpo inteiro, com ímã permanente de 0,4 T e sem hélio.",
+        image: { src: `${media}/a-bordo-magnifico.webp`, width: 960, height: 1200, alt: "Ressonância aberta Magnifico Open instalada na sala de exame da Carreta da Saúde, com piso de madeira e teto iluminado" },
+      },
+      {
+        title: "Blindagem de radiofrequência retrátil",
+        body: "Feita pela MRInsite para sistemas móveis.",
+        image: { src: `${media}/a-bordo-blindagem.webp`, width: 960, height: 1200, alt: "Carreta da Saúde estacionada, com a blindagem metálica aberta no alto da lateral" },
+      },
+      {
+        title: "Sala de controle",
+        body: "O exame é conduzido de dentro da própria unidade, com visão da sala do equipamento.",
+        image: { src: `${media}/a-bordo-controle.webp`, width: 960, height: 1200, alt: "Técnico no computador da sala de controle da carreta, ao lado do visor para a sala de exame" },
+      },
+    ] satisfies { title: string; body: string; image: MediaImage }[],
   },
   partners: {
     title: "Quem faz",

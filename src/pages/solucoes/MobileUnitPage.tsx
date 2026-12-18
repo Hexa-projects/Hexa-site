@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, Hospital, Landmark, Network, type LucideIcon } from "lucide-react";
 import PageShell from "@/components/page/PageShell";
 import PageHero from "@/components/page/PageHero";
 import PageSection from "@/components/page/PageSection";
@@ -12,6 +12,13 @@ import { whatsappHref } from "@/data/home";
 import { contactPaths } from "@/data/pages/solutions";
 import { mobileUnit as page, mobileUnitTopic } from "@/data/pages/mobileUnit";
 import "@/styles/mobile-unit.css";
+
+const AUDIENCE_ICONS: Record<(typeof page.audience.items)[number]["icon"], LucideIcon> = {
+  secretaria: Building2,
+  prefeitura: Landmark,
+  consorcio: Network,
+  operador: Hospital,
+};
 
 /** /solucoes/unidade-movel: a Carreta da Saúde, montada só com o kit. O botão de proposta abre o formulário da triagem. */
 const MobileUnitPage = () => {
@@ -34,11 +41,36 @@ const MobileUnitPage = () => {
       />
 
       <PageSection id="para-quem-e" title={page.audience.title} intro={page.audience.intro}>
-        <PointList items={page.audience.points} />
+        <ul className="unit-audience">
+          {page.audience.items.map(({ label, icon }) => {
+            const Icon = AUDIENCE_ICONS[icon];
+            return (
+              <li key={label} className="unit-audience__item" data-reveal="item">
+                <span className="unit-audience__icon">
+                  <Icon aria-hidden="true" strokeWidth={1.75} />
+                </span>
+                <span className="unit-audience__label">{label}</span>
+              </li>
+            );
+          })}
+        </ul>
       </PageSection>
 
       <PageSection id="a-bordo" title={page.onBoard.title} intro={page.onBoard.intro}>
-        <PointList items={page.onBoard.points} />
+        <ol className="unit-board">
+          {page.onBoard.items.map((item, index) => (
+            <li key={item.title} className="unit-board__item" data-reveal="item">
+              <figure className="unit-board__media">
+                <img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading="lazy" decoding="async" />
+              </figure>
+              <span className="unit-board__index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ol>
       </PageSection>
 
       <PageSection id="quem-faz" title={page.partners.title} intro={page.partners.intro}>

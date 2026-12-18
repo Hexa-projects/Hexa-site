@@ -5,3 +5,4 @@
 - `carreta-da-saude-video-capa.webp`: quadro do vídeo usado como capa (arquivo 05).
 
 Fatos dos textos: `Marketing/estudio-video/carreta-saude-institucional/COPYS.md` (2026-11-17).
+- `a-bordo-magnifico.webp`, `a-bordo-blindagem.webp` e `a-bordo-controle.webp` (960×1200): fotos reais da unidade, tiradas do material do vídeo institucional (`Marketing/estudio-video/carreta-saude-institucional/assets`: `frames/magnifico-sala-v4-62_5.png`, `fotos/exterior-01.jpg` e `takes/sala-controle-img1662-27s.jpg`), recortadas em 4:5 em 2026-12-18. Na sala de controle, a tela do monitor (imagens de exame) foi desfocada.

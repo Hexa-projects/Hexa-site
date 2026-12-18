@@ -137,6 +137,30 @@ describe("Carreta da Saúde: página", () => {
     });
   });
 
+  it("Para quem é vira cartões com ícone e O que vai a bordo mostra as fotos reais da unidade", async () => {
+    // Pedido do Lucas em 2026-12-18 ("isso aqui está péssimo"): as duas seções eram listas soltas de marcadores.
+    const { container } = renderAt("/solucoes/unidade-movel");
+    await screen.findByRole("heading", { level: 1, name: "Carreta da Saúde: ressonância magnética móvel" }, { timeout: 8000 });
+    const audience = container.querySelector("#para-quem-e")!;
+    const cards = audience.querySelectorAll(".unit-audience__item");
+    expect(cards).toHaveLength(4);
+    cards.forEach((card) => expect(card.querySelector("svg")).not.toBeNull());
+    expect(audience.querySelector(".page-points")).toBeNull();
+
+    const onBoard = container.querySelector("#a-bordo")!;
+    expect(onBoard.querySelector(".page-points")).toBeNull();
+    const figures = onBoard.querySelectorAll(".unit-board__item");
+    expect(figures).toHaveLength(3);
+    const srcs = Array.from(onBoard.querySelectorAll("img")).map((img) => img.getAttribute("src"));
+    expect(srcs).toEqual(["/media/carreta/a-bordo-magnifico.webp", "/media/carreta/a-bordo-blindagem.webp", "/media/carreta/a-bordo-controle.webp"]);
+    onBoard.querySelectorAll("img").forEach((img) => {
+      expect(img.getAttribute("alt")!.length).toBeGreaterThan(20);
+      expect(img).toHaveAttribute("loading", "lazy");
+    });
+    const titles = Array.from(onBoard.querySelectorAll("h3")).map((h) => h.textContent);
+    expect(titles).toEqual(["Magnifico Open, da Esaote", "Blindagem de radiofrequência retrátil", "Sala de controle"]);
+  });
+
   it("o hub de soluções tem o cartão da unidade móvel", async () => {
     renderAt("/solucoes");
     const heading = await screen.findByRole("heading", { level: 3, name: "Unidade móvel (Carreta da Saúde)" }, { timeout: 8000 });

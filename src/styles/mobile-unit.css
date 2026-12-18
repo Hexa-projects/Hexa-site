@@ -93,3 +93,165 @@
     min-height: 52px;
   }
 }
+
+/* ---------- Página: Para quem é (2026-12-18) ---------- */
+
+.unit-audience {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-audience__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 9.5rem;
+  padding: var(--space-6);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.unit-audience__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--orange);
+}
+
+.unit-audience__icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.unit-audience__label {
+  margin-top: auto;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Página: O que vai a bordo, com as fotos reais da unidade ---------- */
+
+.unit-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-board__item {
+  min-width: 0;
+}
+
+.unit-board__media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--sand-100);
+  aspect-ratio: 4 / 5;
+}
+
+.unit-board__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.unit-board__index {
+  display: block;
+  margin-top: var(--space-5);
+  color: var(--orange-ink);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.unit-board__item h3 {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.unit-board__item p {
+  max-width: 36ch;
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .unit-audience {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .unit-audience {
+    gap: 10px;
+  }
+
+  .unit-audience__item {
+    gap: 18px;
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .unit-audience__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .unit-audience__label {
+    font-size: 17px;
+  }
+
+  /* No celular as fotos passam de lado, uma por vez, com a próxima aparecendo na borda. */
+  .unit-board {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 14px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .unit-board::-webkit-scrollbar {
+    display: none;
+  }
+
+  .unit-board__item {
+    scroll-snap-align: start;
+  }
+
+  .unit-board__item h3 {
+    font-size: 21px;
+  }
+
+  .unit-board__item p {
+    font-size: 15px;
+  }
+}
