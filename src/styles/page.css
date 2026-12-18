@@ -1414,3 +1414,37 @@ a.page-card__link:hover .page-card__title svg {
   color: var(--ink-2);
   font-size: 0.875rem;
 }
+
+/* Vitrine (2026-12-17, página da Carreta): título centrado no alto e a mídia grande embaixo, saindo um pouco das margens. */
+.page-hero--showcase .page-hero__inner {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "crumbs"
+    "copy"
+    "media";
+  gap: var(--space-7);
+}
+
+.page-hero--showcase .page-hero__copy {
+  justify-self: center;
+  max-width: 60rem;
+  text-align: center;
+}
+
+.page-hero--showcase .page-hero__lead,
+.page-hero--showcase .page-hero__context {
+  margin-inline: auto;
+}
+
+.page-hero--showcase .page-hero__actions {
+  justify-content: center;
+}
+
+.page-hero--showcase .page-hero__context {
+  margin-top: var(--space-6);
+}
+
+.page-hero--showcase .page-hero__media {
+  margin-inline: calc(var(--gutter) * -0.5);
+  border-radius: 28px;
+}

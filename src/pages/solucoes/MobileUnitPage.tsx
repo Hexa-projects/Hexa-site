@@ -25,6 +25,7 @@ const MobileUnitPage = () => {
         lead={page.lead}
         crumbs={[{ label: "Início", href: "/" }, { label: "Soluções", href: "/solucoes" }, { label: page.crumb }]}
         media={page.hero}
+        layout="showcase"
         actions={[
           { label: "Conversar pelo WhatsApp", href: whatsappHref(page.whatsappText), kind: "primary" },
           { label: "Ver a ressonância da unidade", href: "/solucoes/magnifico-open", kind: "quiet" },

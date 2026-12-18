@@ -18,6 +18,8 @@ type PageHeroProps = {
   crumbs: PageCrumb[];
   media?: MediaImage | MediaVideo;
   actions?: PageAction[];
+  /** `showcase`: texto centrado no alto e a mídia grande embaixo, quase na largura da tela (vitrine, como nas páginas da Apple). */
+  layout?: "split" | "showcase";
 };
 
 /** Anéis do túnel atrás do equipamento (hero de destaque): densidade crescente para o centro, como o palco da home. */
@@ -101,7 +103,7 @@ const HeroVideo = ({ video }: { video: MediaVideo }) => {
  * Abertura das páginas internas. De destaque (faixa laranja clara) para produto: o equipamento inteiro sobre a base branca
  * da vitrine. Clara (branca) para serviço e institucional: foto de cena no quadro de raio `md`.
  */
-const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: PageHeroProps) => {
+const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [], layout = "split" }: PageHeroProps) => {
   const titleId = useId();
   const last = crumbs.length - 1;
   const mobile = useMobileLayout();
@@ -109,11 +111,14 @@ const PageHero = ({ tone, eyebrow, title, lead, crumbs, media, actions = [] }: P
   const parent = last > 0 ? crumbs[last - 1] : undefined;
 
   return (
-    <section className={`page-hero page-hero--${tone}${media ? "" : " page-hero--text"}`} aria-labelledby={titleId}>
+    <section
+      className={`page-hero page-hero--${tone}${media ? "" : " page-hero--text"}${media && layout === "showcase" ? " page-hero--showcase" : ""}`}
+      aria-labelledby={titleId}
+    >
       {tone === "accent" && (
         <svg className="page-hero__rings" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           {RINGS.map((r) => (
-            <circle key={r} cx={media ? 1180 : 1320} cy={470} r={r} />
+            <circle key={r} cx={layout === "showcase" ? 800 : media ? 1180 : 1320} cy={layout === "showcase" ? 260 : 470} r={r} />
           ))}
         </svg>
       )}

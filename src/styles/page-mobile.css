@@ -765,3 +765,18 @@
     white-space: nowrap;
   }
 }
+
+/* Vitrine no celular: o texto vem antes e o vídeo ocupa quase a largura toda logo abaixo. */
+@media (max-width: 767px) {
+  .page .page-hero--showcase .page-hero__inner {
+    grid-template-areas:
+      "crumbs"
+      "copy"
+      "media";
+  }
+
+  .page .page-hero--showcase .page-hero__media {
+    margin: 24px -8px 0;
+    border-radius: 20px;
+  }
+}

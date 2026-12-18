@@ -111,6 +111,11 @@ describe("Carreta da Saúde: página", () => {
       expect(videos).toHaveLength(1);
       const video = videos[0];
       expect(video.closest(".page-hero")).not.toBeNull();
+      // Formato vitrine (pedido de 2026-12-17, "igual a Apple"): texto no alto e o vídeo grande embaixo, na largura toda.
+      const hero = video.closest(".page-hero")!;
+      expect(hero).toHaveClass("page-hero--showcase");
+      const copy = hero.querySelector(".page-hero__copy")!;
+      expect(copy.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(video.querySelector("source")).toHaveAttribute("src", "/media/carreta/carreta-da-saude-30s.mp4");
       expect(video).toHaveAttribute("poster", "/media/carreta/carreta-da-saude-video-capa.webp");
       expect(video).toHaveAttribute("loop");
