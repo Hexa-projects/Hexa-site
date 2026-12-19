@@ -161,6 +161,15 @@ describe("Carreta da Saúde: página", () => {
     expect(titles).toEqual(["Magnifico Open, da Esaote", "Blindagem de radiofrequência retrátil", "Sala de controle"]);
   });
 
+  it("na vitrine o vídeo nunca passa da altura visível da tela (desktop)", () => {
+    // Pedido do Lucas em 2026-12-19: em 1920×850 o vídeo tinha 936 px de altura e nunca cabia inteiro na tela.
+    const css = read("src/styles/page.css");
+    const rule = css.slice(css.indexOf(".page-hero--showcase .page-hero__media {"));
+    const block = rule.slice(0, rule.indexOf("}"));
+    expect(block).toMatch(/100svh/);
+    expect(block).toMatch(/16 \/ 9/);
+  });
+
   it("o hub de soluções tem o cartão da unidade móvel", async () => {
     renderAt("/solucoes");
     const heading = await screen.findByRole("heading", { level: 3, name: "Unidade móvel (Carreta da Saúde)" }, { timeout: 8000 });

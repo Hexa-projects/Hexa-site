@@ -1446,7 +1446,13 @@ a.page-card__link:hover .page-card__title svg {
   margin-top: var(--space-6);
 }
 
+/*
+ * O vídeo tem de caber inteiro na tela (pedido de 2026-12-19): a largura máxima sai da altura visível, descontados o
+ * cabeçalho fixo (124 px) e 24 px de folga em cima e embaixo, na proporção 16:9. Em tela alta ele sai das margens
+ * (meio gutter de cada lado); em tela baixa encolhe e fica centrado. A margem em % é da área da grade.
+ */
 .page-hero--showcase .page-hero__media {
-  margin-inline: calc(var(--gutter) * -0.5);
+  --showcase-max: calc((100svh - 124px - 48px) * 16 / 9);
+  margin-inline: max(calc(var(--gutter) * -0.5), calc((100% - var(--showcase-max)) / 2));
   border-radius: 28px;
 }
